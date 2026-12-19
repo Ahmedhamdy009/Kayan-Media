@@ -39,67 +39,61 @@ export default function InternalPageView({
   title,
   matchedService,
 }: InternalPageProps) {
-  const isPreserved = pageKind !== "faq" && pageKind !== "quote" && !slugPath.startsWith("أنظمة-erp") && !slugPath.startsWith("استضافة-مواقع");
-
   return (
     <>
-      {/* Page Hero */}
-      <section className="bg-arch-dark text-white pt-12 pb-16 sm:pt-16 sm:pb-20 border-b border-white/10 relative overflow-hidden">
+      {/* Page Hero (compact on contact page to avoid duplicate CTAs) */}
+      <section className="bg-editorial-dark bg-[#070708] text-white pt-10 pb-12 sm:pt-14 sm:pb-16 border-b border-white/10 relative overflow-hidden">
         <div className="absolute -top-24 left-1/4 w-[420px] h-[420px] rounded-full bg-[#e11d35]/12 blur-[120px] pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
           {/* Breadcrumb */}
-          <nav className="flex flex-wrap items-center gap-2 text-xs text-zinc-400 mb-6">
+          <nav className="flex flex-wrap items-center gap-2 text-xs text-zinc-300 mb-5">
             <Link href="/" className="hover:text-white inline-flex items-center gap-1">
               <Home className="w-3.5 h-3.5" />
               الرئيسية
             </Link>
-            <ChevronLeft className="w-3.5 h-3.5 text-zinc-600" />
-            <span className="text-[#ff6b7d] font-semibold">{title}</span>
+            <ChevronLeft className="w-3.5 h-3.5 text-zinc-500" />
+            <span className="text-[#ff8a98] font-semibold">{title}</span>
           </nav>
 
-          <div className="max-w-4xl space-y-5">
-            {isPreserved && (
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-semibold text-zinc-300">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#e11d35]" />
-                رابط رسمي محفوظ بالكامل للأرشفة: <code dir="ltr">/{slugPath}/</code>
-              </span>
-            )}
-            <h1 className="text-3xl sm:text-5xl font-black leading-tight tracking-tight">
+          <div className="max-w-4xl space-y-4">
+            <h1 className="text-3xl sm:text-5xl font-black leading-tight tracking-tight text-white">
               {title}
             </h1>
-            <p className="text-zinc-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            <p className="text-zinc-200 text-base sm:text-lg leading-relaxed max-w-2xl">
               {matchedService
                 ? matchedService.fullDesc
                 : pageKind === "about"
-                ? "نعمل منذ عام 2008 على تقديم حلول رقمية متكاملة للشركات والمؤسسات في مصر والسعودية، بهوية احترافية ودعم مستمر ونتائج قابلة للقياس."
+                ? "نعمل منذ عام 2008 على تقديم حلول رقمية متكاملة للشركات والمؤسسات في مصر والسعودية، بهوية احترافية ودعم مستمر ونتائج ملموسة."
                 : pageKind === "portfolio-hub"
-                ? "استعرض سجل كيان ميديا الكامل من المشاريع المنفذة والمؤرشفة عبر أكثر من 58 موقعاً ومنصة ومشروع سيو."
+                ? "استعرض سجل كيان ميديا الكامل من المشاريع المنفذة في مصر والسعودية وأوروبا عبر قطاعات الأعمال المتنوعة."
                 : pageKind === "blog-hub"
-                ? "أرشيف كيان ميديا المعرفي الذي يضم أكثر من 143 مقالاً متخصصاً في تصميم المواقع وتحسين محركات البحث والتسويق الإلكتروني."
+                ? "مكتبة كيان ميديا المعرفية التي تضم مقالات متخصصة في تصميم المواقع وتحسين محركات البحث والتسويق الإلكتروني."
                 : pageKind === "contact"
-                ? "تواصل مع فريق كيان ميديا في مدينة نصر أو المعادي أو عبر المكالمة وواتساب للحصول على استشارة وعرض سعر مخصص."
-                : "صفحة محدثة ضمن التصميم الجديد لموقع كيان ميديا مع الحفاظ الكامل على الرابط المؤرشف وجودة الأداء وسهولة اتخاذ الإجراء."}
+                ? "املأ النموذج أدناه أو تواصل مباشرةً مع أقرب فرع في مدينة نصر أو المعادي — نرد خلال ساعة عمل."
+                : "تعرّف على تفاصيل هذه الخدمة أو المقال من كيان ميديا، وتواصل معنا مباشرةً للحصول على استشارة مخصصة لمشروعك."}
             </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <a
-                href={`tel:${KAYAN_BRAND.phone}`}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#e11d35] hover:bg-[#be1227] text-white text-sm font-bold transition-colors"
-              >
-                <Phone className="w-4 h-4" />
-                اتصل الآن للاستشارة
-              </a>
-              <a
-                href={`https://wa.me/${KAYAN_BRAND.whatsapp}?text=${encodeURIComponent(
-                  `مرحباً كيان ميديا، أستفسر بخصوص صفحة: ${title}`
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition-colors"
-              >
-                <MessageCircle className="w-4 h-4" />
-                راسلنا عبر واتساب
-              </a>
-            </div>
+            {pageKind !== "contact" && (
+              <div className="flex flex-wrap gap-3 pt-2">
+                <a
+                  href={`tel:${KAYAN_BRAND.phone}`}
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#e11d35] hover:bg-[#be1227] text-white text-sm font-bold transition-colors"
+                >
+                  <Phone className="w-4 h-4" />
+                  اتصل الآن للاستشارة
+                </a>
+                <a
+                  href={`https://wa.me/${KAYAN_BRAND.whatsapp}?text=${encodeURIComponent(
+                    `مرحباً كيان ميديا، أستفسر بخصوص: ${title}`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  راسلنا عبر واتساب
+                </a>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -397,10 +391,12 @@ export default function InternalPageView({
                     : "صفحة رسمية محفوظة من موقع كيان ميديا"}
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-black text-[#070708]">{title}</h2>
-                <p className="text-zinc-600 leading-relaxed text-sm sm:text-base">
-                  تم الحفاظ على هذا الرابط بنفس اسمه الدقيق ضمن إعادة تصميم موقع كيان ميديا لضمان
-                  استمرارية الأرشفة في محركات البحث دون فقدان أي ترتيب أو زيارات. جاهز لاستيراد
-                  المحتوى النصي الكامل في المرحلة الختامية من ترحيل البيانات.
+                <p className="text-zinc-700 leading-relaxed text-sm sm:text-base">
+                  {pageKind === "portfolio-item"
+                    ? "مشروع نفّذته شركة كيان ميديا وفق معايير التصميم المخصص وسرعة التحميل وتهيئة محركات البحث. يمكنك معاينة الموقع الحي للعميل مباشرةً أو التواصل معنا لتنفيذ منصة بمستوى مماثل لنشاطك التجاري."
+                    : pageKind === "post"
+                    ? "مقال إرشادي ضمن مكتبة كيان ميديا المعرفية لخدمات تصميم المواقع وتحسين محركات البحث والتسويق الإلكتروني. للحصول على استشارة عملية مرتبطة بموضوع هذا المقال، تواصل مع فريقنا مباشرةً."
+                    : "خدمة وحل رقمي من كيان ميديا مصمم لمساعدة الشركات في مصر والسعودية على بناء حضور قوي ومستقر عبر الإنترنت وزيادة المبيعات والاستفسارات."}
                 </p>
                 <div className="pt-3 flex flex-wrap gap-3">
                   {mediaItem?.liveUrl && (

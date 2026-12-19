@@ -4,7 +4,7 @@ import { KAYAN_BRAND } from "@/data/kayan-data";
 
 export default function NotFound() {
   return (
-    <section className="min-h-[70vh] bg-arch-dark text-white flex items-center justify-center px-4 py-20">
+    <section className="min-h-[70vh] bg-editorial-dark bg-[#070708] text-white flex items-center justify-center px-4 py-20">
       <div className="max-w-xl text-center space-y-6">
         <div className="text-7xl sm:text-8xl font-black text-[#e11d35] font-mono">404</div>
         <h1 className="text-3xl sm:text-4xl font-extrabold">عذراً، هذه الصفحة غير متوفرة</h1>
@@ -29,7 +29,7 @@ export default function NotFound() {
           </a>
           <Link
             href="/خدماتنا/"
-            className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-white/15 hover:border-white/40 text-zinc-200 text-sm font-semibold"
+            className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-white/30 bg-white/[0.08] hover:bg-white hover:text-[#070708] text-white text-sm font-bold transition-colors"
           >
             تصفح خدماتنا
             <ArrowLeft className="w-4 h-4" />

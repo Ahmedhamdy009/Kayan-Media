@@ -63,22 +63,19 @@ export default function Navbar() {
     >
       {/* Slim Executive Utility Bar */}
       <div className="hidden lg:block border-b border-white/[0.06] bg-black/50">
-        <div className="max-w-[1680px] mx-auto px-6 lg:px-14 xl:px-20 h-9 flex items-center justify-between text-[11px] text-zinc-400">
+        <div className="max-w-[1640px] mx-auto px-6 lg:px-14 xl:px-20 h-8 flex items-center justify-between text-[11px] text-zinc-300">
           <div className="flex items-center gap-4">
-            <span className="flex items-center gap-2 text-zinc-300 font-medium">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#e11d35] opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#e11d35]" />
-              </span>
+            <span className="flex items-center gap-2 font-medium">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#e11d35]" />
               خبرة رقمية منذ 2008 في مصر والسعودية
             </span>
             <span className="text-white/15">|</span>
-            <span>+500 عميل • +58 مشروعاً موثقاً • فرعان بالقاهرة</span>
+            <span className="text-zinc-400">فروعنا: مدينة نصر • المعادي</span>
           </div>
           <div className="flex items-center gap-5">
             <a
               href={`mailto:${KAYAN_BRAND.emailPrimary}`}
-              className="hover:text-white transition-colors font-mono"
+              className="hover:text-white transition-colors font-mono text-zinc-400"
             >
               {KAYAN_BRAND.emailPrimary}
             </a>
@@ -99,20 +96,20 @@ export default function Navbar() {
       </div>
 
       {/* Main Navigation Row */}
-      <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-14 xl:px-20 h-20 flex items-center justify-between gap-4 relative">
+      <div className="max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-14 xl:px-20 h-[68px] flex items-center justify-between gap-4 relative">
         {/* Brand Mark */}
         <Link href="/" className="flex items-center gap-3 shrink-0 group">
-          <div className="h-11 flex items-center">
+          <div className="h-10 flex items-center">
             <img
               src={KAYAN_BRAND.logoUrl}
               alt={KAYAN_BRAND.name}
-              className="h-10 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105"
+              className="h-9 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105"
             />
           </div>
           <div className="hidden sm:flex flex-col leading-none border-r border-white/15 pr-3">
             <span className="text-white font-black text-base tracking-tight">كيان ميديا</span>
-            <span className="text-[10px] text-[#ff6b7d] font-mono uppercase tracking-[0.2em] mt-0.5">
-              Digital Agency
+            <span className="text-[10px] text-[#ff8a98] font-bold mt-0.5">
+              وكالة حلول رقمية
             </span>
           </div>
         </Link>
@@ -151,7 +148,7 @@ export default function Navbar() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 8 }}
                       transition={{ duration: 0.2 }}
-                      className="fixed left-1/2 -translate-x-1/2 top-[112px] w-[min(1120px,calc(100vw-2rem))] pt-2 z-50"
+                      className="fixed left-1/2 -translate-x-1/2 top-[96px] w-[min(1120px,calc(100vw-2rem))] pt-2 z-50"
                     >
                       <div className="bg-[#0d0d11]/98 backdrop-blur-2xl border border-white/12 rounded-2xl shadow-[0_32px_90px_-15px_rgba(0,0,0,0.9)] overflow-hidden grid grid-cols-12">
                         {/* Column 1: Development & Systems */}

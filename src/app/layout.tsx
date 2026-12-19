@@ -105,7 +105,7 @@ export default function RootLayout({
         />
         <ScrollProgressBar />
         <Navbar />
-        <main className="flex-1 pt-20 lg:pt-[116px]">{children}</main>
+        <main className="flex-1 pt-[68px] lg:pt-[100px]">{children}</main>
         <Footer />
         <FloatingDock />
       </body>

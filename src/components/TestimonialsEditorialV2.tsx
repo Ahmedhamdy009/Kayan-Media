@@ -265,8 +265,8 @@ export default function TestimonialsEditorialV2() {
                       <span className="w-12 h-12 rounded-xl bg-white group-hover:bg-[#e11d35] text-[#e11d35] group-hover:text-white border border-black/10 group-hover:border-[#e11d35] flex items-center justify-center transition-colors shadow-sm">
                         <Icon className="w-5 h-5" />
                       </span>
-                      <span className="font-mono text-xs font-bold text-zinc-400 group-hover:text-[#ff8a98]">
-                        0{i + 1} / VALUE
+                      <span className="text-xs font-bold text-zinc-500 group-hover:text-[#ff8a98]">
+                        قيَمنا • 0{i + 1}
                       </span>
                     </div>
                     <h3 className="text-2xl font-black text-[#070708] group-hover:text-white transition-colors mb-2.5">

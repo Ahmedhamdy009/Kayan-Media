@@ -618,10 +618,10 @@ export default function PortfolioGalleryV2() {
 
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-3 shrink-0">
             {[
-              { v: `${SHOWCASE_PROJECTS.length}`, l: "مشروع مميز بالصور" },
-              { v: "+58", l: "رابط مؤرشف" },
+              { v: `${SHOWCASE_PROJECTS.length}`, l: "مشروعاً مختاراً بالصور" },
+              { v: "58", l: "صفحة مشروع مؤرشفة" },
               { v: "3 أسواق", l: "مصر • السعودية • دولي" },
-              { v: "100%", l: "مواقع حية الآن" },
+              { v: "مباشر", l: "روابط مواقع حقيقية" },
             ].map((st) => (
               <div
                 key={st.l}
@@ -661,8 +661,8 @@ export default function PortfolioGalleryV2() {
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
                       <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#e11d35]/15 text-[#ff8a98] text-[9px] font-bold">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#e11d35] animate-pulse" />
-                        LIVE
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#e11d35]" />
+                        مباشر
                       </span>
                       <a
                         href={spotlight.liveUrl}
@@ -676,21 +676,21 @@ export default function PortfolioGalleryV2() {
                     </div>
                   </div>
 
-                  {/* Crisp Full Screenshot */}
+                  {/* Crisp Full Screenshot (zero cropping on wide screenshots) */}
                   <div
                     onClick={() => openLightboxByProject(spotlight)}
-                    className="aspect-[16/10] bg-black overflow-hidden cursor-pointer relative group"
+                    className="aspect-[2.05/1] bg-[#0b0b0f] overflow-hidden cursor-pointer relative group"
                   >
                     <AnimatePresence mode="wait">
                       <motion.img
                         key={spotlight.id}
                         src={spotlight.image}
                         alt={spotlight.title}
-                        initial={{ opacity: 0, scale: 1.03 }}
-                        animate={{ opacity: 1, scale: 1 }}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        transition={{ duration: 0.45 }}
-                        className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700"
+                        transition={{ duration: 0.4 }}
+                        className="w-full h-full object-contain bg-[#0b0b0f]"
                       />
                     </AnimatePresence>
                     <span className="absolute top-3 left-3 px-3 py-1.5 rounded-full bg-black/80 backdrop-blur border border-white/15 text-[11px] font-bold text-white opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center gap-1.5">
@@ -715,8 +715,8 @@ export default function PortfolioGalleryV2() {
                         متجاوب 100%
                       </span>
                     </div>
-                    <span className="font-mono text-[10px] text-zinc-500">
-                      SEO &amp; UX READY
+                    <span className="text-[10px] font-bold text-zinc-400">
+                      مهيأ للسيو وسريع
                     </span>
                   </div>
                 </div>

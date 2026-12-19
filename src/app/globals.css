@@ -28,7 +28,8 @@ body {
 }
 
 /* Precision editorial backgrounds (100% pure CSS -> WordPress portable) */
-.bg-editorial-dark {
+.bg-editorial-dark,
+.bg-arch-dark {
   background-color: #070708;
   background-image:
     radial-gradient(ellipse 80% 50% at 70% -10%, rgba(225, 29, 53, 0.22), transparent 60%),

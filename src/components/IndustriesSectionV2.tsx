@@ -196,7 +196,7 @@ export default function IndustriesSectionV2() {
                       <span className="w-2 h-2 rounded-full bg-zinc-700" />
                     </div>
                     <span className="font-semibold text-white">{current.client}</span>
-                    <span className="font-mono text-[10px] text-[#ff6b7d]">LIVE</span>
+                    <span className="text-[10px] font-bold text-[#ff6b7d]">نموذج حي</span>
                   </div>
                   <div className="aspect-[16/10] bg-black overflow-hidden">
                     <img

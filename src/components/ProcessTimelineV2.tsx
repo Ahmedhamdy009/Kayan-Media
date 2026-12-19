@@ -52,8 +52,8 @@ export default function ProcessTimelineV2() {
             {/* Visual Milestone Assurance Card */}
             <div className="rounded-2xl bg-[#070708] text-white p-6 space-y-4 border border-black/10 shadow-xl">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-mono text-[#ff8a98] uppercase tracking-wider">
-                  SLA GUARANTEE
+                <span className="text-xs font-bold text-[#ff8a98]">
+                  ضمان المتابعة والجودة
                 </span>
                 <FileCheck2 className="w-5 h-5 text-[#e11d35]" />
               </div>

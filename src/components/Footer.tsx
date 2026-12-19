@@ -5,7 +5,7 @@ import { KAYAN_BRAND, KAYAN_SERVICES, PAYMENT_INTEGRATIONS } from "@/data/kayan-
 export default function Footer() {
   return (
     <footer className="bg-[#070708] text-zinc-300 border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-24 sm:pb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-24 lg:pb-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           {/* Brand */}
           <div className="lg:col-span-4 space-y-5">
@@ -69,11 +69,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/أفضل-شركات-تصميم-مواقع-انترنت/"
-                  className="hover:text-white transition-colors"
-                >
-                  مقالات هامة
+                <Link href="/المقالات/" className="hover:text-white transition-colors">
+                  المقالات والدليل
                 </Link>
               </li>
               <li>
