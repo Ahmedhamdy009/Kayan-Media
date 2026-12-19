@@ -539,12 +539,16 @@ export default function PortfolioGalleryV2() {
   const spotlight = featuredList[spotIdx] || SHOWCASE_PROJECTS[0];
 
   const categoryCounts = useMemo(() => {
-    const map: Record<string, number> = { الكل: SHOWCASE_PROJECTS.length };
-    for (const p of SHOWCASE_PROJECTS) {
+    const scoped =
+      market === "الكل"
+        ? SHOWCASE_PROJECTS
+        : SHOWCASE_PROJECTS.filter((p) => p.market === market);
+    const map: Record<string, number> = { الكل: scoped.length };
+    for (const p of scoped) {
       map[p.category] = (map[p.category] || 0) + 1;
     }
     return map;
-  }, []);
+  }, [market]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -603,9 +607,9 @@ export default function PortfolioGalleryV2() {
         {/* 1. Executive Header + Proof Metrics */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-white/10">
           <div className="max-w-2xl">
-            <p className="text-xs font-extrabold text-[#e11d35] tracking-wider flex items-center gap-2 mb-3">
+            <p className="text-xs font-extrabold text-[#ff5c72] tracking-wider flex items-center gap-2 mb-3">
               <Sparkles className="w-4 h-4" />
-              معرض الأعمال الحقيقي — بالصور والروابط الحية
+              معرض الأعمال الحقيقي — بالصور والروابط المباشرة
             </p>
             <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-black leading-[1.12] tracking-tight">
               أعمال تتحدث عن نفسها في <span className="text-[#e11d35]">مصر والسعودية وأوروبا</span>
@@ -619,7 +623,7 @@ export default function PortfolioGalleryV2() {
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-3 shrink-0">
             {[
               { v: `${SHOWCASE_PROJECTS.length}`, l: "مشروعاً مختاراً بالصور" },
-              { v: "58", l: "صفحة مشروع مؤرشفة" },
+              { v: "59", l: "صفحة أعمال مؤرشفة" },
               { v: "3 أسواق", l: "مصر • السعودية • دولي" },
               { v: "مباشر", l: "روابط مواقع حقيقية" },
             ].map((st) => (
@@ -823,19 +827,23 @@ export default function PortfolioGalleryV2() {
 
               {/* Prev / Next + mini numbered selector */}
               <div className="flex items-center justify-between pt-4 border-t border-white/10">
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-0.5">
                   {featuredList.map((f, i) => (
                     <button
                       key={f.id}
                       type="button"
                       onClick={() => setSpotIdx(i)}
-                      className={`h-2 rounded-full transition-all cursor-pointer ${
-                        i === spotIdx
-                          ? "w-8 bg-[#e11d35]"
-                          : "w-2 bg-white/20 hover:bg-white/40"
-                      }`}
+                      className="p-2 flex items-center justify-center cursor-pointer"
                       aria-label={f.title}
-                    />
+                    >
+                      <span
+                        className={`h-2 rounded-full transition-all block ${
+                          i === spotIdx
+                            ? "w-8 bg-[#e11d35]"
+                            : "w-2 bg-white/25 hover:bg-white/50"
+                        }`}
+                      />
+                    </button>
                   ))}
                 </div>
                 <div className="flex items-center gap-2">
@@ -1015,19 +1023,19 @@ export default function PortfolioGalleryV2() {
                   <span className="text-[10px] font-bold text-zinc-300 shrink-0">{item.market}</span>
                 </div>
 
-                {/* Real Screenshot */}
+                {/* Real Screenshot — crisp contain fit prevents edge clipping on any ratio */}
                 <div
                   onClick={() => openLightboxByProject(item)}
-                  className="relative aspect-[16/10] bg-black overflow-hidden cursor-pointer"
+                  className="relative aspect-[16/9] bg-[#0b0b0f] overflow-hidden cursor-pointer"
                 >
                   <img
                     src={item.image}
                     alt={item.title}
                     loading="lazy"
-                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                    className="w-full h-full object-contain bg-[#0b0b0f] transition-transform duration-500 group-hover:scale-[1.03]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-50 group-hover:opacity-85 transition-opacity" />
-                  <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur border border-white/15 text-[10px] font-bold text-[#ff8a98]">
+                  <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/80 to-transparent pointer-events-none" />
+                  <div className="absolute bottom-2.5 right-3 px-2.5 py-0.5 rounded-full bg-black/80 backdrop-blur border border-white/15 text-[10px] font-bold text-[#ff8a98]">
                     {item.category}
                   </div>
                   <button
@@ -1078,7 +1086,7 @@ export default function PortfolioGalleryV2() {
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-emerald-400 hover:text-emerald-300"
+                        className="text-zinc-200 hover:text-[#ff6b7d] transition-colors"
                       >
                         أريد مشابهاً
                       </a>
@@ -1250,6 +1258,9 @@ export default function PortfolioGalleryV2() {
             className="fixed inset-0 z-[80] bg-black/92 backdrop-blur-md p-3 sm:p-6 flex items-center justify-center"
           >
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={activeLightbox.title}
               initial={{ scale: 0.94, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}

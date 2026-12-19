@@ -188,7 +188,7 @@ export default function ContactSection() {
                 <h4 className="text-xl font-black text-[#070708]">
                   {result.deliveredByEmail
                     ? "وصلتنا رسالتك بنجاح"
-                    : "خطوة واحدة أخيرة لإرسال طلبك"}
+                    : "طلبك جاهز للإرسال الآن"}
                 </h4>
                 <p className="text-sm text-zinc-700 leading-relaxed max-w-md mx-auto">
                   {result.message}

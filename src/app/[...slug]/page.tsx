@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import InternalPageView from "@/components/InternalPageView";
 import { KAYAN_SERVICES, KAYAN_BRAND, ServiceItem } from "@/data/kayan-data";
+import { fetchWpEntry } from "@/lib/wp-content";
 import seoRoutes from "@/data/kayan-seo-routes.json";
 
 type PageKind =
@@ -213,12 +214,17 @@ export default async function DynamicSlugPage({
     notFound();
   }
 
+  const wpEntry = await fetchWpEntry(slugPath, route.pageKind);
+
   return (
     <InternalPageView
       slugPath={slugPath}
       pageKind={route.pageKind}
-      title={route.title}
+      title={wpEntry?.title || route.title}
       matchedService={route.matchedService}
+      wpHtml={wpEntry?.html}
+      wpExcerpt={wpEntry?.excerpt}
+      wpWordCount={wpEntry?.wordCount}
     />
   );
 }

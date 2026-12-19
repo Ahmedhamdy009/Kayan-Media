@@ -101,13 +101,15 @@ export default function HeroShowcaseV2() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="text-4xl sm:text-5xl xl:text-[58px] font-black leading-[1.15] tracking-tight"
+              className="text-4xl sm:text-5xl xl:text-[56px] font-black leading-[1.18] tracking-tight text-white"
             >
-              نصمّم منصّات رقمية{" "}
-              <span className="relative inline-block text-[#e11d35]">تتجاوز</span>
+              نبني مواقع ومتاجر إلكترونية منذ 2008{" "}
+              <span className="text-[#ff475f]">تحوّل</span>
               <br />
-              المنافسين وتحوّل الزوار إلى{" "}
-              <span className="text-stroke-white">مبيعات</span>
+              الزوار إلى{" "}
+              <span className="underline decoration-[#e11d35] decoration-4 underline-offset-8 text-white">
+                مبيعات واتصالات
+              </span>
             </motion.h1>
 
             <motion.p
@@ -132,7 +134,7 @@ export default function HeroShowcaseV2() {
                 href="#quote-builder"
                 className="group inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-[#e11d35] hover:bg-[#be1227] text-white font-extrabold text-sm sm:text-base shadow-[0_14px_40px_-10px_rgba(225,29,53,0.6)] transition-all hover:-translate-y-0.5"
               >
-                <span>اعرف تكلفة موقعك في 30 ثانية</span>
+                <span>جهّز طلب عرض سعرك في 30 ثانية</span>
                 <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
               </a>
               <a

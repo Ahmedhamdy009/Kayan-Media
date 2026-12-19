@@ -1,0 +1,100 @@
+export interface WpEntry {
+  title: string;
+  excerpt: string;
+  html: string;
+  wordCount: number;
+  sourceUrl?: string;
+}
+
+const WP_API_BASE = "https://kayanmedia.com/wp-json/wp/v2";
+
+function stripHtmlTags(input: string): string {
+  return input
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&#8211;|&ndash;/g, "–")
+    .replace(/&#8212;|&mdash;/g, "—")
+    .replace(/&#8217;|&rsquo;/g, "'")
+    .replace(/&#8220;|&#8221;|&ldquo;|&rdquo;/g, '"')
+    .replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function sanitizeWpHtml(raw: string): string {
+  let clean = raw
+    // Drop executable scripts, styles, iframes pointing to junk, and WP comments
+    .replace(/<script[\s\S]*?<\/script>/gi, "")
+    .replace(/<style[\s\S]*?<\/style>/gi, "")
+    .replace(/<!--[\s\S]*?-->/g, "")
+    // Remove inline event handlers for safety
+    .replace(/\son[a-z]+\s*=\s*"[^"]*"/gi, "")
+    .replace(/\son[a-z]+\s*=\s*'[^']*'/gi, "")
+    // Strip leftover WPBakery / Porto shortcodes
+    .replace(/\[\/?(?:vc_|porto_|rev_slider|elementor)[^\]]*\]/gi, "")
+    // Ensure lazy-loaded data-src images promote cleanly if src is a blank svg placeholder
+    .replace(/src=["']data:image\/svg\+xml[^"']*["']\s+data-lazy-src=["']([^"']+)["']/gi, 'src="$1"')
+    .replace(/data-lazy-src=["']([^"']+)["']/gi, 'src="$1"');
+
+  // Trim empty paragraphs left by stripped shortcodes
+  clean = clean.replace(/<p>\s*(?:&nbsp;|\s)*<\/p>/gi, "");
+  return clean.trim();
+}
+
+function getEndpoint(kind: string): "posts" | "pages" | "portfolio" | null {
+  if (kind === "post") return "posts";
+  if (kind === "portfolio-item") return "portfolio";
+  if (kind === "preserved-page" || kind === "service" || kind === "about") return "pages";
+  return null;
+}
+
+export async function fetchWpEntry(
+  slugPath: string,
+  pageKind: string
+): Promise<WpEntry | null> {
+  const endpoint = getEndpoint(pageKind);
+  if (!endpoint) return null;
+
+  // WP slug matches the final path segment (encoded lowercase or raw UTF-8)
+  const lastSeg = slugPath.split("/").filter(Boolean).pop();
+  if (!lastSeg) return null;
+
+  const encodedSlug = encodeURIComponent(lastSeg);
+  const url = `${WP_API_BASE}/${endpoint}?slug=${encodedSlug}&_fields=title,excerpt,content,link`;
+
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 7000);
+    const resp = await fetch(url, {
+      signal: controller.signal,
+      next: { revalidate: 3600 },
+      headers: { "User-Agent": "KayanMediaNext/1.0" },
+    });
+    clearTimeout(timeout);
+
+    if (!resp.ok) return null;
+    const arr = await resp.json();
+    if (!Array.isArray(arr) || arr.length === 0) return null;
+
+    const item = arr[0];
+    const html = sanitizeWpHtml(item?.content?.rendered || "");
+    const title = stripHtmlTags(item?.title?.rendered || "");
+    const excerpt = stripHtmlTags(item?.excerpt?.rendered || "");
+    const plain = stripHtmlTags(html);
+    const wordCount = plain ? plain.split(/\s+/).length : 0;
+
+    if (!html || wordCount < 15) return null;
+
+    return {
+      title,
+      excerpt,
+      html,
+      wordCount,
+      sourceUrl: item?.link,
+    };
+  } catch {
+    return null;
+  }
+}

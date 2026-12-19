@@ -103,9 +103,15 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:right-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-[#e11d35] focus:text-white focus:font-bold"
+        >
+          تخطَّ إلى المحتوى الرئيسي
+        </a>
         <ScrollProgressBar />
         <Navbar />
-        <main className="flex-1 pt-[68px] lg:pt-[100px]">{children}</main>
+        <main id="main-content" className="flex-1 pt-[68px] lg:pt-[100px]">{children}</main>
         <Footer />
         <FloatingDock />
       </body>

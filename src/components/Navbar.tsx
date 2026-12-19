@@ -41,9 +41,19 @@ export default function Navbar() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMegaOpen(false);
+        setMobileOpen(false);
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, []);
 
   const coreServices = KAYAN_SERVICES.filter((s) =>
@@ -123,6 +133,12 @@ export default function Navbar() {
                 className="relative"
                 onMouseEnter={() => setMegaOpen(true)}
                 onMouseLeave={() => setMegaOpen(false)}
+                onFocus={() => setMegaOpen(true)}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                    setMegaOpen(false);
+                  }
+                }}
               >
                 <Link
                   href={item.href}
@@ -339,7 +355,7 @@ export default function Navbar() {
             type="button"
             aria-label="فتح القائمة"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden p-2.5 rounded-xl border border-white/15 text-white hover:bg-white/10 transition-colors"
+            className="lg:hidden w-11 h-11 flex items-center justify-center rounded-xl border border-white/15 text-white hover:bg-white/10 transition-colors"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>

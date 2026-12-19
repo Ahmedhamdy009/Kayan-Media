@@ -83,7 +83,7 @@ export default function HomePage() {
                 return (
                   <div
                     key={`a-${idx}`}
-                    className={`h-16 w-40 px-4 rounded-xl border flex items-center justify-center shrink-0 transition-all duration-300 ${
+                    className={`h-20 w-44 px-4 rounded-xl border flex items-center justify-center shrink-0 transition-all duration-300 ${
                       darkTile
                         ? "bg-[#111116] border-white/10 hover:border-[#e11d35]/60"
                         : "bg-[#f6f6f8] border-black/10 hover:border-[#e11d35]/40"
@@ -92,7 +92,7 @@ export default function HomePage() {
                     <img
                       src={logo}
                       alt="شريك نجاح كيان ميديا"
-                      className="max-h-10 max-w-[122px] object-contain"
+                      className="max-h-12 max-w-[136px] object-contain"
                       loading="lazy"
                     />
                   </div>
@@ -108,7 +108,7 @@ export default function HomePage() {
                 return (
                   <div
                     key={`b-${idx}`}
-                    className={`h-16 w-40 px-4 rounded-xl border flex items-center justify-center shrink-0 transition-all duration-300 ${
+                    className={`h-20 w-44 px-4 rounded-xl border flex items-center justify-center shrink-0 transition-all duration-300 ${
                       darkTile
                         ? "bg-[#111116] border-white/10 hover:border-[#e11d35]/60"
                         : "bg-[#f6f6f8] border-black/10 hover:border-[#e11d35]/40"
@@ -117,7 +117,7 @@ export default function HomePage() {
                     <img
                       src={logo}
                       alt="شريك نجاح كيان ميديا"
-                      className="max-h-10 max-w-[122px] object-contain"
+                      className="max-h-12 max-w-[136px] object-contain"
                       loading="lazy"
                     />
                   </div>
@@ -228,7 +228,7 @@ export default function HomePage() {
                   )}
                 </div>
                 <div className="p-5 flex-1 flex flex-col justify-between gap-3">
-                  <h3 className="text-base font-extrabold text-[#070708] group-hover:text-[#e11d35] leading-snug line-clamp-2 transition-colors">
+                  <h3 className="text-base font-extrabold text-[#070708] group-hover:text-[#e11d35] leading-snug line-clamp-3 transition-colors">
                     {post.title}
                   </h3>
                   <span className="inline-flex items-center gap-1 text-xs font-bold text-zinc-700 group-hover:text-[#e11d35]">

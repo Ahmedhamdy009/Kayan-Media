@@ -71,12 +71,12 @@ export async function POST(req: Request) {
       });
     }
 
-    // Honest preview fallback — never pretend an email was delivered when RESEND_API_KEY is not configured!
+    // Honest fallback when email API key is not configured — never pretend an email was delivered
     return NextResponse.json({
       ok: true,
       deliveredByEmail: false,
       message:
-        "تم تجهيز بيانات طلبك بنجاح. إرسال البريد المباشر قيد التفعيل على هذه المعاينة — أرسل طلبك الآن عبر واتساب أو اتصل بنا مباشرةً لنرد عليك خلال ساعة عمل.",
+        "لضمان أسرع رد ومتابعة مباشرة مع مستشارنا، أرسل بياناتك الآن بضغطة واحدة عبر واتساب أو اتصل بنا مباشرةً — نرد خلال ساعة عمل.",
     });
   } catch {
     return NextResponse.json(

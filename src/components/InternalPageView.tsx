@@ -31,6 +31,9 @@ interface InternalPageProps {
   pageKind: "service" | "about" | "services-hub" | "portfolio-hub" | "portfolio-item" | "blog-hub" | "contact" | "faq" | "quote" | "post" | "preserved-page";
   title: string;
   matchedService?: ServiceItem;
+  wpHtml?: string;
+  wpExcerpt?: string;
+  wpWordCount?: number;
 }
 
 export default function InternalPageView({
@@ -38,7 +41,33 @@ export default function InternalPageView({
   pageKind,
   title,
   matchedService,
+  wpHtml,
+  wpExcerpt,
+  wpWordCount,
 }: InternalPageProps) {
+  const readingMinutes = wpWordCount ? Math.max(1, Math.round(wpWordCount / 220)) : 0;
+  const heroSubtitle = matchedService
+    ? matchedService.fullDesc
+    : wpExcerpt && wpExcerpt.length > 20
+    ? wpExcerpt.slice(0, 220)
+    : pageKind === "about"
+    ? "نعمل منذ عام 2008 على تقديم حلول رقمية متكاملة للشركات والمؤسسات في مصر والسعودية، بهوية احترافية ودعم مستمر ونتائج ملموسة."
+    : pageKind === "services-hub"
+    ? "استعرض خدمات كيان ميديا المتكاملة في تصميم المواقع والمتاجر والتطبيقات وتحسين محركات البحث والتسويق والأنظمة المؤسسية."
+    : pageKind === "portfolio-hub"
+    ? "استعرض سجل كيان ميديا الكامل من المشاريع المنفذة في مصر والسعودية وأوروبا عبر قطاعات الأعمال المتنوعة."
+    : pageKind === "blog-hub"
+    ? "مكتبة كيان ميديا المعرفية التي تضم مقالات متخصصة في تصميم المواقع وتحسين محركات البحث والتسويق الإلكتروني."
+    : pageKind === "faq"
+    ? "إجابات واضحة ومباشرة لأكثر الأسئلة شيوعاً حول التصميم، السيو، التكلفة، المواعيد، والاستضافة والدعم الفني."
+    : pageKind === "quote"
+    ? "حدّد متطلبات مشروعك في خطوات بسيطة لنجهّز لك عرض سعر واضح وخطة تنفيذ تناسب نشاطك."
+    : pageKind === "contact"
+    ? "املأ النموذج أدناه أو تواصل مباشرةً مع أقرب فرع في مدينة نصر أو المعادي — نرد خلال ساعة عمل."
+    : pageKind === "portfolio-item"
+    ? "تفاصيل مشروع نفذته شركة كيان ميديا وفق معايير التصميم المخصص وسرعة التحميل وتهيئة محركات البحث."
+    : "محتوى ومعلومات رسمية من كيان ميديا لمساعدتك على اتخاذ القرار الرقمي الأنسب لنشاطك التجاري.";
+
   return (
     <>
       {/* Page Hero (compact on contact page to avoid duplicate CTAs) */}
@@ -60,18 +89,13 @@ export default function InternalPageView({
               {title}
             </h1>
             <p className="text-zinc-200 text-base sm:text-lg leading-relaxed max-w-2xl">
-              {matchedService
-                ? matchedService.fullDesc
-                : pageKind === "about"
-                ? "نعمل منذ عام 2008 على تقديم حلول رقمية متكاملة للشركات والمؤسسات في مصر والسعودية، بهوية احترافية ودعم مستمر ونتائج ملموسة."
-                : pageKind === "portfolio-hub"
-                ? "استعرض سجل كيان ميديا الكامل من المشاريع المنفذة في مصر والسعودية وأوروبا عبر قطاعات الأعمال المتنوعة."
-                : pageKind === "blog-hub"
-                ? "مكتبة كيان ميديا المعرفية التي تضم مقالات متخصصة في تصميم المواقع وتحسين محركات البحث والتسويق الإلكتروني."
-                : pageKind === "contact"
-                ? "املأ النموذج أدناه أو تواصل مباشرةً مع أقرب فرع في مدينة نصر أو المعادي — نرد خلال ساعة عمل."
-                : "تعرّف على تفاصيل هذه الخدمة أو المقال من كيان ميديا، وتواصل معنا مباشرةً للحصول على استشارة مخصصة لمشروعك."}
+              {heroSubtitle}
             </p>
+            {pageKind === "post" && readingMinutes > 0 && (
+              <p className="text-xs font-bold text-[#ff8a98]">
+                مدة القراءة التقديرية: {readingMinutes} دقيقة • {wpWordCount?.toLocaleString("en-US")} كلمة
+              </p>
+            )}
             {pageKind !== "contact" && (
               <div className="flex flex-wrap gap-3 pt-2">
                 <a
@@ -381,33 +405,45 @@ export default function InternalPageView({
                 </div>
               )}
 
-              <div className="p-7 sm:p-9 rounded-2xl bg-[#f6f6f8] border border-black/10 space-y-4">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#e11d35]">
-                  <Layers className="w-4 h-4" />
-                  {pageKind === "portfolio-item"
-                    ? "مشروع رسمي ضمن سابقة أعمال كيان ميديا"
-                    : pageKind === "post"
-                    ? "مقال ضمن المكتبة المعرفية لكيان ميديا"
-                    : "صفحة رسمية محفوظة من موقع كيان ميديا"}
+              {wpHtml ? (
+                <article
+                  className="bg-white border border-black/10 rounded-2xl p-6 sm:p-10 shadow-sm wp-prose"
+                  dangerouslySetInnerHTML={{ __html: wpHtml }}
+                />
+              ) : (
+                <div className="p-7 sm:p-9 rounded-2xl bg-[#f6f6f8] border border-black/10 space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#c81228]">
+                    <Layers className="w-4 h-4" />
+                    {pageKind === "portfolio-item"
+                      ? "مشروع رسمي ضمن سابقة أعمال كيان ميديا"
+                      : pageKind === "post"
+                      ? "مقال ضمن المكتبة المعرفية لكيان ميديا"
+                      : "صفحة رسمية من موقع كيان ميديا"}
+                  </div>
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#070708]">{title}</h2>
+                  <p className="text-zinc-700 leading-relaxed text-sm sm:text-base">
+                    {heroSubtitle}
+                  </p>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-black text-[#070708]">{title}</h2>
-                <p className="text-zinc-700 leading-relaxed text-sm sm:text-base">
-                  {pageKind === "portfolio-item"
-                    ? "مشروع نفّذته شركة كيان ميديا وفق معايير التصميم المخصص وسرعة التحميل وتهيئة محركات البحث. يمكنك معاينة الموقع الحي للعميل مباشرةً أو التواصل معنا لتنفيذ منصة بمستوى مماثل لنشاطك التجاري."
-                    : pageKind === "post"
-                    ? "مقال إرشادي ضمن مكتبة كيان ميديا المعرفية لخدمات تصميم المواقع وتحسين محركات البحث والتسويق الإلكتروني. للحصول على استشارة عملية مرتبطة بموضوع هذا المقال، تواصل مع فريقنا مباشرةً."
-                    : "خدمة وحل رقمي من كيان ميديا مصمم لمساعدة الشركات في مصر والسعودية على بناء حضور قوي ومستقر عبر الإنترنت وزيادة المبيعات والاستفسارات."}
-                </p>
-                <div className="pt-3 flex flex-wrap gap-3">
+              )}
+
+              <div className="p-6 sm:p-8 rounded-2xl bg-[#070708] text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                  <h3 className="text-lg sm:text-xl font-black">هل لديك استفسار حول «{title}»؟</h3>
+                  <p className="text-xs sm:text-sm text-zinc-300 mt-1">
+                    تواصل مع فريق كيان ميديا مباشرةً — نرد خلال ساعة عمل.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-3 shrink-0">
                   {mediaItem?.liveUrl && (
                     <a
                       href={mediaItem.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-5 py-3 rounded-xl bg-[#070708] hover:bg-[#e11d35] text-white text-sm font-bold inline-flex items-center gap-2 transition-colors"
+                      className="px-5 py-3 rounded-xl bg-white hover:bg-zinc-200 text-[#070708] text-sm font-extrabold inline-flex items-center gap-2 transition-colors"
                     >
                       <ExternalLink className="w-4 h-4" />
-                      زيارة الموقع الحي للعميل
+                      زيارة الموقع الحي
                     </a>
                   )}
                   <a
@@ -419,7 +455,7 @@ export default function InternalPageView({
                     className="px-5 py-3 rounded-xl bg-[#e11d35] hover:bg-[#be1227] text-white text-sm font-bold inline-flex items-center gap-2 transition-colors"
                   >
                     <MessageCircle className="w-4 h-4" />
-                    تواصل للاستفسار أو عرض سعر مشابه
+                    تواصل عبر واتساب
                   </a>
                 </div>
               </div>

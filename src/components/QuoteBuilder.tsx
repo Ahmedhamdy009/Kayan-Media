@@ -243,7 +243,22 @@ export default function QuoteBuilder() {
                 <span className="text-zinc-500">الوقت المستهدف:</span>
                 <span className="font-bold text-left">{timeline}</span>
               </p>
+              {name.trim() && (
+                <p className="flex items-center justify-between gap-2 pt-2 border-t border-zinc-200">
+                  <span className="text-zinc-500">الاسم / الشركة:</span>
+                  <span className="font-bold text-left">{name.trim()}</span>
+                </p>
+              )}
+              {notes.trim() && (
+                <p className="pt-2 border-t border-zinc-200 text-xs text-zinc-700">
+                  <span className="text-zinc-500 block mb-0.5">التفاصيل الإضافية:</span>
+                  {notes.trim()}
+                </p>
+              )}
             </div>
+            <p className="text-xs text-zinc-600 mb-4 -mt-3 leading-relaxed">
+              تُحدد التكلفة الدقيقة والجدول الزمني بعد مراجعة ملخص طلبك والرد خلال ساعة عمل.
+            </p>
 
             <div className="space-y-3">
               <a

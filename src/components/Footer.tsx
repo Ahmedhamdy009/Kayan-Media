@@ -161,7 +161,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-300">
           <p>
             © {new Date().getFullYear()} كيان ميديا للحلول الرقمية وتصميم المواقع. جميع الحقوق
             محفوظة.
