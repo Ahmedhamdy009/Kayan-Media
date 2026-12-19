@@ -1,11 +1,6 @@
 import Link from "next/link";
-import { ArrowLeft, CreditCard, Phone, MessageCircle, ArrowUpLeft } from "lucide-react";
-import {
-  KAYAN_BRAND,
-  PARTNER_LOGOS,
-  TECH_PARTNERS,
-  PAYMENT_INTEGRATIONS,
-} from "@/data/kayan-data";
+import { ArrowLeft, Phone, MessageCircle, ArrowUpLeft } from "lucide-react";
+import { KAYAN_BRAND, PARTNER_LOGOS } from "@/data/kayan-data";
 import seoRoutes from "@/data/kayan-seo-routes.json";
 import HeroShowcaseV2 from "@/components/HeroShowcaseV2";
 import ServicesStageV2 from "@/components/ServicesStageV2";
@@ -15,6 +10,7 @@ import ProcessTimelineV2 from "@/components/ProcessTimelineV2";
 import PerformanceCompareV2 from "@/components/PerformanceCompareV2";
 import QuoteBuilder from "@/components/QuoteBuilder";
 import TestimonialsEditorialV2 from "@/components/TestimonialsEditorialV2";
+import InfrastructureSectionV4 from "@/components/InfrastructureSectionV4";
 import FaqAccordion from "@/components/FaqAccordion";
 import ContactSection from "@/components/ContactSection";
 
@@ -120,55 +116,11 @@ export default function HomePage() {
       {/* 8. INTERACTIVE INSTANT QUOTE BUILDER */}
       <QuoteBuilder />
 
-      {/* 9. EDITORIAL PULL-QUOTE TESTIMONIALS + VALUES MANIFESTO */}
+      {/* 9. AUTO-SLIDER TESTIMONIALS + REAL YOUTUBE VIDEOS + VALUES */}
       <TestimonialsEditorialV2 />
 
-      {/* 10. PAYMENT GATEWAYS & CLOUD INFRASTRUCTURE */}
-      <section className="py-12 bg-[#0e0e11] text-white border-y border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <span className="w-10 h-10 rounded-xl bg-[#e11d35] flex items-center justify-center shrink-0">
-                <CreditCard className="w-5 h-5 text-white" />
-              </span>
-              <div>
-                <h3 className="text-base sm:text-lg font-extrabold">
-                  بوابات الدفع والاستضافة العالمية المعتمدة
-                </h3>
-                <p className="text-xs text-zinc-400">
-                  تكامل مباشر وآمن للبيع والتحصيل داخل مصر والسعودية والخليج
-                </p>
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {PAYMENT_INTEGRATIONS.map((pg) => (
-                <span
-                  key={pg}
-                  className="px-3.5 py-1.5 rounded-lg bg-white/[0.06] border border-white/10 text-xs font-bold text-zinc-200 hover:border-[#e11d35]/60 transition-colors"
-                >
-                  {pg}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="pt-6 border-t border-white/10 flex flex-wrap items-center justify-center sm:justify-between gap-8">
-            {TECH_PARTNERS.map((tp) => (
-              <div
-                key={tp.name}
-                className="h-9 flex items-center bg-white/95 px-4 py-1.5 rounded-lg opacity-85 hover:opacity-100 transition-opacity"
-              >
-                <img
-                  src={tp.img}
-                  alt={tp.name}
-                  className="max-h-6 w-auto object-contain"
-                  loading="lazy"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 10. ENTERPRISE HOSTING, CLOUD SECURITY & PAYMENT INTEGRATIONS */}
+      <InfrastructureSectionV4 />
 
       {/* 11. NEWSPAPER-STYLE HAIRLINE ARTICLES INDEX */}
       <section className="py-20 sm:py-28 bg-white border-b border-black/8">

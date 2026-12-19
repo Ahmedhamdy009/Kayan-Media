@@ -1,66 +1,159 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Star, Quote } from "lucide-react";
+import {
+  Star,
+  Quote,
+  Play,
+  ArrowRight,
+  ArrowLeft,
+  Pause,
+  ExternalLink,
+  X,
+} from "lucide-react";
 import { TESTIMONIALS, CORE_VALUES } from "@/data/kayan-data";
+
+const AUTO_INTERVAL_MS = 4000;
+
+const VIDEO_TESTIMONIALS = [
+  {
+    id: "7PxXWEQQ5RQ",
+    name: "أبو فهد القحطاني",
+    role: "المملكة العربية السعودية",
+    project: "تجربة تطوير متجر إلكتروني متكامل",
+    thumb: "https://i.ytimg.com/vi/7PxXWEQQ5RQ/hqdefault.jpg",
+  },
+  {
+    id: "02Q6YkQ2U7E",
+    name: "المهندس صالح الرشيد",
+    role: "المملكة العربية السعودية",
+    project: "تجربة تحسين محركات البحث والبرمجة",
+    thumb: "https://i.ytimg.com/vi/02Q6YkQ2U7E/hqdefault.jpg",
+  },
+];
 
 export default function TestimonialsEditorialV2() {
   const [idx, setIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [activeVideoId, setActiveVideoId] = useState<string | null>(null);
+
   const current = TESTIMONIALS[idx];
 
+  useEffect(() => {
+    if (paused || activeVideoId) return;
+    const timer = setInterval(() => {
+      setIdx((prev) => (prev + 1) % TESTIMONIALS.length);
+    }, AUTO_INTERVAL_MS);
+    return () => clearInterval(timer);
+  }, [paused, activeVideoId]);
+
   return (
-    <section className="py-20 sm:py-28 bg-white">
+    <section
+      id="testimonials"
+      className="py-20 sm:py-28 bg-white"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-20">
-        {/* Asymmetric Luxury Pull-Quote */}
+        {/* 1. Auto-Advancing Editorial Testimonial Slider */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-4 space-y-5">
-            <p className="text-xs font-extrabold text-[#e11d35] tracking-wider flex items-center gap-2">
-              <span className="w-8 h-[2px] bg-[#e11d35]" />
-              شهادات عملائنا الحقيقية
-            </p>
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-extrabold text-[#e11d35] tracking-wider flex items-center gap-2">
+                <span className="w-8 h-[2px] bg-[#e11d35]" />
+                شهادات عملائنا الحقيقية
+              </p>
+              <button
+                type="button"
+                onClick={() => setPaused((p) => !p)}
+                aria-label={paused ? "تشغيل التبديل التلقائي" : "إيقاف مؤقت"}
+                className="p-1.5 rounded-lg border border-black/10 text-zinc-500 hover:text-[#e11d35] hover:border-[#e11d35] transition-colors cursor-pointer"
+              >
+                {paused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
+              </button>
+            </div>
             <h2 className="text-3xl sm:text-4xl font-black text-[#070708] leading-tight">
               ثقة ممتدة في مصر والسعودية منذ 2008
             </h2>
-            <div className="space-y-2 pt-2">
-              {TESTIMONIALS.map((t, i) => (
-                <button
-                  key={t.name}
-                  type="button"
-                  onClick={() => setIdx(i)}
-                  className={`w-full p-3.5 rounded-xl flex items-center gap-3 text-right transition-all cursor-pointer border ${
-                    i === idx
-                      ? "bg-[#070708] text-white border-[#070708] shadow-lg"
-                      : "bg-[#f6f6f8] text-[#070708] border-transparent hover:border-black/15"
-                  }`}
-                >
-                  <img
-                    src={t.image}
-                    alt={t.name}
-                    className="w-10 h-10 rounded-full object-cover shrink-0 border border-white/20"
-                  />
-                  <div className="min-w-0">
-                    <p className="font-bold text-sm truncate">{t.name}</p>
-                    <p className={`text-[11px] truncate ${i === idx ? "text-zinc-400" : "text-zinc-500"}`}>
-                      {t.role}
-                    </p>
-                  </div>
-                </button>
-              ))}
+            <div className="space-y-2.5 pt-2">
+              {TESTIMONIALS.map((t, i) => {
+                const isActive = i === idx;
+                return (
+                  <button
+                    key={t.name}
+                    type="button"
+                    onClick={() => setIdx(i)}
+                    className={`w-full p-3.5 rounded-xl flex items-center gap-3 text-right transition-all cursor-pointer border relative overflow-hidden ${
+                      isActive
+                        ? "bg-[#070708] text-white border-[#070708] shadow-lg"
+                        : "bg-[#f6f6f8] text-[#070708] border-transparent hover:border-black/15"
+                    }`}
+                  >
+                    <img
+                      src={t.image}
+                      alt={t.name}
+                      className="w-11 h-11 rounded-full object-cover shrink-0 border-2 border-white/25"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="font-bold text-sm truncate">{t.name}</p>
+                      <p
+                        className={`text-[11px] truncate ${
+                          isActive ? "text-zinc-400" : "text-zinc-500"
+                        }`}
+                      >
+                        {t.role}
+                      </p>
+                    </div>
+                    {isActive && !paused && !activeVideoId && (
+                      <motion.span
+                        key={`prog-${idx}`}
+                        initial={{ scaleX: 0 }}
+                        animate={{ scaleX: 1 }}
+                        transition={{ duration: AUTO_INTERVAL_MS / 1000, ease: "linear" }}
+                        style={{ transformOrigin: "100% 50%" }}
+                        className="absolute bottom-0 inset-x-0 h-[3px] bg-[#e11d35]"
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => setIdx((i) => (i - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)}
+                className="w-9 h-9 rounded-lg border border-black/15 hover:bg-[#070708] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                aria-label="الشهادة السابقة"
+              >
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setIdx((i) => (i + 1) % TESTIMONIALS.length)}
+                className="w-9 h-9 rounded-lg border border-black/15 hover:bg-[#e11d35] hover:border-[#e11d35] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                aria-label="الشهادة التالية"
+              >
+                <ArrowLeft className="w-4 h-4" />
+              </button>
+              <span className="text-xs font-mono text-zinc-400 mr-2">
+                {String(idx + 1).padStart(2, "0")} / {String(TESTIMONIALS.length).padStart(2, "0")}
+              </span>
             </div>
           </div>
 
           <div className="lg:col-span-8">
-            <div className="relative border-r-4 border-[#e11d35] bg-[#f6f6f8] rounded-l-3xl p-8 sm:p-12 lg:p-14 min-h-[300px] flex flex-col justify-between">
-              <Quote className="w-14 h-14 text-[#e11d35]/15 absolute top-6 left-6" />
+            <div className="relative border-r-4 border-[#e11d35] bg-[#f6f6f8] rounded-l-3xl p-8 sm:p-12 lg:p-14 min-h-[320px] flex flex-col justify-between overflow-hidden">
+              <Quote className="w-16 h-16 text-[#e11d35]/12 absolute top-6 left-6" />
               <AnimatePresence mode="wait">
                 <motion.div
                   key={current.name}
-                  initial={{ opacity: 0, y: 14 }}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
+                  exit={{ opacity: 0, y: -12 }}
                   transition={{ duration: 0.35 }}
-                  className="space-y-6"
+                  className="space-y-6 relative z-10"
                 >
                   <div className="flex items-center gap-1 text-[#e11d35]">
                     {[...Array(5)].map((_, s) => (
@@ -70,12 +163,19 @@ export default function TestimonialsEditorialV2() {
                   <blockquote className="text-xl sm:text-3xl font-extrabold text-[#070708] leading-snug">
                     &ldquo;{current.quote}&rdquo;
                   </blockquote>
-                  <div className="pt-4 border-t border-black/10 flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                      <p className="font-black text-[#070708] text-base">{current.name}</p>
-                      <p className="text-xs text-zinc-500 mt-0.5">{current.role}</p>
+                  <div className="pt-5 border-t border-black/10 flex flex-wrap items-center justify-between gap-4">
+                    <div className="flex items-center gap-3.5">
+                      <img
+                        src={current.image}
+                        alt={current.name}
+                        className="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm"
+                      />
+                      <div>
+                        <p className="font-black text-[#070708] text-base">{current.name}</p>
+                        <p className="text-xs text-zinc-500 mt-0.5">{current.role}</p>
+                      </div>
                     </div>
-                    <span className="px-3 py-1.5 rounded-full bg-white border border-black/10 text-xs font-bold text-[#e11d35]">
+                    <span className="px-3.5 py-1.5 rounded-full bg-white border border-black/10 text-xs font-bold text-[#e11d35]">
                       {current.project}
                     </span>
                   </div>
@@ -85,7 +185,65 @@ export default function TestimonialsEditorialV2() {
           </div>
         </div>
 
-        {/* Hairline Architectural Values Manifesto (NO boxes!) */}
+        {/* 2. Real Client Video Testimonials (Pulled directly from kayanmedia.com!) */}
+        <div className="pt-14 border-t border-black/10 space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-extrabold text-[#e11d35] tracking-wider mb-2">
+                آراء حقيقية بالصوت والصورة
+              </p>
+              <h3 className="text-2xl sm:text-3xl font-black text-[#070708]">
+                شاهد تجارب عملائنا بالفيديو مباشرةً
+              </h3>
+            </div>
+            <a
+              href="https://www.youtube.com/@Kayanmediaa"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#070708] hover:text-[#e11d35] transition-colors"
+            >
+              زيارة قناة يوتيوب الرسمية
+              <ExternalLink className="w-4 h-4 text-[#e11d35]" />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {VIDEO_TESTIMONIALS.map((vid) => (
+              <div
+                key={vid.id}
+                onClick={() => setActiveVideoId(vid.id)}
+                className="group relative rounded-2xl overflow-hidden bg-[#070708] border border-black/15 shadow-xl cursor-pointer"
+              >
+                <div className="relative aspect-[16/9] overflow-hidden">
+                  <img
+                    src={vid.thumb}
+                    alt={vid.name}
+                    loading="lazy"
+                    className="w-full h-full object-cover opacity-85 group-hover:scale-105 group-hover:opacity-100 transition-all duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent" />
+                  <span className="w-16 h-16 rounded-full bg-[#e11d35] group-hover:scale-110 text-white flex items-center justify-center shadow-[0_12px_35px_rgba(225,29,53,0.6)] transition-transform absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+                    <Play className="w-7 h-7 fill-white mr-0.5" />
+                  </span>
+                  <div className="absolute inset-x-0 bottom-0 p-5 flex items-end justify-between gap-3">
+                    <div>
+                      <p className="text-[11px] font-bold text-[#ff8a98]">{vid.role}</p>
+                      <p className="text-white font-black text-lg leading-tight mt-0.5">
+                        {vid.name}
+                      </p>
+                      <p className="text-zinc-300 text-xs mt-1">{vid.project}</p>
+                    </div>
+                    <span className="px-2.5 py-1 rounded-full bg-white/15 backdrop-blur text-white text-[10px] font-bold shrink-0">
+                      فيديو رسمي
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 3. Hairline Architectural Values Manifesto */}
         <div className="pt-12 border-t border-black/10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {CORE_VALUES.map((v, i) => (
@@ -100,6 +258,47 @@ export default function TestimonialsEditorialV2() {
           </div>
         </div>
       </div>
+
+      {/* Video Lightbox Modal */}
+      <AnimatePresence>
+        {activeVideoId && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setActiveVideoId(null)}
+            className="fixed inset-0 z-[85] bg-black/92 backdrop-blur-md p-4 sm:p-8 flex items-center justify-center"
+          >
+            <motion.div
+              initial={{ scale: 0.94, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-4xl bg-[#0a0a0d] border border-white/15 rounded-2xl overflow-hidden shadow-2xl"
+            >
+              <div className="px-4 py-3 bg-[#15151b] border-b border-white/10 flex items-center justify-between">
+                <span className="text-sm font-bold text-white">شهادة عميل كيان ميديا</span>
+                <button
+                  type="button"
+                  onClick={() => setActiveVideoId(null)}
+                  className="p-1.5 rounded-lg bg-white/10 hover:bg-[#e11d35] text-white cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+              <div className="aspect-video bg-black">
+                <iframe
+                  src={`https://www.youtube.com/embed/${activeVideoId}?autoplay=1`}
+                  title="شهادة عميل كيان ميديا"
+                  className="w-full h-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

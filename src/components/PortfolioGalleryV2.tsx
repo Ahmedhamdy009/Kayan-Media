@@ -20,6 +20,9 @@ import {
   Globe,
   Sparkles,
   ChevronDown,
+  Lock,
+  Zap,
+  ShieldCheck,
 } from "lucide-react";
 import { KAYAN_BRAND } from "@/data/kayan-data";
 
@@ -633,77 +636,116 @@ export default function PortfolioGalleryV2() {
           </div>
         </div>
 
-        {/* 2. Heroic Dual-Device Live Spotlight Stage (Desktop + Overlapping Mobile Frame) */}
+        {/* 2. Heroic Full-Width Desktop Browser Spotlight Stage + Thumbnail Rail */}
         <div className="mt-10 mb-14 rounded-3xl bg-gradient-to-br from-[#14141a] via-[#0e0e13] to-[#0a0a0d] border border-white/12 p-5 sm:p-8 lg:p-10 shadow-[0_35px_95px_-25px_rgba(0,0,0,0.9)] relative overflow-hidden">
           <div className="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-[#e11d35]/15 blur-[100px] pointer-events-none" />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
-            {/* Dual Device Showcase */}
-            <div className="lg:col-span-7 relative pb-8 sm:pb-6 pl-0 sm:pl-12">
-              {/* Desktop Browser */}
-              <div className="rounded-2xl overflow-hidden bg-[#18181f] border border-white/15 shadow-2xl">
-                <div className="h-9 px-4 bg-[#101015] border-b border-white/10 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#e11d35]" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-zinc-600" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
+            {/* Crisp Full-Frame Desktop Browser Showcase (Zero cropped phone sliver) */}
+            <div className="lg:col-span-7 space-y-4">
+              <div className="rounded-2xl p-1.5 bg-gradient-to-br from-white/20 via-white/5 to-[#e11d35]/25 shadow-[0_28px_75px_-20px_rgba(0,0,0,0.95)]">
+                <div className="rounded-[14px] overflow-hidden bg-[#121218] border border-white/10">
+                  {/* Premium Browser Chrome */}
+                  <div className="h-10 px-4 bg-[#181820] border-b border-white/10 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#e11d35]" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-zinc-600" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
+                    </div>
+                    <div
+                      dir="ltr"
+                      className="flex-1 max-w-[300px] px-3 py-1 rounded-lg bg-black/60 border border-white/10 text-[11px] font-mono text-zinc-300 flex items-center justify-center gap-1.5 truncate"
+                    >
+                      <Lock className="w-3 h-3 text-emerald-400 shrink-0" />
+                      <span className="truncate">{spotlight.domain}</span>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#e11d35]/15 text-[#ff8a98] text-[9px] font-bold">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#e11d35] animate-pulse" />
+                        LIVE
+                      </span>
+                      <a
+                        href={spotlight.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-zinc-400 hover:text-white transition-colors"
+                        aria-label="زيارة الموقع الحي"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
                   </div>
+
+                  {/* Crisp Full Screenshot */}
                   <div
-                    dir="ltr"
-                    className="px-3 py-1 rounded bg-black/60 border border-white/10 text-[11px] font-mono text-zinc-300 truncate max-w-[260px]"
+                    onClick={() => openLightboxByProject(spotlight)}
+                    className="aspect-[16/10] bg-black overflow-hidden cursor-pointer relative group"
                   >
-                    https://{spotlight.domain}
+                    <AnimatePresence mode="wait">
+                      <motion.img
+                        key={spotlight.id}
+                        src={spotlight.image}
+                        alt={spotlight.title}
+                        initial={{ opacity: 0, scale: 1.03 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.45 }}
+                        className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700"
+                      />
+                    </AnimatePresence>
+                    <span className="absolute top-3 left-3 px-3 py-1.5 rounded-full bg-black/80 backdrop-blur border border-white/15 text-[11px] font-bold text-white opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center gap-1.5">
+                      <Maximize2 className="w-3.5 h-3.5 text-[#e11d35]" />
+                      معاينة بالحجم الكامل
+                    </span>
                   </div>
-                  <a
-                    href={spotlight.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-zinc-400 hover:text-white transition-colors"
-                    aria-label="زيارة الموقع الحي"
-                  >
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-                <div
-                  onClick={() => openLightboxByProject(spotlight)}
-                  className="aspect-[16/10] bg-black overflow-hidden cursor-pointer relative group"
-                >
-                  <AnimatePresence mode="wait">
-                    <motion.img
-                      key={spotlight.id}
-                      src={spotlight.image}
-                      alt={spotlight.title}
-                      initial={{ opacity: 0, scale: 1.04 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.45 }}
-                      className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700"
-                    />
-                  </AnimatePresence>
-                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur border border-white/15 text-[10px] font-bold text-white opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center gap-1">
-                    <Maximize2 className="w-3 h-3 text-[#e11d35]" />
-                    معاينة مكبرة
-                  </span>
+
+                  {/* Sleek Technical Spec Telemetry Strip */}
+                  <div className="px-4 py-2.5 bg-[#0e0e13] border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-[11px]">
+                    <div className="flex items-center gap-4 text-zinc-300 font-semibold">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Zap className="w-3.5 h-3.5 text-[#e11d35]" />
+                        سرعة تحميل عالية
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <ShieldCheck className="w-3.5 h-3.5 text-[#e11d35]" />
+                        SSL وحماية كاملة
+                      </span>
+                      <span className="hidden sm:inline-flex items-center gap-1.5">
+                        <Smartphone className="w-3.5 h-3.5 text-[#e11d35]" />
+                        متجاوب 100%
+                      </span>
+                    </div>
+                    <span className="font-mono text-[10px] text-zinc-500">
+                      SEO &amp; UX READY
+                    </span>
+                  </div>
                 </div>
               </div>
 
-              {/* Overlapping Mobile Responsive Frame */}
-              <div className="hidden sm:block absolute left-0 bottom-0 w-[132px] lg:w-[152px] rounded-[22px] p-1.5 bg-[#1b1b22] border border-white/20 shadow-[0_25px_55px_-12px_rgba(0,0,0,0.95)]">
-                <div className="w-10 h-1 bg-zinc-700 rounded-full mx-auto my-1" />
-                <div className="rounded-[15px] overflow-hidden aspect-[9/16] bg-black border border-white/10">
-                  <AnimatePresence mode="wait">
-                    <motion.img
-                      key={`${spotlight.id}-m`}
-                      src={spotlight.image}
-                      alt={spotlight.title}
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.4 }}
-                      className="w-full h-full object-cover object-top"
-                    />
-                  </AnimatePresence>
-                </div>
+              {/* Clean Clickable Visual Thumbnail Rail (All 6 Flagships) */}
+              <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+                {featuredList.map((f, i) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => setSpotIdx(i)}
+                    className={`rounded-xl overflow-hidden border transition-all cursor-pointer group ${
+                      i === spotIdx
+                        ? "border-[#e11d35] ring-2 ring-[#e11d35]/35 scale-[1.02]"
+                        : "border-white/10 opacity-60 hover:opacity-100 hover:border-white/30"
+                    }`}
+                    title={f.title}
+                  >
+                    <div className="aspect-[16/10] bg-black overflow-hidden">
+                      <img
+                        src={f.image}
+                        alt={f.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover object-top"
+                      />
+                    </div>
+                  </button>
+                ))}
               </div>
             </div>
 
@@ -956,20 +998,21 @@ export default function PortfolioGalleryV2() {
                 transition={{ duration: 0.4, delay: (idx % 6) * 0.04 }}
                 className="group bg-[#111116] border border-white/10 hover:border-[#e11d35]/70 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col hover:-translate-y-1 hover:shadow-[0_24px_60px_-20px_rgba(225,29,53,0.22)]"
               >
-                {/* Mini Browser Chrome Bar */}
-                <div className="h-8 px-3 bg-[#18181f] border-b border-white/8 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1">
-                    <span className="w-2 h-2 rounded-full bg-[#e11d35]/80" />
+                {/* Refined Mini Browser Chrome Bar */}
+                <div className="h-8.5 px-3 bg-[#17171f] border-b border-white/10 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <span className="w-2 h-2 rounded-full bg-[#e11d35]" />
                     <span className="w-2 h-2 rounded-full bg-zinc-600" />
                     <span className="w-2 h-2 rounded-full bg-zinc-700" />
                   </div>
                   <span
                     dir="ltr"
-                    className="text-[10px] font-mono text-zinc-400 truncate max-w-[180px]"
+                    className="text-[10px] font-mono text-zinc-300 bg-black/40 border border-white/8 px-2 py-0.5 rounded flex items-center gap-1 truncate max-w-[180px]"
                   >
-                    {item.domain}
+                    <Lock className="w-2.5 h-2.5 text-emerald-400 shrink-0" />
+                    <span className="truncate">{item.domain}</span>
                   </span>
-                  <span className="text-[10px] font-bold text-zinc-300">{item.market}</span>
+                  <span className="text-[10px] font-bold text-zinc-300 shrink-0">{item.market}</span>
                 </div>
 
                 {/* Real Screenshot */}
