@@ -99,6 +99,24 @@ body {
   animation: kayan-marquee-ltr 46s linear infinite;
 }
 
+/* Soft horizontal fade mask so marquee logo strips never clip sharply at edges */
+.marquee-fade {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+}
+
 .animate-marquee-ticker {
   display: flex;
   width: max-content;

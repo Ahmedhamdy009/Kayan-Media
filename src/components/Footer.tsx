@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { Phone, Mail, MapPin, ArrowLeft, MessageCircle, ShieldCheck } from "lucide-react";
+import { Phone, Mail, MapPin, ArrowLeft, ShieldCheck } from "lucide-react";
 import { KAYAN_BRAND, KAYAN_SERVICES, PAYMENT_INTEGRATIONS } from "@/data/kayan-data";
+import { PaymentLogoMark } from "@/components/PaymentLogos";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 export default function Footer() {
   return (
@@ -35,7 +37,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/15 hover:border-emerald-500/60 hover:text-emerald-400 text-white text-xs font-bold transition-colors"
               >
-                <MessageCircle className="w-3.5 h-3.5" />
+                <WhatsAppIcon className="w-3.5 h-3.5" />
                 راسلنا واتساب
               </a>
             </div>
@@ -151,10 +153,9 @@ export default function Footer() {
             {PAYMENT_INTEGRATIONS.map((pg) => (
               <span
                 key={pg}
-                dir="ltr"
-                className="px-3 py-1.5 rounded-lg bg-white text-[#070708] border border-white/20 text-[11px] font-black tracking-tight shadow-sm"
+                className="inline-flex items-center justify-center h-9 px-3 rounded-lg bg-white border border-white/20 shadow-sm"
               >
-                {pg}
+                <PaymentLogoMark name={pg} size="sm" />
               </span>
             ))}
           </div>

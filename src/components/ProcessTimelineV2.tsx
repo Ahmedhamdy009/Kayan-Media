@@ -32,7 +32,7 @@ export default function ProcessTimelineV2() {
   const lineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
-    <section className="py-20 sm:py-28 bg-white">
+    <section className="py-14 sm:py-16 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Sticky Editorial Title + Project Assurance Card */}

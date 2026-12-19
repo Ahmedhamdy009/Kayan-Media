@@ -54,7 +54,7 @@ export default function TestimonialsEditorialV2() {
   return (
     <section
       id="testimonials"
-      className="py-20 sm:py-28 bg-[#f6f6f8] border-t-2 border-black/10 relative"
+      className="py-14 sm:py-16 bg-[#f6f6f8] border-t-2 border-black/10 relative"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >

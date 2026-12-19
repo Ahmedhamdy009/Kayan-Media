@@ -5,7 +5,6 @@ import {
   Phone,
   Mail,
   MapPin,
-  MessageCircle,
   Send,
   CheckCircle2,
   Clock,
@@ -14,6 +13,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { KAYAN_BRAND } from "@/data/kayan-data";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 const BRANCH_MAPS = [
   "https://www.google.com/maps/search/?api=1&query=2+%D9%85%D8%AD%D8%B3%D9%86+%D8%B1%D8%B4%D8%AF%D9%8A+%D9%85%D8%AF%D9%8A%D9%86%D8%A9+%D9%86%D8%B5%D8%B1+%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9",
@@ -85,7 +85,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="py-20 sm:py-24 bg-editorial-dark bg-[#070708] text-white relative overflow-hidden"
+      className="py-14 sm:py-16 bg-editorial-dark bg-[#070708] text-white relative overflow-hidden"
     >
       <div className="absolute bottom-0 right-0 w-[420px] h-[420px] bg-[#e11d35]/12 rounded-full blur-[130px] pointer-events-none" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
@@ -120,7 +120,7 @@ export default function ContactSection() {
                 rel="noopener noreferrer"
                 className="flex-1 py-3.5 px-5 rounded-xl bg-[#007a52] hover:bg-[#006342] text-white font-bold text-sm flex items-center justify-center gap-2 transition-all"
               >
-                <MessageCircle className="w-4 h-4" />
+                <WhatsAppIcon className="w-4 h-4" />
                 واتساب مباشر
               </a>
             </div>
@@ -183,7 +183,7 @@ export default function ContactSection() {
                 {result.deliveredByEmail ? (
                   <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
                 ) : (
-                  <MessageCircle className="w-12 h-12 text-[#e11d35] mx-auto" />
+                  <WhatsAppIcon className="w-12 h-12 text-[#e11d35] mx-auto" />
                 )}
                 <h4 className="text-xl font-black text-[#070708]">
                   {result.deliveredByEmail
@@ -200,7 +200,7 @@ export default function ContactSection() {
                     rel="noopener noreferrer"
                     className="py-3 px-6 rounded-xl bg-[#007a52] hover:bg-[#006342] text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors"
                   >
-                    <MessageCircle className="w-4 h-4" />
+                    <WhatsAppIcon className="w-4 h-4" />
                     إرسال التفاصيل عبر واتساب
                   </a>
                   <a

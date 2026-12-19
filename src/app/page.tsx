@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowLeft, Phone, MessageCircle, ArrowUpLeft } from "lucide-react";
+import { ArrowLeft, Phone, ArrowUpLeft } from "lucide-react";
 import { KAYAN_BRAND, PARTNER_LOGOS } from "@/data/kayan-data";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import seoRoutes from "@/data/kayan-seo-routes.json";
 import featuredPostsData from "@/data/featured-posts.json";
 import HeroShowcaseV2 from "@/components/HeroShowcaseV2";
@@ -70,13 +71,13 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="py-8 bg-white space-y-4 overflow-hidden">
+        <div className="py-6 bg-white space-y-3.5 overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between text-xs font-bold text-zinc-600">
             <span>شركاء النجاح — علامات تجارية ومؤسسات وثقت في كيان ميديا</span>
             <span className="text-[#e11d35] font-extrabold">+500 عميل</span>
           </div>
 
-          <div className="overflow-hidden">
+          <div className="overflow-hidden marquee-fade">
             <div className="animate-marquee-slow items-center gap-5 px-4">
               {[...logoRowA, ...logoRowA, ...logoRowA].map((logo, idx) => {
                 const darkTile = isLightInkLogo(logo);
@@ -101,7 +102,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="overflow-hidden">
+          <div className="overflow-hidden marquee-fade">
             <div className="animate-marquee-reverse items-center gap-5 px-4">
               {[...logoRowB, ...logoRowB, ...logoRowB].map((logo, idx) => {
                 const darkTile = isLightInkLogo(logo);
@@ -150,7 +151,7 @@ export default function HomePage() {
       <InfrastructureSectionV4 />
 
       {/* 10. SPLIT FAQ + DIRECT EXPERT CALLOUT */}
-      <section className="py-20 sm:py-24 bg-[#f6f6f8]">
+      <section className="py-14 sm:py-16 bg-[#f6f6f8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-5">
             <p className="text-xs font-extrabold text-[#e11d35] tracking-wider flex items-center gap-2">
@@ -177,7 +178,7 @@ export default function HomePage() {
                 rel="noopener noreferrer"
                 className="py-3.5 px-5 rounded-xl bg-white border border-black/15 hover:border-[#007a52] text-[#070708] font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors"
               >
-                <MessageCircle className="w-4 h-4 text-[#007a52]" />
+                <WhatsAppIcon className="w-4 h-4 text-[#007a52]" />
                 اسألنا عبر واتساب
               </a>
             </div>
@@ -188,12 +189,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 11. CLOSING HIGH-CONTRAST CONTACT & HONEST VALIDATED FORM */}
-      <ContactSection />
-
-      {/* 12. COMPACT 3-CARD FRESH ARTICLES STRIP (SEO Freshness without Scroll Bloat) */}
-      <section className="py-16 bg-white border-t border-black/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+      {/* 11. COMPACT 3-CARD FRESH ARTICLES STRIP (Moved BEFORE Contact so Contact closes the page!) */}
+      <section className="py-12 sm:py-14 bg-white border-t border-black/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <p className="text-xs font-extrabold text-[#e11d35] mb-1">المكتبة المعرفية</p>
@@ -241,6 +239,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* 12. CLOSING HIGH-CONTRAST CONTACT & HONEST VALIDATED FORM */}
+      <ContactSection />
     </>
   );
 }

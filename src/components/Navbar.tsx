@@ -5,7 +5,6 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Phone,
-  MessageCircle,
   ChevronDown,
   Menu,
   X,
@@ -22,6 +21,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { KAYAN_BRAND, KAYAN_SERVICES, MAIN_NAV } from "@/data/kayan-data";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 const SERVICE_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   "web-design": Globe,
@@ -71,34 +71,34 @@ export default function Navbar() {
           : "bg-[#070708]/80 backdrop-blur-md border-b border-white/5"
       }`}
     >
-      {/* Slim Executive Utility Bar */}
-      <div className="hidden lg:block border-b border-white/[0.06] bg-black/50">
-        <div className="max-w-[1640px] mx-auto px-6 lg:px-14 xl:px-20 h-8 flex items-center justify-between text-[11px] text-zinc-300">
+      {/* Slim Executive Utility Bar — crisp legible contrast */}
+      <div className="hidden lg:block border-b border-white/[0.08] bg-black/75">
+        <div className="max-w-[1640px] mx-auto px-6 lg:px-14 xl:px-20 h-8 flex items-center justify-between text-xs text-zinc-200">
           <div className="flex items-center gap-4">
-            <span className="flex items-center gap-2 font-medium">
+            <span className="flex items-center gap-2 font-semibold">
               <span className="w-1.5 h-1.5 rounded-full bg-[#e11d35]" />
               خبرة رقمية منذ 2008 في مصر والسعودية
             </span>
-            <span className="text-white/15">|</span>
-            <span className="text-zinc-400">فروعنا: مدينة نصر • المعادي</span>
+            <span className="text-white/20">|</span>
+            <span className="text-zinc-200">فروعنا: مدينة نصر • المعادي</span>
           </div>
           <div className="flex items-center gap-5">
             <a
               href={`mailto:${KAYAN_BRAND.emailPrimary}`}
-              className="hover:text-white transition-colors font-mono text-zinc-400"
+              className="hover:text-white transition-colors font-mono text-zinc-200"
             >
               {KAYAN_BRAND.emailPrimary}
             </a>
-            <span className="text-white/15">|</span>
+            <span className="text-white/20">|</span>
             <a
               href={`https://wa.me/${KAYAN_BRAND.whatsapp}?text=${encodeURIComponent(
                 "مرحباً كيان ميديا، أرغب في الاستفسار عن خدماتكم."
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-bold transition-colors"
+              className="inline-flex items-center gap-1.5 text-emerald-300 hover:text-emerald-200 font-bold transition-colors"
             >
-              <MessageCircle className="w-3.5 h-3.5" />
+              <WhatsAppIcon className="w-3.5 h-3.5" />
               واتساب سريع
             </a>
           </div>
@@ -106,14 +106,14 @@ export default function Navbar() {
       </div>
 
       {/* Main Navigation Row */}
-      <div className="max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-14 xl:px-20 h-[68px] flex items-center justify-between gap-4 relative">
-        {/* Brand Mark — enlarged crisp lockup on desktop without bloating mobile height */}
+      <div className="max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-14 xl:px-20 h-[64px] flex items-center justify-between gap-4 relative">
+        {/* Brand Mark — executive crisp lockup without bloating mobile height */}
         <Link href="/" className="flex items-center gap-3 shrink-0 group">
-          <div className="h-11 lg:h-12 flex items-center">
+          <div className="h-11 lg:h-[52px] flex items-center">
             <img
               src={KAYAN_BRAND.logoUrl}
               alt={KAYAN_BRAND.name}
-              className="h-10 lg:h-[46px] w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105"
+              className="h-10 lg:h-[50px] w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105"
             />
           </div>
           <div className="hidden xl:flex flex-col leading-none border-r border-white/15 pr-3">
@@ -414,7 +414,7 @@ export default function Navbar() {
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 py-3 rounded-xl bg-[#007a52] hover:bg-[#006342] text-white font-bold text-sm transition-colors"
                 >
-                  <MessageCircle className="w-4 h-4" />
+                  <WhatsAppIcon className="w-4 h-4" />
                   واتساب
                 </a>
               </div>

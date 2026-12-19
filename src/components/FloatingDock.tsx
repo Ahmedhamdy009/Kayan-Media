@@ -1,8 +1,9 @@
 "use client";
 
-import { Phone, MessageCircle, FileText } from "lucide-react";
+import { Phone, FileText } from "lucide-react";
 import Link from "next/link";
 import { KAYAN_BRAND } from "@/data/kayan-data";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 export default function FloatingDock() {
   return (
@@ -19,7 +20,7 @@ export default function FloatingDock() {
           title="راسلنا واتساب"
           className="w-12 h-12 rounded-full bg-[#007a52] hover:bg-[#006342] text-white shadow-[0_10px_28px_-6px_rgba(0,122,82,0.6)] border border-white/15 flex items-center justify-center transition-all hover:scale-105"
         >
-          <MessageCircle className="w-5 h-5" />
+          <WhatsAppIcon className="w-5 h-5" />
         </a>
         <a
           href={`tel:${KAYAN_BRAND.phone}`}
@@ -59,7 +60,7 @@ export default function FloatingDock() {
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-1.5 min-h-[44px] py-2.5 px-2 rounded-xl bg-[#007a52] text-white text-xs font-extrabold whitespace-nowrap"
           >
-            <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+            <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
             واتساب
           </a>
         </div>

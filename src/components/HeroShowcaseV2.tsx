@@ -6,7 +6,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft,
   Phone,
-  MessageCircle,
   ExternalLink,
   CheckCircle2,
   Lock,
@@ -14,6 +13,7 @@ import {
 } from "lucide-react";
 import { KAYAN_BRAND } from "@/data/kayan-data";
 import { AnimatedCounter } from "@/components/MotionPrimitives";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 // All 5 projects use compressed self-hosted WebP screenshots (93.6% smaller, ~174 KB total!)
 const HERO_PROJECTS = [
@@ -70,7 +70,7 @@ export default function HeroShowcaseV2() {
 
   return (
     <section
-      className="relative w-full min-h-[calc(100vh-100px)] flex flex-col justify-between bg-editorial-dark bg-[#070708] bg-fine-noise text-white overflow-hidden"
+      className="relative w-full min-h-[calc(100vh-96px)] flex flex-col justify-between bg-editorial-dark bg-[#070708] bg-fine-noise text-white overflow-hidden"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -101,14 +101,14 @@ export default function HeroShowcaseV2() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="text-4xl sm:text-5xl xl:text-[54px] font-black leading-[1.2] tracking-tight text-white"
+              className="text-3xl sm:text-5xl xl:text-[50px] font-black leading-[1.24] tracking-tight text-white"
             >
-              أفضل شركة{" "}
-              <span className="text-[#ff475f]">تصميم مواقع وسيو</span>
-              <br />
-              في{" "}
-              <span className="underline decoration-[#e11d35] decoration-4 underline-offset-8 text-white">
-                مصر والوطن العربي
+              <span className="block">أفضل شركة تصميم مواقع</span>
+              <span className="block">
+                <span className="text-[#ff475f]">وسيو</span> في{" "}
+                <span className="underline decoration-[#e11d35] decoration-4 underline-offset-8 text-white">
+                  مصر والوطن العربي
+                </span>
               </span>
             </motion.h1>
 
@@ -145,26 +145,26 @@ export default function HeroShowcaseV2() {
               ))}
             </motion.div>
 
-            {/* Clear CTA Hierarchy: 1 Primary Red + 1 Secondary + Clean WhatsApp Link */}
+            {/* Disciplined CTA Hierarchy: 1 Dominant Primary + Calm Secondary Links */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.22 }}
-              className="flex flex-col sm:flex-row gap-3 pt-1"
+              className="flex flex-col sm:flex-row sm:items-center gap-3.5 pt-1"
             >
               <a
                 href="#quote-builder"
-                className="group inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-[#e11d35] hover:bg-[#be1227] text-white font-extrabold text-sm sm:text-base shadow-[0_14px_40px_-10px_rgba(225,29,53,0.6)] transition-all hover:-translate-y-0.5"
+                className="group inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-[#e11d35] hover:bg-[#be1227] text-white font-extrabold text-sm sm:text-base shadow-[0_14px_40px_-10px_rgba(225,29,53,0.6)] transition-all hover:-translate-y-0.5"
               >
                 <span>اطلب مشروعك الآن</span>
                 <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
               </a>
               <a
                 href={`tel:${KAYAN_BRAND.phone}`}
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-white/10 hover:bg-white hover:text-[#070708] border border-white/20 text-white font-bold text-sm sm:text-base transition-all"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-zinc-100 font-bold text-sm transition-all"
               >
-                <Phone className="w-4 h-4 text-[#e11d35]" />
-                <span>اتصل الآن للاستشارة</span>
+                <Phone className="w-4 h-4 text-[#ff475f]" />
+                <span>اتصل الآن</span>
               </a>
             </motion.div>
 
@@ -172,7 +172,7 @@ export default function HeroShowcaseV2() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-xs sm:text-sm text-zinc-300"
+              className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-0.5 text-xs sm:text-sm text-zinc-300"
             >
               <a
                 href={`https://wa.me/${KAYAN_BRAND.whatsapp}?text=${encodeURIComponent(
@@ -180,14 +180,15 @@ export default function HeroShowcaseV2() {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#007a52] hover:bg-[#006342] text-white font-bold transition-colors"
+                className="inline-flex items-center gap-2 text-emerald-300 hover:text-emerald-200 font-bold transition-colors"
               >
-                <MessageCircle className="w-4 h-4" />
-                واتساب مباشر — فريقنا جاهز للرد
+                <WhatsAppIcon className="w-4 h-4" />
+                <span>واتساب مباشر</span>
               </a>
-              <span className="inline-flex items-center gap-1.5 text-zinc-300">
+              <span className="text-white/20">•</span>
+              <span className="inline-flex items-center gap-1.5 text-zinc-200 font-medium">
                 <CheckCircle2 className="w-4 h-4 text-[#e11d35]" />
-                أطلب تحليل موقعك مجاني
+                اطلب تحليل موقعك مجاناً
               </span>
             </motion.div>
           </div>

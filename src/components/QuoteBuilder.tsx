@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { MessageCircle, Phone, CheckCircle2, Copy, Check, Sparkles } from "lucide-react";
+import { Phone, CheckCircle2, Copy, Check, Sparkles } from "lucide-react";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { KAYAN_BRAND } from "@/data/kayan-data";
 
 const SERVICE_OPTIONS = [
@@ -62,7 +63,7 @@ export default function QuoteBuilder() {
   return (
     <section
       id="quote-builder"
-      className="py-20 sm:py-28 bg-[#0a0a0b] text-white border-y border-white/10 relative overflow-hidden"
+      className="py-14 sm:py-16 bg-[#0a0a0b] text-white border-y border-white/10 relative overflow-hidden"
     >
       <div className="absolute -top-40 -left-40 w-[500px] h-[500px] rounded-full bg-[#e11d35]/10 blur-[120px] pointer-events-none" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative">
@@ -266,7 +267,7 @@ export default function QuoteBuilder() {
                 rel="noopener noreferrer"
                 className="w-full py-3.5 px-5 rounded-xl bg-[#007a52] hover:bg-[#006342] text-white font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-lg"
               >
-                <MessageCircle className="w-5 h-5" />
+                <WhatsAppIcon className="w-5 h-5" />
                 أرسل هذا الملخص عبر واتساب الآن
               </a>
               <a

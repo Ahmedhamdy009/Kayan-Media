@@ -10,7 +10,6 @@ import {
   Globe,
   CreditCard,
   ArrowLeft,
-  MessageCircle,
   CheckCircle2,
   Cpu,
   Lock,
@@ -18,6 +17,8 @@ import {
   X,
 } from "lucide-react";
 import { KAYAN_BRAND, TECH_PARTNERS } from "@/data/kayan-data";
+import { PaymentLogoMark } from "@/components/PaymentLogos";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 const INFRA_PILLARS = [
   {
@@ -152,11 +153,11 @@ export default function InfrastructureSectionV4() {
   return (
     <section
       id="infrastructure"
-      className="py-20 sm:py-24 bg-[#070708] bg-fine-noise text-white border-y border-white/10 relative overflow-hidden"
+      className="py-14 sm:py-16 bg-[#070708] bg-fine-noise text-white border-y border-white/10 relative overflow-hidden"
     >
       <div className="absolute -top-32 right-1/4 w-[480px] h-[480px] rounded-full bg-[#e11d35]/10 blur-[150px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 space-y-14">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 space-y-10">
         {/* Header (clean, honest, zero fake telemetry!) */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl">
@@ -222,7 +223,7 @@ export default function InfrastructureSectionV4() {
             <span className="text-xs font-bold text-zinc-400">منصات معتمدة</span>
           </div>
 
-          <div className="overflow-hidden py-1">
+          <div className="overflow-hidden py-1 marquee-fade">
             <div className="animate-marquee-slow items-center gap-5 px-2">
               {[...TECH_PARTNERS, ...TECH_PARTNERS, ...TECH_PARTNERS].map((tp, i) => (
                 <div
@@ -290,14 +291,9 @@ export default function InfrastructureSectionV4() {
                 key={gw.id}
                 className="group rounded-2xl bg-white text-[#070708] border border-white/20 hover:border-[#e11d35] p-5 flex flex-col justify-between gap-3.5 transition-all hover:-translate-y-0.5 shadow-sm"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    className="text-lg font-black tracking-tight text-[#070708] group-hover:text-[#e11d35] transition-colors"
-                    dir="ltr"
-                  >
-                    {gw.name}
-                  </span>
-                  <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#f6f6f8] border border-black/10 text-zinc-700">
+                <div className="flex items-center justify-between gap-2 min-h-[30px]">
+                  <PaymentLogoMark name={gw.name} size="lg" />
+                  <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#f6f6f8] border border-black/10 text-zinc-700 shrink-0">
                     {gw.market}
                   </span>
                 </div>
@@ -373,7 +369,7 @@ export default function InfrastructureSectionV4() {
             rel="noopener noreferrer"
             className="px-6 py-3.5 rounded-xl bg-[#e11d35] hover:bg-[#be1227] text-white font-bold text-sm inline-flex items-center gap-2 shrink-0 transition-colors"
           >
-            <MessageCircle className="w-4 h-4" />
+            <WhatsAppIcon className="w-4 h-4" />
             اسأل مهندساً عبر واتساب
           </a>
         </div>

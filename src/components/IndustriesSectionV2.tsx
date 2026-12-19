@@ -10,10 +10,10 @@ import {
   GraduationCap,
   Truck,
   CheckCircle2,
-  MessageCircle,
   ExternalLink,
 } from "lucide-react";
 import { KAYAN_BRAND } from "@/data/kayan-data";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 const INDUSTRIES = [
   {
@@ -95,20 +95,20 @@ export default function IndustriesSectionV2() {
   const current = INDUSTRIES.find((i) => i.id === activeId) || INDUSTRIES[0];
 
   return (
-    <section className="py-20 sm:py-28 bg-[#f6f6f8] border-y border-black/8">
+    <section className="py-14 sm:py-16 bg-[#f6f6f8] border-y border-black/8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="max-w-3xl mb-10">
-          <p className="text-xs font-extrabold text-[#e11d35] tracking-wider flex items-center gap-2 mb-3">
+        <div className="max-w-3xl mb-7">
+          <p className="text-xs font-extrabold text-[#e11d35] tracking-wider flex items-center gap-2 mb-2.5">
             <span className="w-8 h-[2px] bg-[#e11d35]" />
             حلول مفصّلة حسب قطاع عملك
           </p>
-          <h2 className="text-3xl sm:text-5xl font-black text-[#070708] leading-[1.15] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-black text-[#070708] leading-[1.2] tracking-tight">
             كل نشاط له معادلة نجاح مختلفة — ونحن نتقنها
           </h2>
         </div>
 
         {/* Minimalist underline tab bar */}
-        <div className="flex overflow-x-auto gap-2 pb-4 mb-10 border-b border-black/10 no-scrollbar">
+        <div className="flex overflow-x-auto gap-2 pb-3 mb-7 border-b border-black/10 no-scrollbar">
           {INDUSTRIES.map((ind) => {
             const Icon = ind.icon;
             const isActive = ind.id === activeId;
@@ -168,7 +168,7 @@ export default function IndustriesSectionV2() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#e11d35] hover:bg-[#be1227] text-white font-bold text-sm shadow-lg shadow-[#e11d35]/20 transition-colors"
                 >
-                  <MessageCircle className="w-4 h-4" />
+                  <WhatsAppIcon className="w-4 h-4" />
                   اطلب خطة مخصصة لمجال {current.label}
                 </a>
                 {current.clientUrl !== "https://kayanmedia.com/" && (
@@ -198,11 +198,11 @@ export default function IndustriesSectionV2() {
                     <span className="font-semibold text-white">{current.client}</span>
                     <span className="text-[10px] font-bold text-[#ff6b7d]">نموذج حي</span>
                   </div>
-                  <div className="aspect-[16/10] bg-black overflow-hidden">
+                  <div className="aspect-[16/9] bg-[#0b0b0f] overflow-hidden flex items-center justify-center">
                     <img
                       src={current.clientImage}
                       alt={current.client}
-                      className="w-full h-full object-cover object-top"
+                      className="w-full h-full object-contain bg-[#0b0b0f]"
                     />
                   </div>
                 </div>
