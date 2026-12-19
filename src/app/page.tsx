@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowLeft, Phone, MessageCircle, ArrowUpLeft } from "lucide-react";
 import { KAYAN_BRAND, PARTNER_LOGOS } from "@/data/kayan-data";
 import seoRoutes from "@/data/kayan-seo-routes.json";
+import featuredPostsData from "@/data/featured-posts.json";
 import HeroShowcaseV2 from "@/components/HeroShowcaseV2";
 import ServicesStageV2 from "@/components/ServicesStageV2";
 import PortfolioGalleryV2 from "@/components/PortfolioGalleryV2";
@@ -24,7 +25,9 @@ const TICKER_WORDS = [
 ];
 
 export default function HomePage() {
-  const featuredPosts = seoRoutes.posts.slice(0, 8);
+  const featuredPosts = featuredPostsData;
+  const heroPosts = featuredPosts.slice(0, 2);
+  const listPosts = featuredPosts.slice(2, 8);
   const logoRowA = PARTNER_LOGOS.slice(0, 7);
   const logoRowB = PARTNER_LOGOS.slice(7);
 
@@ -122,9 +125,9 @@ export default function HomePage() {
       {/* 10. ENTERPRISE HOSTING, CLOUD SECURITY & PAYMENT INTEGRATIONS */}
       <InfrastructureSectionV4 />
 
-      {/* 11. NEWSPAPER-STYLE HAIRLINE ARTICLES INDEX */}
+      {/* 11. VISUAL EDITORIAL ARTICLES MAGAZINE (REAL VERIFIED COVERS) */}
       <section className="py-20 sm:py-28 bg-white border-b border-black/8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 border-b-2 border-[#070708]">
             <div>
               <p className="text-xs font-extrabold text-[#e11d35] tracking-wider mb-2">
@@ -143,22 +146,74 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="divide-y divide-black/10">
-            {featuredPosts.map((post, i) => (
+          {/* 2 Featured Cover Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {heroPosts.map((post, i) => (
               <Link
                 key={post.path}
                 href={`/${post.path}/`}
-                className="group py-5 sm:py-6 flex items-center justify-between gap-4 hover:pr-3 transition-all"
+                className="group rounded-2xl overflow-hidden bg-[#070708] text-white border border-black/15 hover:border-[#e11d35] transition-all flex flex-col shadow-xl"
               >
-                <div className="flex items-center gap-5 min-w-0">
-                  <span className="font-mono text-sm font-bold text-zinc-400 group-hover:text-[#e11d35] shrink-0">
-                    {String(i + 1).padStart(2, "0")}
+                <div className="relative aspect-[16/9] bg-zinc-900 overflow-hidden">
+                  {post.image && (
+                    <img
+                      src={post.image}
+                      alt={post.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover opacity-90 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+                  <span className="absolute top-4 right-4 px-3 py-1 rounded-full bg-[#e11d35] text-white text-[10px] font-extrabold">
+                    {i === 0 ? "مقال مميّز" : "دليل الأسعار"}
                   </span>
-                  <h3 className="text-base sm:text-xl font-extrabold text-[#070708] group-hover:text-[#e11d35] transition-colors truncate">
+                </div>
+                <div className="p-6 flex-1 flex flex-col justify-between gap-4">
+                  <h3 className="text-xl sm:text-2xl font-black leading-snug group-hover:text-[#ff6b7d] transition-colors">
+                    {post.title}
+                  </h3>
+                  <div className="flex items-center justify-between pt-3 border-t border-white/10 text-xs text-zinc-400">
+                    <span>قراءة • 4 دقائق</span>
+                    <span className="font-bold text-white group-hover:text-[#e11d35] inline-flex items-center gap-1 transition-colors">
+                      اقرأ المقال
+                      <ArrowUpLeft className="w-4 h-4" />
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          {/* 6 Horizontal Visual Thumbnail Rows */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {listPosts.map((post, i) => (
+              <Link
+                key={post.path}
+                href={`/${post.path}/`}
+                className="group p-3.5 rounded-2xl bg-[#f6f6f8] hover:bg-white border border-black/8 hover:border-[#e11d35]/60 hover:shadow-lg transition-all flex items-center gap-4"
+              >
+                <div className="w-28 sm:w-32 aspect-[16/10] rounded-xl overflow-hidden bg-zinc-200 shrink-0">
+                  {post.image && (
+                    <img
+                      src={post.image}
+                      alt={post.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  )}
+                </div>
+                <div className="min-w-0 flex-1 space-y-1.5">
+                  <div className="flex items-center gap-2 text-[10px] font-bold">
+                    <span className="font-mono text-[#e11d35]">
+                      {String(i + 3).padStart(2, "0")}
+                    </span>
+                    <span className="text-zinc-500">مقال إرشادي</span>
+                  </div>
+                  <h3 className="text-sm sm:text-base font-extrabold text-[#070708] group-hover:text-[#e11d35] leading-snug line-clamp-2 transition-colors">
                     {post.title}
                   </h3>
                 </div>
-                <span className="shrink-0 w-10 h-10 rounded-full border border-black/15 group-hover:bg-[#e11d35] group-hover:border-[#e11d35] group-hover:text-white flex items-center justify-center transition-all">
+                <span className="hidden sm:flex shrink-0 w-9 h-9 rounded-full border border-black/10 group-hover:bg-[#e11d35] group-hover:border-[#e11d35] group-hover:text-white items-center justify-center transition-all">
                   <ArrowUpLeft className="w-4 h-4" />
                 </span>
               </Link>

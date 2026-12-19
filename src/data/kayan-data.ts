@@ -366,8 +366,8 @@ export const PARTNER_LOGOS = [
   "https://kayanmedia.com/wp-content/uploads/2026/04/logo1.webp",
   "https://kayanmedia.com/wp-content/uploads/2026/04/MAYSLOGO-1.webp",
   "https://kayanmedia.com/wp-content/uploads/2026/04/negmt-removebg-preview-3.webp",
-  "https://kayanmedia.com/wp-content/uploads/2026/04/ترميم.webp",
-  "https://kayanmedia.com/wp-content/uploads/2026/04/مؤسسة-إتقان-للترميم-والمقاولات.webp",
+  "https://kayanmedia.com/wp-content/uploads/2026/04/%D8%AA%D8%B1%D9%85%D9%8A%D9%85.webp",
+  "https://kayanmedia.com/wp-content/uploads/2026/04/%D9%85%D8%A4%D8%B3%D8%B3%D8%A9-%D8%A5%D8%AA%D9%82%D8%A7%D9%86-%D9%84%D9%84%D8%AA%D8%B1%D9%85%D9%8A%D9%85-%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%88%D9%84%D8%A7%D8%AA.webp",
 ];
 
 export const TECH_PARTNERS = [
