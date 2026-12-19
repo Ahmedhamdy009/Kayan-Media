@@ -2,14 +2,14 @@
 
 :root {
   --kayan-red: #e11d35;
+  --kayan-red-bright: #ff2742;
   --kayan-red-hover: #be1227;
-  --kayan-red-soft: rgba(225, 29, 53, 0.1);
-  --kayan-obsidian: #0a0a0b;
-  --kayan-charcoal: #141416;
-  --kayan-graphite: #1f1f23;
+  --kayan-obsidian: #070708;
+  --kayan-carbon: #0e0e11;
+  --kayan-graphite: #18181d;
   --kayan-white: #ffffff;
-  --kayan-surface: #f5f5f7;
-  --kayan-border-light: #e6e6eb;
+  --kayan-porcelain: #f6f6f8;
+  --kayan-border-light: rgba(7, 7, 8, 0.09);
   --kayan-border-dark: rgba(255, 255, 255, 0.1);
 }
 
@@ -24,27 +24,45 @@ body {
   font-family: var(--font-ibm-arabic), var(--font-cairo), system-ui, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-/* Subtle architectural dot/line grid backgrounds */
-.bg-arch-dark {
-  background-color: #0a0a0b;
+/* Precision editorial backgrounds (100% pure CSS -> WordPress portable) */
+.bg-editorial-dark {
+  background-color: #070708;
   background-image:
-    linear-gradient(to left, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 64px 64px;
+    radial-gradient(ellipse 80% 50% at 70% -10%, rgba(225, 29, 53, 0.22), transparent 60%),
+    linear-gradient(to left, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 72px 72px, 72px 72px;
 }
 
-.bg-arch-light {
-  background-color: #ffffff;
-  background-image:
-    linear-gradient(to left, rgba(10, 10, 11, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(10, 10, 11, 0.03) 1px, transparent 1px);
-  background-size: 64px 64px;
+.bg-fine-noise {
+  position: relative;
+}
+.bg-fine-noise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 0.75px, transparent 0.75px);
+  background-size: 20px 20px;
+  pointer-events: none;
+  opacity: 0.45;
 }
 
-/* Marquee animation */
-@keyframes kayan-marquee {
+/* Outline kinetic typography */
+.text-stroke-white {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.28);
+}
+
+.text-stroke-red {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(225, 29, 53, 0.75);
+}
+
+/* Smooth infinite marquees */
+@keyframes kayan-marquee-rtl {
   0% {
     transform: translateX(0%);
   }
@@ -53,32 +71,54 @@ body {
   }
 }
 
-.animate-kayan-marquee {
-  display: flex;
-  width: max-content;
-  animation: kayan-marquee 38s linear infinite;
+@keyframes kayan-marquee-ltr {
+  0% {
+    transform: translateX(50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
 }
 
-.animate-kayan-marquee:hover {
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: kayan-marquee-rtl 42s linear infinite;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: kayan-marquee-ltr 46s linear infinite;
+}
+
+.animate-marquee-ticker {
+  display: flex;
+  width: max-content;
+  animation: kayan-marquee-rtl 28s linear infinite;
+}
+
+.marquee-pause:hover .animate-marquee-slow,
+.marquee-pause:hover .animate-marquee-reverse,
+.marquee-pause:hover .animate-marquee-ticker {
   animation-play-state: paused;
 }
 
-/* Custom selection */
+/* Sleek selection & scrollbar */
 ::selection {
   background-color: #e11d35;
   color: #ffffff;
 }
 
-/* Subtle scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0a0b;
+  background: #070708;
 }
 ::-webkit-scrollbar-thumb {
-  background: #333338;
-  border-radius: 4px;
+  background: #2e2e35;
+  border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #e11d35;

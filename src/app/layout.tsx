@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingDock from "@/components/FloatingDock";
+import { ScrollProgressBar } from "@/components/MotionPrimitives";
 import { KAYAN_BRAND } from "@/data/kayan-data";
 
 const ibmArabic = IBM_Plex_Sans_Arabic({
@@ -102,6 +103,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <ScrollProgressBar />
         <Navbar />
         <main className="flex-1 pt-20 lg:pt-[116px]">{children}</main>
         <Footer />

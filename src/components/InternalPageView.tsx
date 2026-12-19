@@ -9,6 +9,7 @@ import {
   BookOpen,
   Briefcase,
   Layers,
+  ExternalLink,
 } from "lucide-react";
 import {
   KAYAN_BRAND,
@@ -19,10 +20,11 @@ import {
   ServiceItem,
 } from "@/data/kayan-data";
 import seoRoutes from "@/data/kayan-seo-routes.json";
+import portfolioMedia from "@/data/portfolio-media.json";
 import ContactSection from "@/components/ContactSection";
 import QuoteBuilder from "@/components/QuoteBuilder";
 import FaqAccordion from "@/components/FaqAccordion";
-import PortfolioSection from "@/components/PortfolioSection";
+import PortfolioGalleryV2 from "@/components/PortfolioGalleryV2";
 
 interface InternalPageProps {
   slugPath: string;
@@ -248,23 +250,55 @@ export default function InternalPageView({
 
       {pageKind === "portfolio-hub" && (
         <>
-          <PortfolioSection />
-          <section className="py-16 bg-[#f5f5f7] border-t border-zinc-200">
+          <PortfolioGalleryV2 />
+          <section className="py-16 bg-[#f6f6f8] border-t border-black/10">
             <div className="max-w-7xl mx-auto px-4 sm:px-6">
-              <h2 className="text-2xl font-extrabold text-[#0a0a0b] mb-6 flex items-center gap-2">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#070708] mb-8 flex items-center gap-2.5">
                 <Briefcase className="w-6 h-6 text-[#e11d35]" />
-                أرشيف المشاريع الكامل ({seoRoutes.portfolio.length})
+                أرشيف المشاريع الكامل ({portfolioMedia.length})
               </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                {seoRoutes.portfolio.map((item) => (
-                  <Link
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {portfolioMedia.map((item) => (
+                  <article
                     key={item.path}
-                    href={`/${item.path}/`}
-                    className="p-4 rounded-xl bg-white border border-zinc-200 hover:border-[#e11d35] flex items-center justify-between gap-2 text-sm font-semibold text-[#0a0a0b] transition-colors"
+                    className="rounded-2xl bg-white border border-black/10 overflow-hidden hover:border-[#e11d35] transition-all flex flex-col group"
                   >
-                    <span className="truncate">{item.title}</span>
-                    <ArrowLeft className="w-4 h-4 text-[#e11d35] shrink-0" />
-                  </Link>
+                    {item.image && (
+                      <div className="aspect-[16/10] bg-black overflow-hidden border-b border-black/10">
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          loading="lazy"
+                          className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                        />
+                      </div>
+                    )}
+                    <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                      <h3 className="font-extrabold text-sm text-[#070708] line-clamp-1">
+                        {item.title}
+                      </h3>
+                      <div className="flex items-center justify-between text-xs font-bold pt-2 border-t border-black/5">
+                        <Link
+                          href={`/${item.path}/`}
+                          className="text-[#070708] hover:text-[#e11d35] inline-flex items-center gap-1"
+                        >
+                          التفاصيل
+                          <ArrowLeft className="w-3.5 h-3.5 text-[#e11d35]" />
+                        </Link>
+                        {item.liveUrl && (
+                          <a
+                            href={item.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-zinc-500 hover:text-[#070708] inline-flex items-center gap-1"
+                          >
+                            <ExternalLink className="w-3.5 h-3.5" />
+                            زيارة
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </article>
                 ))}
               </div>
             </div>
@@ -310,48 +344,93 @@ export default function InternalPageView({
 
       {pageKind === "quote" && <QuoteBuilder />}
 
-      {(pageKind === "portfolio-item" || pageKind === "post" || pageKind === "preserved-page") && (
-        <section className="py-16 sm:py-20 bg-white">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-6">
-            <div className="p-7 rounded-3xl bg-[#f5f5f7] border border-zinc-200 space-y-4">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#e11d35]">
-                <Layers className="w-4 h-4" />
-                {pageKind === "portfolio-item"
-                  ? "مشروع ضمن سابقة أعمال كيان ميديا"
-                  : pageKind === "post"
-                  ? "مقال ضمن المكتبة المعرفية لكيان ميديا"
-                  : "صفحة رسمية محفوظة من موقع كيان ميديا"}
-              </div>
-              <h2 className="text-2xl font-extrabold text-[#0a0a0b]">{title}</h2>
-              <p className="text-zinc-600 leading-relaxed text-sm sm:text-base">
-                تم الحفاظ على هذا الرابط بنفس اسمه الدقيق ضمن إعادة تصميم موقع كيان ميديا لضمان
-                استمرارية الأرشفة في محركات البحث دون فقدان أي ترتيب أو زيارات. سيتم ربط واستيراد
-                النص التفصيلي والوسائط الكاملة من قاعدة بيانات الموقع الحالي في مرحلة ترحيل المحتوى.
-              </p>
-              <div className="pt-3 flex flex-wrap gap-3">
-                <a
-                  href={`https://wa.me/${KAYAN_BRAND.whatsapp}?text=${encodeURIComponent(
-                    `مرحباً كيان ميديا، أريد الاستفسار عن: ${title}`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold inline-flex items-center gap-2"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  تواصل للاستفسار أو عرض السعر
-                </a>
-                <Link
-                  href="/خدماتنا/"
-                  className="px-5 py-3 rounded-xl bg-[#0a0a0b] hover:bg-[#e11d35] text-white text-sm font-bold inline-flex items-center gap-2 transition-colors"
-                >
-                  تصفح خدماتنا
-                  <ArrowLeft className="w-4 h-4" />
-                </Link>
+      {(pageKind === "portfolio-item" || pageKind === "post" || pageKind === "preserved-page") && (() => {
+        const mediaItem =
+          pageKind === "portfolio-item"
+            ? portfolioMedia.find((m) => m.path === slugPath)
+            : undefined;
+        return (
+          <section className="py-16 sm:py-20 bg-white">
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
+              {mediaItem?.image && (
+                <div className="rounded-2xl overflow-hidden bg-[#070708] p-3 sm:p-4 border border-black/15 shadow-2xl">
+                  <div className="rounded-xl overflow-hidden border border-white/10">
+                    <div className="h-9 px-4 bg-[#15151a] flex items-center justify-between text-xs text-zinc-400">
+                      <div className="flex items-center gap-1.5">
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#e11d35]" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-zinc-600" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
+                      </div>
+                      <span dir="ltr" className="font-mono truncate max-w-[280px]">
+                        {mediaItem.liveUrl || "kayanmedia.com"}
+                      </span>
+                      {mediaItem.liveUrl ? (
+                        <a
+                          href={mediaItem.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-white hover:text-[#e11d35] inline-flex items-center gap-1 font-bold"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                          فتح
+                        </a>
+                      ) : (
+                        <span />
+                      )}
+                    </div>
+                    <img
+                      src={mediaItem.image}
+                      alt={title}
+                      className="w-full h-auto max-h-[640px] object-cover object-top bg-black"
+                    />
+                  </div>
+                </div>
+              )}
+
+              <div className="p-7 sm:p-9 rounded-2xl bg-[#f6f6f8] border border-black/10 space-y-4">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#e11d35]">
+                  <Layers className="w-4 h-4" />
+                  {pageKind === "portfolio-item"
+                    ? "مشروع رسمي ضمن سابقة أعمال كيان ميديا"
+                    : pageKind === "post"
+                    ? "مقال ضمن المكتبة المعرفية لكيان ميديا"
+                    : "صفحة رسمية محفوظة من موقع كيان ميديا"}
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-black text-[#070708]">{title}</h2>
+                <p className="text-zinc-600 leading-relaxed text-sm sm:text-base">
+                  تم الحفاظ على هذا الرابط بنفس اسمه الدقيق ضمن إعادة تصميم موقع كيان ميديا لضمان
+                  استمرارية الأرشفة في محركات البحث دون فقدان أي ترتيب أو زيارات. جاهز لاستيراد
+                  المحتوى النصي الكامل في المرحلة الختامية من ترحيل البيانات.
+                </p>
+                <div className="pt-3 flex flex-wrap gap-3">
+                  {mediaItem?.liveUrl && (
+                    <a
+                      href={mediaItem.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-5 py-3 rounded-xl bg-[#070708] hover:bg-[#e11d35] text-white text-sm font-bold inline-flex items-center gap-2 transition-colors"
+                    >
+                      <ExternalLink className="w-4 h-4" />
+                      زيارة الموقع الحي للعميل
+                    </a>
+                  )}
+                  <a
+                    href={`https://wa.me/${KAYAN_BRAND.whatsapp}?text=${encodeURIComponent(
+                      `مرحباً كيان ميديا، أريد الاستفسار عن: ${title}`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-5 py-3 rounded-xl bg-[#e11d35] hover:bg-[#be1227] text-white text-sm font-bold inline-flex items-center gap-2 transition-colors"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    تواصل للاستفسار أو عرض سعر مشابه
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
-        </section>
-      )}
+          </section>
+        );
+      })()}
 
       {/* Always end with crisp contact section */}
       {pageKind !== "quote" && <ContactSection />}
