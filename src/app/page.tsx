@@ -24,6 +24,17 @@ const TICKER_WORDS = [
   "هوية تجارية مؤثرة",
 ];
 
+const LIGHT_INK_LOGOS = [
+  "3OMRTK-LOGO.webp",
+  "artlogo.webp",
+  "LAWER.webp",
+  "MAYSLOGO-1.webp",
+];
+
+function isLightInkLogo(url: string) {
+  return LIGHT_INK_LOGOS.some((fn) => url.includes(fn));
+}
+
 export default function HomePage() {
   const featuredPosts = featuredPostsData;
   const heroPosts = featuredPosts.slice(0, 2);
@@ -65,37 +76,51 @@ export default function HomePage() {
 
           <div className="overflow-hidden">
             <div className="animate-marquee-slow items-center gap-6 px-4">
-              {[...logoRowA, ...logoRowA, ...logoRowA].map((logo, idx) => (
-                <div
-                  key={`a-${idx}`}
-                  className="h-16 w-40 px-4 rounded-xl bg-[#f6f6f8] border border-black/5 flex items-center justify-center shrink-0 grayscale hover:grayscale-0 opacity-80 hover:opacity-100 transition-all duration-300"
-                >
-                  <img
-                    src={logo}
-                    alt="شريك نجاح كيان ميديا"
-                    className="max-h-10 max-w-[120px] object-contain"
-                    loading="lazy"
-                  />
-                </div>
-              ))}
+              {[...logoRowA, ...logoRowA, ...logoRowA].map((logo, idx) => {
+                const darkTile = isLightInkLogo(logo);
+                return (
+                  <div
+                    key={`a-${idx}`}
+                    className={`h-16 w-40 px-4 rounded-xl border flex items-center justify-center shrink-0 transition-all duration-300 ${
+                      darkTile
+                        ? "bg-[#111116] border-white/10 hover:border-[#e11d35]/60"
+                        : "bg-[#f6f6f8] border-black/8 hover:border-[#e11d35]/40"
+                    }`}
+                  >
+                    <img
+                      src={logo}
+                      alt="شريك نجاح كيان ميديا"
+                      className="max-h-10 max-w-[120px] object-contain opacity-90 hover:opacity-100 hover:scale-105 transition-all"
+                      loading="lazy"
+                    />
+                  </div>
+                );
+              })}
             </div>
           </div>
 
           <div className="overflow-hidden">
             <div className="animate-marquee-reverse items-center gap-6 px-4">
-              {[...logoRowB, ...logoRowB, ...logoRowB].map((logo, idx) => (
-                <div
-                  key={`b-${idx}`}
-                  className="h-16 w-40 px-4 rounded-xl bg-[#f6f6f8] border border-black/5 flex items-center justify-center shrink-0 grayscale hover:grayscale-0 opacity-80 hover:opacity-100 transition-all duration-300"
-                >
-                  <img
-                    src={logo}
-                    alt="شريك نجاح كيان ميديا"
-                    className="max-h-10 max-w-[120px] object-contain"
-                    loading="lazy"
-                  />
-                </div>
-              ))}
+              {[...logoRowB, ...logoRowB, ...logoRowB].map((logo, idx) => {
+                const darkTile = isLightInkLogo(logo);
+                return (
+                  <div
+                    key={`b-${idx}`}
+                    className={`h-16 w-40 px-4 rounded-xl border flex items-center justify-center shrink-0 transition-all duration-300 ${
+                      darkTile
+                        ? "bg-[#111116] border-white/10 hover:border-[#e11d35]/60"
+                        : "bg-[#f6f6f8] border-black/8 hover:border-[#e11d35]/40"
+                    }`}
+                  >
+                    <img
+                      src={logo}
+                      alt="شريك نجاح كيان ميديا"
+                      className="max-h-10 max-w-[120px] object-contain opacity-90 hover:opacity-100 hover:scale-105 transition-all"
+                      loading="lazy"
+                    />
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -165,7 +190,7 @@ export default function HomePage() {
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
                   <span className="absolute top-4 right-4 px-3 py-1 rounded-full bg-[#e11d35] text-white text-[10px] font-extrabold">
-                    {i === 0 ? "مقال مميّز" : "دليل الأسعار"}
+                    {i === 0 ? "مقال مميّز" : "دليل شامل"}
                   </span>
                 </div>
                 <div className="p-6 flex-1 flex flex-col justify-between gap-4">
