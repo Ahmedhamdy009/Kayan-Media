@@ -8,33 +8,42 @@ export interface WpEntry {
 
 const WP_API_BASE = "https://kayanmedia.com/wp-json/wp/v2";
 
-function stripHtmlTags(input: string): string {
+function stripShortcodes(input: string): string {
   return input
-    .replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style[\s\S]*?<\/style>/gi, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&#8211;|&ndash;/g, "–")
-    .replace(/&#8212;|&mdash;/g, "—")
-    .replace(/&#8217;|&rsquo;/g, "'")
-    .replace(/&#8220;|&#8221;|&ldquo;|&rdquo;/g, '"')
-    .replace(/&amp;/g, "&")
+    // Strip ALL leftover WordPress / WPBakery / Porto / Divi shortcodes cleanly (including multiline attributes & encoded quotes)
+    .replace(/\[\/?[a-zA-Z_][a-zA-Z0-9_-]*(?:\s+[^\]]*)?\]/gs, " ")
+    .replace(/\[\/?[a-zA-Z_][a-zA-Z0-9_-]*\]/g, " ");
+}
+
+function stripHtmlTags(input: string): string {
+  return stripShortcodes(
+    input
+      .replace(/<script[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style[\s\S]*?<\/style>/gi, " ")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&nbsp;/g, " ")
+      .replace(/&amp;/g, "&")
+      .replace(/&#8211;|&ndash;/g, "–")
+      .replace(/&#8212;|&mdash;/g, "—")
+      .replace(/&#8217;|&rsquo;/g, "'")
+      .replace(/&#8220;|&#8221;|&ldquo;|&rdquo;|&#8243;|&quot;/g, '"')
+      .replace(/&#8230;|&hellip;/g, "…")
+  )
     .replace(/\s+/g, " ")
     .trim();
 }
 
 function sanitizeWpHtml(raw: string): string {
-  let clean = raw
-    // Drop executable scripts, styles, iframes pointing to junk, and WP comments
-    .replace(/<script[\s\S]*?<\/script>/gi, "")
-    .replace(/<style[\s\S]*?<\/style>/gi, "")
-    .replace(/<!--[\s\S]*?-->/g, "")
-    // Remove inline event handlers for safety
-    .replace(/\son[a-z]+\s*=\s*"[^"]*"/gi, "")
-    .replace(/\son[a-z]+\s*=\s*'[^']*'/gi, "")
-    // Strip ALL leftover WordPress / WPBakery / Porto / Divi shortcodes cleanly (including multiline attributes)
-    .replace(/\[\/?[a-zA-Z_][a-zA-Z0-9_-]*(?:\s+[^\]]*)?\]/gs, "")
-    .replace(/\[\/?[a-zA-Z_][a-zA-Z0-9_-]*\]/g, "")
+  let clean = stripShortcodes(
+    raw
+      // Drop executable scripts, styles, iframes pointing to junk, and WP comments
+      .replace(/<script[\s\S]*?<\/script>/gi, "")
+      .replace(/<style[\s\S]*?<\/style>/gi, "")
+      .replace(/<!--[\s\S]*?-->/g, "")
+      // Remove inline event handlers for safety
+      .replace(/\son[a-z]+\s*=\s*"[^"]*"/gi, "")
+      .replace(/\son[a-z]+\s*=\s*'[^']*'/gi, "")
+  )
     // Ensure lazy-loaded data-src images promote cleanly if src is a blank svg placeholder
     .replace(/src=["']data:image\/svg\+xml[^"']*["']\s+data-lazy-src=["']([^"']+)["']/gi, 'src="$1"')
     .replace(/data-lazy-src=["']([^"']+)["']/gi, 'src="$1"');
