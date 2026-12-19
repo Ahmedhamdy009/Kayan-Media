@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { Phone, Mail, MapPin, ArrowLeft, MessageCircle } from "lucide-react";
-import { KAYAN_BRAND, KAYAN_SERVICES } from "@/data/kayan-data";
+import { Phone, Mail, MapPin, ArrowLeft, MessageCircle, ShieldCheck } from "lucide-react";
+import { KAYAN_BRAND, KAYAN_SERVICES, PAYMENT_INTEGRATIONS } from "@/data/kayan-data";
 
 export default function Footer() {
   return (
     <footer className="bg-[#070708] text-zinc-300 border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-24 sm:pb-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           {/* Brand */}
           <div className="lg:col-span-4 space-y-5">
@@ -141,6 +141,25 @@ export default function Footer() {
                 <span dir="ltr">{KAYAN_BRAND.emailPrimary}</span>
               </a>
             </div>
+          </div>
+        </div>
+
+        {/* Trusted payment & integration strip inside footer */}
+        <div className="py-5 border-b border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2 text-xs font-bold text-zinc-300">
+            <ShieldCheck className="w-4 h-4 text-[#e11d35]" />
+            <span>بوابات الدفع والتقسيط المعتمدة للتكامل:</span>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {PAYMENT_INTEGRATIONS.map((pg) => (
+              <span
+                key={pg}
+                dir="ltr"
+                className="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-[10px] font-bold text-zinc-300"
+              >
+                {pg}
+              </span>
+            ))}
           </div>
         </div>
 

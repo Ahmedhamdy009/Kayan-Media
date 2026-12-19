@@ -71,16 +71,18 @@ export default function HeroShowcaseV2() {
   const current = HERO_PROJECTS[active];
 
   return (
-    <section className="relative bg-editorial-dark bg-fine-noise text-white overflow-hidden">
-      {/* Subtle architectural vertical light accents */}
-      <div className="absolute top-0 right-[12%] w-px h-full bg-gradient-to-b from-white/10 via-white/[0.03] to-transparent pointer-events-none hidden lg:block" />
-      <div className="absolute top-0 left-[8%] w-px h-full bg-gradient-to-b from-[#e11d35]/30 via-transparent to-transparent pointer-events-none hidden lg:block" />
-      <div className="absolute -bottom-32 left-1/3 w-[560px] h-[560px] rounded-full bg-[#e11d35]/10 blur-[150px] pointer-events-none" />
+    <section className="relative w-full min-h-[calc(100vh-116px)] flex flex-col justify-between bg-editorial-dark bg-fine-noise text-white overflow-hidden">
+      {/* Full-width cinematic light beams & ambient crimson aura */}
+      <div className="absolute top-[-10%] right-[8%] w-[700px] h-[700px] rounded-full bg-[#e11d35]/18 blur-[170px] pointer-events-none" />
+      <div className="absolute bottom-[-15%] left-[5%] w-[600px] h-[600px] rounded-full bg-[#e11d35]/12 blur-[160px] pointer-events-none" />
+      <div className="absolute top-0 right-[10%] w-px h-full bg-gradient-to-b from-white/12 via-white/[0.03] to-transparent pointer-events-none hidden lg:block" />
+      <div className="absolute top-0 left-[6%] w-px h-full bg-gradient-to-b from-[#e11d35]/35 via-transparent to-transparent pointer-events-none hidden lg:block" />
+      <div className="absolute top-0 left-1/2 w-px h-full bg-gradient-to-b from-white/[0.06] via-transparent to-transparent pointer-events-none hidden xl:block" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-10 lg:pt-20 lg:pb-16 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+      <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-14 xl:px-20 pt-10 pb-10 lg:pt-16 lg:pb-12 relative z-10 flex-1 flex items-center">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-center">
           {/* Editorial Copy */}
-          <div className="lg:col-span-6 space-y-7">
+          <div className="lg:col-span-6 xl:col-span-5 space-y-7">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -178,7 +180,7 @@ export default function HeroShowcaseV2() {
             initial={{ opacity: 0, scale: 0.96, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6 relative"
+            className="lg:col-span-6 xl:col-span-7 relative"
           >
             {/* Outer subtle glowing frame */}
             <div className="relative rounded-2xl p-2 bg-gradient-to-br from-white/15 via-white/5 to-[#e11d35]/20 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.9)]">
@@ -272,32 +274,34 @@ export default function HeroShowcaseV2() {
             </div>
           </motion.div>
         </div>
+      </div>
 
-        {/* Bottom Edge-to-Edge Architectural KPI Strip */}
-        <div className="mt-14 lg:mt-20 pt-8 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-8">
+      {/* Full-Width Edge-to-Edge Glass KPI Strip */}
+      <div className="w-full bg-white/[0.025] backdrop-blur-md border-t border-white/10 relative z-10">
+        <div className="max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-14 xl:px-20 py-7 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-10">
           <div className="border-r-2 border-[#e11d35] pr-4">
-            <div className="text-3xl sm:text-4xl lg:text-5xl font-black text-white">
+            <div className="text-3xl sm:text-4xl lg:text-[46px] font-black text-white leading-none">
               <AnimatedCounter target={4500} />
             </div>
-            <p className="text-xs sm:text-sm text-zinc-400 mt-1.5">تصميم احترافي وهوية رقمية</p>
+            <p className="text-xs sm:text-sm text-zinc-400 mt-2">تصميم احترافي وهوية رقمية</p>
           </div>
           <div className="border-r border-white/15 pr-4">
-            <div className="text-3xl sm:text-4xl lg:text-5xl font-black text-white">
+            <div className="text-3xl sm:text-4xl lg:text-[46px] font-black text-white leading-none">
               <AnimatedCounter target={500} />
             </div>
-            <p className="text-xs sm:text-sm text-zinc-400 mt-1.5">عميل وشريك نجاح</p>
+            <p className="text-xs sm:text-sm text-zinc-400 mt-2">عميل وشريك نجاح</p>
           </div>
           <div className="border-r border-white/15 pr-4">
-            <div className="text-3xl sm:text-4xl lg:text-5xl font-black text-white">
+            <div className="text-3xl sm:text-4xl lg:text-[46px] font-black text-white leading-none">
               <AnimatedCounter target={220} />
             </div>
-            <p className="text-xs sm:text-sm text-zinc-400 mt-1.5">موقع متصدر لمحركات البحث</p>
+            <p className="text-xs sm:text-sm text-zinc-400 mt-2">موقع متصدر لمحركات البحث</p>
           </div>
           <div className="border-r border-white/15 pr-4">
-            <div className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#e11d35]">
+            <div className="text-3xl sm:text-4xl lg:text-[46px] font-black text-[#e11d35] leading-none">
               <AnimatedCounter target={18} />
             </div>
-            <p className="text-xs sm:text-sm text-zinc-400 mt-1.5">عاماً من الخبرة منذ 2008</p>
+            <p className="text-xs sm:text-sm text-zinc-400 mt-2">عاماً من الخبرة منذ 2008</p>
           </div>
         </div>
       </div>

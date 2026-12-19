@@ -11,6 +11,9 @@ import {
   Pause,
   ExternalLink,
   X,
+  Target,
+  Eye,
+  Compass,
 } from "lucide-react";
 import { TESTIMONIALS, CORE_VALUES } from "@/data/kayan-data";
 
@@ -243,18 +246,40 @@ export default function TestimonialsEditorialV2() {
           </div>
         </div>
 
-        {/* 3. Hairline Architectural Values Manifesto */}
-        <div className="pt-12 border-t border-black/10">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-            {CORE_VALUES.map((v, i) => (
-              <div key={v.title} className="space-y-3 border-t-2 border-[#070708] pt-5 relative">
-                <span className="font-mono text-xs font-bold text-[#e11d35]">
-                  0{i + 1} / PHILOSOPHY
-                </span>
-                <h3 className="text-2xl font-black text-[#070708]">{v.title}</h3>
-                <p className="text-sm text-zinc-600 leading-relaxed">{v.desc}</p>
-              </div>
-            ))}
+        {/* 3. Architectural Values Manifesto with Crisp Icons & Hover Depth */}
+        <div className="pt-14 border-t border-black/10">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {CORE_VALUES.map((v, i) => {
+              const Icon = i === 0 ? Target : i === 1 ? Eye : Compass;
+              return (
+                <motion.div
+                  key={v.title}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: "some" }}
+                  transition={{ duration: 0.45, delay: i * 0.08 }}
+                  className="group rounded-2xl bg-[#f6f6f8] hover:bg-[#070708] border border-black/8 hover:border-[#e11d35]/60 p-7 transition-all duration-300 flex flex-col justify-between gap-5"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-5">
+                      <span className="w-12 h-12 rounded-xl bg-white group-hover:bg-[#e11d35] text-[#e11d35] group-hover:text-white border border-black/10 group-hover:border-[#e11d35] flex items-center justify-center transition-colors shadow-sm">
+                        <Icon className="w-5 h-5" />
+                      </span>
+                      <span className="font-mono text-xs font-bold text-zinc-400 group-hover:text-[#ff8a98]">
+                        0{i + 1} / VALUE
+                      </span>
+                    </div>
+                    <h3 className="text-2xl font-black text-[#070708] group-hover:text-white transition-colors mb-2.5">
+                      {v.title}
+                    </h3>
+                    <p className="text-sm text-zinc-600 group-hover:text-zinc-300 leading-relaxed transition-colors">
+                      {v.desc}
+                    </p>
+                  </div>
+                  <div className="h-[2px] w-10 bg-[#e11d35] group-hover:w-full transition-all duration-500 rounded-full" />
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </div>

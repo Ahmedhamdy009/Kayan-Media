@@ -118,8 +118,8 @@ export default function InfrastructureSectionV4() {
           })}
         </div>
 
-        {/* 2. Official Hosting & CMS Partners */}
-        <div className="space-y-5">
+        {/* 2. Official Hosting & CMS Partners — Sleek Infinite Partner Marquee */}
+        <div className="space-y-5 marquee-pause">
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <h3 className="text-base sm:text-lg font-extrabold text-white">
               منصات الاستضافة وإدارة المواقع المعتمدة
@@ -128,28 +128,30 @@ export default function InfrastructureSectionV4() {
               Official Platforms
             </span>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-            {TECH_PARTNERS.map((tp) => (
-              <div
-                key={tp.name}
-                className="rounded-2xl bg-[#111116] border border-white/10 hover:border-white/30 p-5 flex flex-col items-center justify-center gap-3 text-center transition-all group"
-              >
-                <div className="w-full h-12 rounded-xl bg-white px-4 py-2 flex items-center justify-center">
-                  <img
-                    src={tp.img}
-                    alt={tp.name}
-                    loading="lazy"
-                    className="max-h-7 w-auto object-contain"
-                  />
+          <div className="overflow-hidden py-2">
+            <div className="animate-marquee-slow items-center gap-5 px-2">
+              {[...TECH_PARTNERS, ...TECH_PARTNERS, ...TECH_PARTNERS].map((tp, i) => (
+                <div
+                  key={`${tp.name}-${i}`}
+                  className="shrink-0 w-56 rounded-2xl bg-[#111116] border border-white/10 hover:border-[#e11d35]/60 p-4 flex items-center gap-3.5 transition-all group"
+                >
+                  <div className="w-24 h-11 rounded-xl bg-white px-2.5 py-1.5 flex items-center justify-center shrink-0">
+                    <img
+                      src={tp.img}
+                      alt={tp.name}
+                      loading="lazy"
+                      className="max-h-6 max-w-full object-contain"
+                    />
+                  </div>
+                  <div className="min-w-0 text-right">
+                    <p className="text-xs font-extrabold text-white truncate">{tp.name}</p>
+                    <p className="text-[10px] text-zinc-400 truncate mt-0.5">
+                      {TECH_ROLES[tp.name] || "شريك تقني"}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-xs font-extrabold text-white">{tp.name}</p>
-                  <p className="text-[10px] text-zinc-400 mt-0.5">
-                    {TECH_ROLES[tp.name] || "شريك تقني"}
-                  </p>
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
 

@@ -63,7 +63,7 @@ export default function Navbar() {
     >
       {/* Slim Executive Utility Bar */}
       <div className="hidden lg:block border-b border-white/[0.06] bg-black/50">
-        <div className="max-w-7xl mx-auto px-6 h-9 flex items-center justify-between text-[11px] text-zinc-400">
+        <div className="max-w-[1680px] mx-auto px-6 lg:px-14 xl:px-20 h-9 flex items-center justify-between text-[11px] text-zinc-400">
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-2 text-zinc-300 font-medium">
               <span className="relative flex h-2 w-2">
@@ -99,7 +99,7 @@ export default function Navbar() {
       </div>
 
       {/* Main Navigation Row */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4 relative">
+      <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-14 xl:px-20 h-20 flex items-center justify-between gap-4 relative">
         {/* Brand Mark */}
         <Link href="/" className="flex items-center gap-3 shrink-0 group">
           <div className="h-11 flex items-center">
