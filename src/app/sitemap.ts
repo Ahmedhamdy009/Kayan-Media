@@ -1,0 +1,50 @@
+import type { MetadataRoute } from "next";
+import seoRoutes from "@/data/kayan-seo-routes.json";
+import { KAYAN_BRAND } from "@/data/kayan-data";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const base = KAYAN_BRAND.domain;
+  const now = new Date();
+
+  const newPages = [
+    "أنظمة-erp-و-crm",
+    "استضافة-مواقع-ودعم-فني",
+    "الأسئلة-الشائعة",
+    "طلب-عرض-سعر",
+  ];
+
+  const entries: MetadataRoute.Sitemap = [
+    {
+      url: `${base}/`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 1.0,
+    },
+    ...newPages.map((p) => ({
+      url: `${base}/${encodeURIComponent(p)}/`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
+    ...seoRoutes.pages.map((p) => ({
+      url: `${base}/${p.path.split("/").map(encodeURIComponent).join("/")}/`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+    })),
+    ...seoRoutes.portfolio.map((p) => ({
+      url: `${base}/${p.path.split("/").map(encodeURIComponent).join("/")}/`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    ...seoRoutes.posts.map((p) => ({
+      url: `${base}/${p.path.split("/").map(encodeURIComponent).join("/")}/`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.65,
+    })),
+  ];
+
+  return entries;
+}

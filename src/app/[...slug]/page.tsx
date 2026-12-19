@@ -1,0 +1,224 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import InternalPageView from "@/components/InternalPageView";
+import { KAYAN_SERVICES, KAYAN_BRAND, ServiceItem } from "@/data/kayan-data";
+import seoRoutes from "@/data/kayan-seo-routes.json";
+
+type PageKind =
+  | "service"
+  | "about"
+  | "services-hub"
+  | "portfolio-hub"
+  | "portfolio-item"
+  | "blog-hub"
+  | "contact"
+  | "faq"
+  | "quote"
+  | "post"
+  | "preserved-page";
+
+interface RouteMeta {
+  title: string;
+  pageKind: PageKind;
+  matchedService?: ServiceItem;
+}
+
+function safeDecode(seg: string): string {
+  try {
+    return decodeURIComponent(seg);
+  } catch {
+    return seg;
+  }
+}
+
+function normalizePath(segments: string[]): string {
+  return segments
+    .map((s) => safeDecode(s).trim())
+    .filter(Boolean)
+    .join("/")
+    .replace(/\/+/g, "/");
+}
+
+// Map exact preserved & new Arabic slugs
+const CORE_ROUTE_MAP: Record<string, RouteMeta> = {
+  "تصميم-مواقع-انترنت": {
+    title: "من نحن — كيان ميديا للحلول الرقمية",
+    pageKind: "about",
+  },
+  "عن-كيان-ميديا": {
+    title: "عن كيان ميديا",
+    pageKind: "about",
+  },
+  "about-us": {
+    title: "من نحن — Kayan Media",
+    pageKind: "about",
+  },
+  "خدماتنا": {
+    title: "خدمات كيان ميديا المتكاملة",
+    pageKind: "services-hub",
+  },
+  "our-services-2": {
+    title: "خدماتنا — Kayan Media",
+    pageKind: "services-hub",
+  },
+  "تصميم-مواقع-أنترنت": {
+    title: "تصميم وتطوير المواقع الإلكترونية",
+    pageKind: "service",
+    matchedService: KAYAN_SERVICES.find((s) => s.id === "web-design"),
+  },
+  "المتاجر-الالكترونيه": {
+    title: "تصميم وتطوير المتاجر الإلكترونية",
+    pageKind: "service",
+    matchedService: KAYAN_SERVICES.find((s) => s.id === "ecommerce"),
+  },
+  "تحسين-محركات-البحث-seo": {
+    title: "تحسين محركات البحث (SEO)",
+    pageKind: "service",
+    matchedService: KAYAN_SERVICES.find((s) => s.id === "seo"),
+  },
+  "تهيئه-المواقع-لمحركات-البحث": {
+    title: "تهيئة المواقع لمحركات البحث",
+    pageKind: "service",
+    matchedService: KAYAN_SERVICES.find((s) => s.id === "seo"),
+  },
+  "برمجة-التطبيقات": {
+    title: "برمجة وتطوير تطبيقات الموبايل",
+    pageKind: "service",
+    matchedService: KAYAN_SERVICES.find((s) => s.id === "mobile-apps"),
+  },
+  "برمجه-المواقع-والتطبيقات": {
+    title: "برمجة المواقع والتطبيقات",
+    pageKind: "service",
+    matchedService: KAYAN_SERVICES.find((s) => s.id === "mobile-apps"),
+  },
+  "التسويق-الالكتروني-2": {
+    title: "خدمات التسويق الإلكتروني وإدارة الحملات",
+    pageKind: "service",
+    matchedService: KAYAN_SERVICES.find((s) => s.id === "marketing"),
+  },
+  "التسويق-الالكتروني": {
+    title: "التسويق الإلكتروني",
+    pageKind: "service",
+    matchedService: KAYAN_SERVICES.find((s) => s.id === "marketing"),
+  },
+  "تصميم-الهويات-التجارية": {
+    title: "تصميم الهويات التجارية والشعارات",
+    pageKind: "service",
+    matchedService: KAYAN_SERVICES.find((s) => s.id === "branding"),
+  },
+  "أنظمة-erp-و-crm": {
+    title: "أنظمة ERP و CRM لإدارة الأعمال",
+    pageKind: "service",
+    matchedService: KAYAN_SERVICES.find((s) => s.id === "erp-crm"),
+  },
+  "استضافة-مواقع-ودعم-فني": {
+    title: "استضافة المواقع السريعة والدعم الفني",
+    pageKind: "service",
+    matchedService: KAYAN_SERVICES.find((s) => s.id === "hosting-support"),
+  },
+  "سابقة-الاعمال": {
+    title: "سابقة أعمال كيان ميديا",
+    pageKind: "portfolio-hub",
+  },
+  "أعمالنا": {
+    title: "أعمالنا ومشاريعنا",
+    pageKind: "portfolio-hub",
+  },
+  "أفضل-شركات-تصميم-مواقع-انترنت": {
+    title: "مقالات هامة — المكتبة المعرفية",
+    pageKind: "blog-hub",
+  },
+  "المقالات": {
+    title: "المقالات والأخبار",
+    pageKind: "blog-hub",
+  },
+  "أتصل-بنا": {
+    title: "تواصل مع كيان ميديا",
+    pageKind: "contact",
+  },
+  "الأسئلة-الشائعة": {
+    title: "الأسئلة الشائعة",
+    pageKind: "faq",
+  },
+  "طلب-عرض-سعر": {
+    title: "اطلب عرض سعر مخصص لمشروعك",
+    pageKind: "quote",
+  },
+};
+
+function resolveRoute(slugPath: string): RouteMeta | null {
+  if (CORE_ROUTE_MAP[slugPath]) return CORE_ROUTE_MAP[slugPath];
+
+  const foundPage = seoRoutes.pages.find((p) => p.path === slugPath);
+  if (foundPage) {
+    return {
+      title: foundPage.title,
+      pageKind: "preserved-page",
+    };
+  }
+
+  const foundPortfolio = seoRoutes.portfolio.find((p) => p.path === slugPath);
+  if (foundPortfolio) {
+    return {
+      title: foundPortfolio.title,
+      pageKind: "portfolio-item",
+    };
+  }
+
+  const foundPost = seoRoutes.posts.find((p) => p.path === slugPath);
+  if (foundPost) {
+    return {
+      title: foundPost.title,
+      pageKind: "post",
+    };
+  }
+
+  return null;
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string[] }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const slugPath = normalizePath(slug);
+  const route = resolveRoute(slugPath);
+
+  if (!route) {
+    return { title: "الصفحة غير موجودة" };
+  }
+
+  return {
+    title: route.title,
+    description:
+      route.matchedService?.shortDesc ||
+      `${route.title} — كيان ميديا للحلول الرقمية وتصميم المواقع وتحسين محركات البحث في مصر والسعودية منذ 2008.`,
+    alternates: {
+      canonical: `${KAYAN_BRAND.domain}/${slugPath.split("/").map(encodeURIComponent).join("/")}/`,
+    },
+  };
+}
+
+export default async function DynamicSlugPage({
+  params,
+}: {
+  params: Promise<{ slug: string[] }>;
+}) {
+  const { slug } = await params;
+  const slugPath = normalizePath(slug);
+  const route = resolveRoute(slugPath);
+
+  if (!route) {
+    notFound();
+  }
+
+  return (
+    <InternalPageView
+      slugPath={slugPath}
+      pageKind={route.pageKind}
+      title={route.title}
+      matchedService={route.matchedService}
+    />
+  );
+}

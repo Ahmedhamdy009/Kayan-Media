@@ -1,0 +1,360 @@
+import Link from "next/link";
+import {
+  ArrowLeft,
+  Phone,
+  MessageCircle,
+  CheckCircle2,
+  ChevronLeft,
+  Home,
+  BookOpen,
+  Briefcase,
+  Layers,
+} from "lucide-react";
+import {
+  KAYAN_BRAND,
+  KAYAN_SERVICES,
+  KAYAN_STATS,
+  CORE_VALUES,
+  METHODOLOGY_STEPS,
+  ServiceItem,
+} from "@/data/kayan-data";
+import seoRoutes from "@/data/kayan-seo-routes.json";
+import ContactSection from "@/components/ContactSection";
+import QuoteBuilder from "@/components/QuoteBuilder";
+import FaqAccordion from "@/components/FaqAccordion";
+import PortfolioSection from "@/components/PortfolioSection";
+
+interface InternalPageProps {
+  slugPath: string;
+  pageKind: "service" | "about" | "services-hub" | "portfolio-hub" | "portfolio-item" | "blog-hub" | "contact" | "faq" | "quote" | "post" | "preserved-page";
+  title: string;
+  matchedService?: ServiceItem;
+}
+
+export default function InternalPageView({
+  slugPath,
+  pageKind,
+  title,
+  matchedService,
+}: InternalPageProps) {
+  const isPreserved = pageKind !== "faq" && pageKind !== "quote" && !slugPath.startsWith("أنظمة-erp") && !slugPath.startsWith("استضافة-مواقع");
+
+  return (
+    <>
+      {/* Page Hero */}
+      <section className="bg-arch-dark text-white pt-12 pb-16 sm:pt-16 sm:pb-20 border-b border-white/10 relative overflow-hidden">
+        <div className="absolute -top-24 left-1/4 w-[420px] h-[420px] rounded-full bg-[#e11d35]/12 blur-[120px] pointer-events-none" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative">
+          {/* Breadcrumb */}
+          <nav className="flex flex-wrap items-center gap-2 text-xs text-zinc-400 mb-6">
+            <Link href="/" className="hover:text-white inline-flex items-center gap-1">
+              <Home className="w-3.5 h-3.5" />
+              الرئيسية
+            </Link>
+            <ChevronLeft className="w-3.5 h-3.5 text-zinc-600" />
+            <span className="text-[#ff6b7d] font-semibold">{title}</span>
+          </nav>
+
+          <div className="max-w-4xl space-y-5">
+            {isPreserved && (
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-semibold text-zinc-300">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#e11d35]" />
+                رابط رسمي محفوظ بالكامل للأرشفة: <code dir="ltr">/{slugPath}/</code>
+              </span>
+            )}
+            <h1 className="text-3xl sm:text-5xl font-black leading-tight tracking-tight">
+              {title}
+            </h1>
+            <p className="text-zinc-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+              {matchedService
+                ? matchedService.fullDesc
+                : pageKind === "about"
+                ? "نعمل منذ عام 2008 على تقديم حلول رقمية متكاملة للشركات والمؤسسات في مصر والسعودية، بهوية احترافية ودعم مستمر ونتائج قابلة للقياس."
+                : pageKind === "portfolio-hub"
+                ? "استعرض سجل كيان ميديا الكامل من المشاريع المنفذة والمؤرشفة عبر أكثر من 58 موقعاً ومنصة ومشروع سيو."
+                : pageKind === "blog-hub"
+                ? "أرشيف كيان ميديا المعرفي الذي يضم أكثر من 143 مقالاً متخصصاً في تصميم المواقع وتحسين محركات البحث والتسويق الإلكتروني."
+                : pageKind === "contact"
+                ? "تواصل مع فريق كيان ميديا في مدينة نصر أو المعادي أو عبر المكالمة وواتساب للحصول على استشارة وعرض سعر مخصص."
+                : "صفحة محدثة ضمن التصميم الجديد لموقع كيان ميديا مع الحفاظ الكامل على الرابط المؤرشف وجودة الأداء وسهولة اتخاذ الإجراء."}
+            </p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <a
+                href={`tel:${KAYAN_BRAND.phone}`}
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#e11d35] hover:bg-[#be1227] text-white text-sm font-bold transition-colors"
+              >
+                <Phone className="w-4 h-4" />
+                اتصل الآن للاستشارة
+              </a>
+              <a
+                href={`https://wa.me/${KAYAN_BRAND.whatsapp}?text=${encodeURIComponent(
+                  `مرحباً كيان ميديا، أستفسر بخصوص صفحة: ${title}`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                راسلنا عبر واتساب
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Specialized Body per kind */}
+      {pageKind === "service" && matchedService && (
+        <section className="py-16 sm:py-24 bg-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-7 space-y-6">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0a0a0b]">
+                ماذا ستحصل عليه في خدمة {matchedService.title}؟
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {matchedService.features.map((feat) => (
+                  <div
+                    key={feat}
+                    className="p-5 rounded-2xl bg-[#f5f5f7] border border-zinc-200 flex items-start gap-3"
+                  >
+                    <CheckCircle2 className="w-5 h-5 text-[#e11d35] shrink-0 mt-0.5" />
+                    <span className="text-sm font-semibold text-[#0a0a0b] leading-relaxed">
+                      {feat}
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <div className="pt-4">
+                <h3 className="text-xl font-extrabold text-[#0a0a0b] mb-4">خطوات التنفيذ</h3>
+                <div className="space-y-3">
+                  {METHODOLOGY_STEPS.map((st) => (
+                    <div
+                      key={st.step}
+                      className="flex items-start gap-4 p-4 rounded-2xl border border-zinc-200 bg-white"
+                    >
+                      <span className="font-mono font-black text-[#e11d35] text-lg shrink-0">
+                        {st.step}
+                      </span>
+                      <div>
+                        <p className="font-bold text-[#0a0a0b] text-sm">{st.title}</p>
+                        <p className="text-xs text-zinc-600 mt-1">{st.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="bg-[#0a0a0b] text-white rounded-3xl p-7 sticky top-32 space-y-5">
+                <p className="text-xs font-bold text-[#ff6b7d]">جاهز لبدء مشروعك؟</p>
+                <h3 className="text-2xl font-extrabold leading-snug">
+                  احصل على عرض سعر مخصص لخدمة {matchedService.title}
+                </h3>
+                <p className="text-sm text-zinc-400 leading-relaxed">
+                  فريق كيان ميديا متاح للإجابة عن جميع أسئلتك وتقديم خطة زمنية وتقدير تكلفة واضح.
+                </p>
+                <a
+                  href={`tel:${KAYAN_BRAND.phone}`}
+                  className="w-full py-3.5 rounded-xl bg-[#e11d35] hover:bg-[#be1227] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
+                >
+                  <Phone className="w-4 h-4" />
+                  اتصل: <span dir="ltr">{KAYAN_BRAND.phone}</span>
+                </a>
+                <a
+                  href={`https://wa.me/${KAYAN_BRAND.whatsapp}?text=${encodeURIComponent(
+                    `مرحباً، أرغب في عرض سعر لخدمة: ${matchedService.title}`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  أرسل سؤالك عبر واتساب
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {pageKind === "services-hub" && (
+        <section className="py-16 sm:py-24 bg-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+            {KAYAN_SERVICES.map((srv) => (
+              <div
+                key={srv.id}
+                className="p-7 rounded-3xl bg-[#f5f5f7] border border-zinc-200 hover:border-[#e11d35] transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <span className="text-[11px] font-mono text-[#e11d35] font-bold">
+                    {srv.enTag}
+                  </span>
+                  <h2 className="text-2xl font-extrabold text-[#0a0a0b] mt-1">{srv.title}</h2>
+                  <p className="text-sm text-zinc-600 leading-relaxed mt-3">{srv.fullDesc}</p>
+                  <ul className="mt-4 space-y-2">
+                    {srv.features.map((f) => (
+                      <li key={f} className="text-xs sm:text-sm text-[#0a0a0b] flex items-center gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-[#e11d35] shrink-0" />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="mt-6 pt-5 border-t border-zinc-200 flex items-center justify-between">
+                  <Link
+                    href={srv.href}
+                    className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0a0a0b] hover:text-[#e11d35]"
+                  >
+                    استعرض الخدمة
+                    <ArrowLeft className="w-4 h-4 text-[#e11d35]" />
+                  </Link>
+                  <Link
+                    href="/طلب-عرض-سعر/"
+                    className="text-xs font-bold px-3.5 py-2 rounded-lg bg-[#e11d35] text-white hover:bg-[#be1227]"
+                  >
+                    اطلب عرض سعر
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {pageKind === "about" && (
+        <section className="py-16 sm:py-24 bg-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-14">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              {KAYAN_STATS.map((s) => (
+                <div key={s.label} className="p-6 rounded-2xl bg-[#0a0a0b] text-white text-center">
+                  <div className="text-3xl font-black text-[#e11d35]" dir="ltr">
+                    {s.value}
+                  </div>
+                  <p className="text-xs text-zinc-300 mt-2">{s.label}</p>
+                </div>
+              ))}
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {CORE_VALUES.map((v) => (
+                <div key={v.title} className="p-7 rounded-3xl bg-[#f5f5f7] border border-zinc-200">
+                  <h2 className="text-2xl font-extrabold text-[#0a0a0b] mb-3">{v.title}</h2>
+                  <p className="text-sm text-zinc-600 leading-relaxed">{v.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {pageKind === "portfolio-hub" && (
+        <>
+          <PortfolioSection />
+          <section className="py-16 bg-[#f5f5f7] border-t border-zinc-200">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6">
+              <h2 className="text-2xl font-extrabold text-[#0a0a0b] mb-6 flex items-center gap-2">
+                <Briefcase className="w-6 h-6 text-[#e11d35]" />
+                أرشيف المشاريع الكامل ({seoRoutes.portfolio.length})
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {seoRoutes.portfolio.map((item) => (
+                  <Link
+                    key={item.path}
+                    href={`/${item.path}/`}
+                    className="p-4 rounded-xl bg-white border border-zinc-200 hover:border-[#e11d35] flex items-center justify-between gap-2 text-sm font-semibold text-[#0a0a0b] transition-colors"
+                  >
+                    <span className="truncate">{item.title}</span>
+                    <ArrowLeft className="w-4 h-4 text-[#e11d35] shrink-0" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+
+      {pageKind === "blog-hub" && (
+        <section className="py-16 sm:py-24 bg-[#f5f5f7]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <h2 className="text-2xl font-extrabold text-[#0a0a0b] mb-8 flex items-center gap-2">
+              <BookOpen className="w-6 h-6 text-[#e11d35]" />
+              جميع المقالات المؤرشفة ({seoRoutes.posts.length})
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {seoRoutes.posts.map((post) => (
+                <Link
+                  key={post.path}
+                  href={`/${post.path}/`}
+                  className="p-5 rounded-2xl bg-white border border-zinc-200 hover:border-[#e11d35] flex flex-col justify-between transition-all"
+                >
+                  <p className="font-bold text-sm text-[#0a0a0b] leading-relaxed line-clamp-2">
+                    {post.title}
+                  </p>
+                  <span className="mt-4 text-xs font-bold text-[#e11d35] inline-flex items-center gap-1">
+                    قراءة المقال
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {pageKind === "faq" && (
+        <section className="py-16 sm:py-24 bg-[#f5f5f7]">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6">
+            <FaqAccordion />
+          </div>
+        </section>
+      )}
+
+      {pageKind === "quote" && <QuoteBuilder />}
+
+      {(pageKind === "portfolio-item" || pageKind === "post" || pageKind === "preserved-page") && (
+        <section className="py-16 sm:py-20 bg-white">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-6">
+            <div className="p-7 rounded-3xl bg-[#f5f5f7] border border-zinc-200 space-y-4">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#e11d35]">
+                <Layers className="w-4 h-4" />
+                {pageKind === "portfolio-item"
+                  ? "مشروع ضمن سابقة أعمال كيان ميديا"
+                  : pageKind === "post"
+                  ? "مقال ضمن المكتبة المعرفية لكيان ميديا"
+                  : "صفحة رسمية محفوظة من موقع كيان ميديا"}
+              </div>
+              <h2 className="text-2xl font-extrabold text-[#0a0a0b]">{title}</h2>
+              <p className="text-zinc-600 leading-relaxed text-sm sm:text-base">
+                تم الحفاظ على هذا الرابط بنفس اسمه الدقيق ضمن إعادة تصميم موقع كيان ميديا لضمان
+                استمرارية الأرشفة في محركات البحث دون فقدان أي ترتيب أو زيارات. سيتم ربط واستيراد
+                النص التفصيلي والوسائط الكاملة من قاعدة بيانات الموقع الحالي في مرحلة ترحيل المحتوى.
+              </p>
+              <div className="pt-3 flex flex-wrap gap-3">
+                <a
+                  href={`https://wa.me/${KAYAN_BRAND.whatsapp}?text=${encodeURIComponent(
+                    `مرحباً كيان ميديا، أريد الاستفسار عن: ${title}`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold inline-flex items-center gap-2"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  تواصل للاستفسار أو عرض السعر
+                </a>
+                <Link
+                  href="/خدماتنا/"
+                  className="px-5 py-3 rounded-xl bg-[#0a0a0b] hover:bg-[#e11d35] text-white text-sm font-bold inline-flex items-center gap-2 transition-colors"
+                >
+                  تصفح خدماتنا
+                  <ArrowLeft className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Always end with crisp contact section */}
+      {pageKind !== "quote" && <ContactSection />}
+    </>
+  );
+}

@@ -1,0 +1,112 @@
+import type { Metadata } from "next";
+import { IBM_Plex_Sans_Arabic, Cairo } from "next/font/google";
+import "./globals.css";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import FloatingDock from "@/components/FloatingDock";
+import { KAYAN_BRAND } from "@/data/kayan-data";
+
+const ibmArabic = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-ibm-arabic",
+  display: "swap",
+});
+
+const cairo = Cairo({
+  subsets: ["arabic", "latin"],
+  weight: ["400", "600", "700", "800", "900"],
+  variable: "--font-cairo",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(KAYAN_BRAND.domain),
+  title: {
+    default: "أفضل شركة تصميم مواقع في مصر والسعودية | كيان ميديا",
+    template: "%s | كيان ميديا",
+  },
+  description:
+    "كيان ميديا شركة رائدة في تصميم المواقع والمتاجر الإلكترونية وبرمجة التطبيقات وتحسين محركات البحث (SEO) في مصر والسعودية منذ 2008. اطلب عرض سعر لمشروعك أو اتصل الآن للاستشارة.",
+  keywords: [
+    "تصميم مواقع",
+    "شركة تصميم مواقع في مصر",
+    "كيان ميديا",
+    "تحسين محركات البحث",
+    "سيو",
+    "متاجر إلكترونية",
+    "برمجة تطبيقات",
+    "تسويق إلكتروني",
+    "هوية تجارية",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "ar_EG",
+    url: KAYAN_BRAND.domain,
+    siteName: KAYAN_BRAND.name,
+    title: "أفضل شركة تصميم مواقع في مصر والسعودية | كيان ميديا",
+    description:
+      "حلول رقمية متكاملة: تصميم مواقع، متاجر إلكترونية، سيو، تطبيقات موبايل، وتسويق إلكتروني منذ 2008.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  icons: {
+    icon: KAYAN_BRAND.faviconUrl,
+    apple: KAYAN_BRAND.faviconUrl,
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: KAYAN_BRAND.name,
+    alternateName: KAYAN_BRAND.nameEn,
+    url: KAYAN_BRAND.domain,
+    logo: KAYAN_BRAND.logoUrl,
+    foundingDate: "2008",
+    sameAs: KAYAN_BRAND.social.map((s) => s.url),
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: KAYAN_BRAND.phoneIntl,
+      contactType: "sales",
+      areaServed: ["EG", "SA", "AE"],
+      availableLanguage: ["Arabic", "English"],
+    },
+    address: [
+      {
+        "@type": "PostalAddress",
+        streetAddress: "2 محسن رشدي، مدينة نصر، أمام معهد الألسن",
+        addressLocality: "القاهرة",
+        addressCountry: "EG",
+      },
+      {
+        "@type": "PostalAddress",
+        streetAddress: "11/3 شارع الجزائر، المعادي",
+        addressLocality: "القاهرة",
+        addressCountry: "EG",
+      },
+    ],
+  };
+
+  return (
+    <html lang="ar" dir="rtl" className={`${ibmArabic.variable} ${cairo.variable}`}>
+      <body className="antialiased bg-white text-[#0a0a0b] min-h-screen flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <Navbar />
+        <main className="flex-1 pt-20 lg:pt-[116px]">{children}</main>
+        <Footer />
+        <FloatingDock />
+      </body>
+    </html>
+  );
+}
