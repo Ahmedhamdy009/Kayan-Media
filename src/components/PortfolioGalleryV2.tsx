@@ -1,292 +1,1025 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft,
+  ArrowRight,
   ExternalLink,
   MessageCircle,
   X,
   Maximize2,
   MapPin,
+  Search,
+  LayoutGrid,
+  List,
+  Smartphone,
+  Monitor,
+  CheckCircle2,
+  Globe,
+  Sparkles,
+  ChevronDown,
 } from "lucide-react";
 import { KAYAN_BRAND } from "@/data/kayan-data";
-import portfolioMedia from "@/data/portfolio-media.json";
 
-interface CaseStudy {
+export interface CuratedProject {
+  id: string;
   path: string;
   title: string;
-  image: string;
+  domain: string;
   liveUrl: string;
-  category: string;
-  market: string;
+  image: string;
+  category: "فنادق وسياحة" | "تعليم وأكاديميات" | "متاجر ومنصات" | "مقاولات وعقارات" | "مواقع شركات" | "خدمات ونقل";
+  market: "مصر" | "السعودية" | "دولي";
   scope: string;
+  highlight: string;
+  featured?: boolean;
 }
 
-function classifyProject(item: { path: string; title: string; image: string; liveUrl: string }): CaseStudy {
-  const t = item.title.toLowerCase();
-  const u = item.liveUrl.toLowerCase();
-  let category = "مواقع شركات";
-  if (/(متجر|نجف|اثاث|أثاث|فنادق|تجهيزات|تموين|audio|shop|store|مشروع)/.test(t + " " + u)) {
-    category = "متاجر ومنصات";
-  } else if (/(معمار|مقاول|مصاعد|ترميم|عوازل|عقار|الزهرنة|mix|building|contract)/.test(t + " " + u)) {
-    category = "مقاولات وعقارات";
-  } else if (/(نقل|عفش|تنظيف|تعقيم|سيارات|شحن|توصيل)/.test(t)) {
-    category = "خدمات ونقل";
-  }
-  const market =
-    u.includes(".sa") || /(سعود|خليج|رياض|جدة|الشمري|الميس|سنود|تفاصيل|الكو|الخليج|مكة)/.test(t)
-      ? "السعودية"
-      : "مصر";
-  const scope =
-    category === "متاجر ومنصات"
-      ? "تطوير متجر ومنصة عرض متكاملة + سيو"
-      : category === "مقاولات وعقارات"
-      ? "موقع شركة مؤسسي + هيكلة مشاريع وتصدر بحث"
-      : category === "خدمات ونقل"
-      ? "صفحة خدمات عالية التحويل + سيو محلي ومكالمات"
-      : "تصميم موقع شركة مخصص + تجربة مستخدم وسرعة";
+// Curated, deduplicated showcase using 100% REAL screenshots & live URLs from kayanmedia.com
+// (All 58 original URL paths remain untouched and preserved in kayan-seo-routes.json)
+const SHOWCASE_PROJECTS: CuratedProject[] = [
+  {
+    id: "snoodhotels",
+    path: "سابقة أعمالنا/شـركة-سـنود-الفندقية",
+    title: "شركة سنود الفندقية",
+    domain: "snoodhotels.sa",
+    liveUrl: "https://www.snoodhotels.sa/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/16.png",
+    category: "فنادق وسياحة",
+    market: "السعودية",
+    scope: "منصة ضيافة وفنادق فاخرة + تهيئة SEO",
+    highlight: "واجهة راقية لعرض الفروع والأجنحة وحجوزات مباشرة",
+    featured: true,
+  },
+  {
+    id: "elmishkah",
+    path: "سابقة أعمالنا/مؤسسة-المشكاة-للنجف-والفيرفورجيه",
+    title: "مؤسسة المشكاة للنجف والفيرفورجيه",
+    domain: "elmishkah.com",
+    liveUrl: "https://elmishkah.com/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/18.png",
+    category: "متاجر ومنصات",
+    market: "مصر",
+    scope: "متجر إلكتروني متكامل وهوية عرض منتجات",
+    highlight: "تصنيف ذكي للمنتجات وتجربة شراء سريعة عبر الجوال",
+    featured: true,
+  },
+  {
+    id: "alfanar",
+    path: "سابقة أعمالنا/جامعه-الفنار-بالاسكندريه-تصميم-مواقع",
+    title: "جامعة الفنار بالإسكندرية",
+    domain: "alfanaruniversity.com",
+    liveUrl: "https://alfanaruniversity.com/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/kayan-fanar.png",
+    category: "تعليم وأكاديميات",
+    market: "مصر",
+    scope: "بوابة جامعية متكاملة وإدارة برامج تعليمية",
+    highlight: "هيكلة أكاديمية واضحة لتسجيل الطلاب واستعراض الكليات",
+    featured: true,
+  },
+  {
+    id: "london-academy",
+    path: "سابقة أعمالنا/أكاديميه-لندن-للدورات-التدريبيه",
+    title: "أكاديمية لندن للدورات التدريبية",
+    domain: "lcentre.co.uk",
+    liveUrl: "https://lcentre.co.uk/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/modified_image-5.png",
+    category: "تعليم وأكاديميات",
+    market: "دولي",
+    scope: "منصة تدريب دولية وحجز دورات — المملكة المتحدة",
+    highlight: "تصميم مؤسسي عالمي يخدم طلاب أوروبا والشرق الأوسط",
+    featured: true,
+  },
+  {
+    id: "3omrtk",
+    path: "سابقة أعمالنا/شركة-عمرتك-لبرامج-الحج-والعمرة",
+    title: "شركة عمرتك لبرامج الحج والعمرة",
+    domain: "3omrtk.com",
+    liveUrl: "https://3omrtk.com/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/modified_image-11.webp",
+    category: "فنادق وسياحة",
+    market: "مصر",
+    scope: "منصة سياحة دينية وحجز باقات العمرة والحج",
+    highlight: "مقارنة باقات سهلة وربط مباشر بواتساب لسرعة الحجز",
+    featured: true,
+  },
+  {
+    id: "audiomisr",
+    path: "سابقة أعمالنا/audiomisr",
+    title: "أوديو مصر — AudioMisr",
+    domain: "audiomisr.com",
+    liveUrl: "https://www.audiomisr.com/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/19.png",
+    category: "متاجر ومنصات",
+    market: "مصر",
+    scope: "متجر ومنصة منتجات صوتية متخصصة",
+    highlight: "سرعة تصفح عالية وتصنيفات تقنية واضحة للعملاء",
+    featured: true,
+  },
+  {
+    id: "almays",
+    path: "سابقة أعمالنا/الميس-التموين-والإعاشة",
+    title: "شركة الميس للتموين والإعاشة",
+    domain: "almays.com.sa",
+    liveUrl: "https://almays.com.sa/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/17.png",
+    category: "مواقع شركات",
+    market: "السعودية",
+    scope: "موقع مؤسسي B2B + تصدر محركات البحث",
+    highlight: "استقطاب عقود التموين والإعاشة للشركات والمؤسسات",
+  },
+  {
+    id: "tfasil",
+    path: "سابقة أعمالنا/مؤسسة-تفاصيل-المعمار-الحديث",
+    title: "مؤسسة تفاصيل المعمار الحديث",
+    domain: "tfasilalmeamar.com",
+    liveUrl: "http://tfasilalmeamar.com/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/01/Capture-6.png",
+    category: "مقاولات وعقارات",
+    market: "السعودية",
+    scope: "موقع شركة مقاولات وهندسة معمارية",
+    highlight: "عرض المشاريع المنفذة وطلب عروض الأسعار بوضوح",
+  },
+  {
+    id: "ips-eg",
+    path: "سابقة أعمالنا/i-p-s-petroleum-services",
+    title: "آي بي إس للخدمات البترولية",
+    domain: "ips-eg.org",
+    liveUrl: "https://ips-eg.org/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/11.png",
+    category: "مواقع شركات",
+    market: "مصر",
+    scope: "بوابة مؤسسية لقطاع البترول والطاقة",
+    highlight: "مظهر دولي رصين يعكس معايير السلامة والكفاءة",
+  },
+  {
+    id: "elzaharna",
+    path: "سابقة أعمالنا/el-zaharna-group",
+    title: "مجموعة الزهرنة جروب",
+    domain: "elzaharna.com",
+    liveUrl: "https://elzaharna.com/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/13.png",
+    category: "مقاولات وعقارات",
+    market: "مصر",
+    scope: "موقع مجموعة شركات متعددة الأنشطة",
+    highlight: "توحيد هوية المجموعة وشركاتها التابعة في منصة واحدة",
+  },
+  {
+    id: "enfil-hotel",
+    path: "سابقة أعمالنا/برمجه-موقع-وتطبيق-فندق-إنفيل-المملك",
+    title: "فندق إنفيل — موقع وتطبيق",
+    domain: "next-nivel.vercel.app",
+    liveUrl: "https://next-nivel.vercel.app/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/modified_image-7.png",
+    category: "فنادق وسياحة",
+    market: "السعودية",
+    scope: "تصميم وبرمجة موقع وتطبيق حجز فندقي حديث",
+    highlight: "تجربة ويب سريعة ومتجاوبة بالكامل مع الهواتف",
+  },
+  {
+    id: "roof-hotels",
+    path: "سابقة أعمالنا/تصميم-وبرمجه-مواقع-انترنت-فنادق-في-الس",
+    title: "فنادق روف — Roof Hotels",
+    domain: "roofhotels.com",
+    liveUrl: "https://roofhotels.com/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/modified_image-4.png",
+    category: "فنادق وسياحة",
+    market: "السعودية",
+    scope: "موقع سلسلة فنادق وإدارة حجوزات",
+    highlight: "تصفح مريح للغرف والخدمات وزيادة الحجز المباشر",
+  },
+  {
+    id: "newlevel-hotels",
+    path: "سابقة أعمالنا/فنادق-نيو-ليفيل",
+    title: "فنادق نيو ليفيل",
+    domain: "newlevelhotels.com",
+    liveUrl: "https://newlevelhotels.com/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/modified_image-3.webp",
+    category: "فنادق وسياحة",
+    market: "السعودية",
+    scope: "موقع ضيافة عصري وهوية فندقية رقمية",
+    highlight: "عرض بصري فخم يعزز موثوقية العلامة التجارية",
+  },
+  {
+    id: "dr-phi",
+    path: "سابقة أعمالنا/متجر-dr-phi",
+    title: "متجر دكتور فاي — Dr. Phi",
+    domain: "dr-phi.com",
+    liveUrl: "https://dr-phi.com/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/Capture-5.png",
+    category: "متاجر ومنصات",
+    market: "مصر",
+    scope: "متجر إلكتروني لمنتجات العناية والتجميل",
+    highlight: "تصميم جذاب يبرز العروض ويسرّع إتمام الطلب",
+  },
+  {
+    id: "alcoarabia",
+    path: "سابقة أعمالنا/الكو-العربية-للمصاعد",
+    title: "شركة ألكو العربية للمصاعد",
+    domain: "alcoarabia.com",
+    liveUrl: "https://alcoarabia.com/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/6.png",
+    category: "مقاولات وعقارات",
+    market: "السعودية",
+    scope: "موقع هندسي لقطاع المصاعد والصيانة",
+    highlight: "تنظيم كتالوج المصاعد وباقات الصيانة وطلب المعاينة",
+  },
+  {
+    id: "art-sys",
+    path: "سابقة أعمالنا/شركة-أرت-كمبيوتر-سيستمز-أند-تكنولوجي",
+    title: "شركة آرت كمبيوتر سيستمز",
+    domain: "art-sys.com",
+    liveUrl: "https://art-sys.com/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/12.png",
+    category: "مواقع شركات",
+    market: "مصر",
+    scope: "موقع شركة تقنية وأنظمة حاسوبية",
+    highlight: "عرض واضح للحلول التقنية وخدمات الشركات",
+  },
+  {
+    id: "inmisr",
+    path: "سابقة أعمالنا/ان-مصر-دوت-كوم",
+    title: "منصة إن مصر دوت كوم",
+    domain: "inmisr.com",
+    liveUrl: "https://inmisr.com/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/20.png",
+    category: "متاجر ومنصات",
+    market: "مصر",
+    scope: "برمجة منصة ومتجر إلكتروني متكامل",
+    highlight: "بنية سريعة ومهيأة للنمو واستيعاب آلاف المنتجات",
+  },
+  {
+    id: "unique-interior",
+    path: "سابقة أعمالنا/شركة-unique-للتصميم-الداخلي",
+    title: "شركة Unique للتصميم الداخلي",
+    domain: "unique-interiordesign.com",
+    liveUrl: "https://unique-interiordesign.com/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/modified_image-13.webp",
+    category: "مقاولات وعقارات",
+    market: "مصر",
+    scope: "معرض أعمال ديكور وتصميم داخلي فاخر",
+    highlight: "إبراز التفاصيل البصرية وجودة التشطيبات الراقية",
+  },
+  {
+    id: "covering-eg",
+    path: "سابقة أعمالنا/كافرينج-لتوريد-السيارات",
+    title: "كافرينج لتوريد السيارات",
+    domain: "covering-eg.com",
+    liveUrl: "https://covering-eg.com/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/modified_image-8.png",
+    category: "مواقع شركات",
+    market: "مصر",
+    scope: "منصة عرض وتوريد سيارات للشركات والأفراد",
+    highlight: "واجهة احترافية لتصفح الطرازات وطلب التعاقد",
+  },
+  {
+    id: "infinity-legalists",
+    path: "سابقة أعمالنا/مجموعة-قانونيون-بلا-حدود",
+    title: "مجموعة قانونيون بلا حدود",
+    domain: "infinity-legalists.com",
+    liveUrl: "https://infinity-legalists.com/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/2.png",
+    category: "مواقع شركات",
+    market: "مصر",
+    scope: "موقع استشارات قانونية ومقالات تخصصية",
+    highlight: "توزيع واضح للتخصصات القانونية وحجز استشارة سريعة",
+  },
+  {
+    id: "mostshark",
+    path: "سابقة أعمالنا/مؤسسه-مستشارك-للاستشارات-القانونيه-2",
+    title: "مؤسسة مستشارك للاستشارات القانونية",
+    domain: "mostshark-exp.com",
+    liveUrl: "https://mostshark-exp.com/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/modified_image-6.png",
+    category: "مواقع شركات",
+    market: "السعودية",
+    scope: "موقع مكتب استشارات قانونية + سيو",
+    highlight: "بناء موثوقية عالية وسهولة تواصل مباشر مع المستشار",
+  },
+  {
+    id: "xtrem-vision",
+    path: "سابقة أعمالنا/اكستريم-لمنتجات-الفنادق",
+    title: "إكستريم لمنتجات وتجهيزات الفنادق",
+    domain: "xtrem-vision.com",
+    liveUrl: "https://xtrem-vision.com/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/Capture-14.png",
+    category: "متاجر ومنصات",
+    market: "مصر",
+    scope: "كتالوج ومنصة توريد تجهيزات فندقية B2B",
+    highlight: "تسهيل طلبات الجملة والتوريد للمشروعات السياحية",
+  },
+  {
+    id: "sastraining",
+    path: "سابقة أعمالنا/منصة-ساس-للتدريب-والتطوير",
+    title: "منصة ساس للتدريب والتطوير",
+    domain: "sastraining.net",
+    liveUrl: "https://sastraining.net/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/modified_image-7.webp",
+    category: "تعليم وأكاديميات",
+    market: "السعودية",
+    scope: "منصة تدريب مهني وتطوير شركات",
+    highlight: "عرض البرامج التدريبية ونموذج تسجيل مباشر",
+  },
+  {
+    id: "igcloud",
+    path: "سابقة أعمالنا/شركة-ig-cloud-للتدريب-والتأهيل",
+    title: "شركة IG Cloud للتدريب والتأهيل",
+    domain: "igcloud.online",
+    liveUrl: "https://igcloud.online/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/modified_image-1.webp",
+    category: "تعليم وأكاديميات",
+    market: "دولي",
+    scope: "أكاديمية تدريب تقني وسحابي",
+    highlight: "تنظيم المسارات التقنية وتجربة تسجيل سهلة",
+  },
+  {
+    id: "bunyain",
+    path: "سابقة أعمالنا/تصميم-مواقع-انترنت",
+    title: "مجموعة بنيان للمقاولات والتطوير",
+    domain: "bunyain.com",
+    liveUrl: "https://bunyain.com/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/kayan-bonyan.png",
+    category: "مقاولات وعقارات",
+    market: "السعودية",
+    scope: "موقع هندسي ومقاولات عامة",
+    highlight: "تصميم مؤسسي يبرز المشاريع الكبرى والقدرات الفنية",
+  },
+  {
+    id: "alsbei",
+    path: "سابقة أعمالنا/مؤسسة-السبيعي-للمقاولات",
+    title: "مؤسسة السبيعي للمقاولات",
+    domain: "alsbei.com",
+    liveUrl: "https://alsbei.com/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/Capture-3.png",
+    category: "مقاولات وعقارات",
+    market: "السعودية",
+    scope: "موقع شركة مقاولات وتطوير عمراني",
+    highlight: "عرض واضح للخدمات واستقبال طلبات المناقصات",
+  },
+  {
+    id: "rsoceg",
+    path: "سابقة أعمالنا/golden-westen-ready-mix-contracting-est",
+    title: "Golden Westen Ready Mix Contracting",
+    domain: "rsoceg.com",
+    liveUrl: "https://rsoceg.com/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/8.png",
+    category: "مقاولات وعقارات",
+    market: "السعودية",
+    scope: "موقع شركة خرسانة جاهزة ومقاولات",
+    highlight: "واجهة احترافية متوافقة مع معايير الشركات الصناعية",
+  },
+  {
+    id: "el-diyar",
+    path: "سابقة أعمالنا/مؤسسة-ابراهيم-الشمري-للمقاولات",
+    title: "مؤسسة إبراهيم الشمري للمقاولات",
+    domain: "el-diyar.com",
+    liveUrl: "https://el-diyar.com/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/Capture-13.png",
+    category: "مقاولات وعقارات",
+    market: "السعودية",
+    scope: "موقع مقاولات عامة + تهيئة سيو محلي",
+    highlight: "زيادة الاستفسارات المباشرة عبر الجوال وواتساب",
+  },
+  {
+    id: "boshragroup",
+    path: "سابقة أعمالنا/مؤسسة-بشري-جروب-للتكييفات",
+    title: "مؤسسة بشري جروب للتكييفات",
+    domain: "boshragroup.com",
+    liveUrl: "https://boshragroup.com/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/modified_image-8.webp",
+    category: "متاجر ومنصات",
+    market: "مصر",
+    scope: "منصة عرض وتجارة أجهزة التكييف",
+    highlight: "تسهيل المقارنة وطلب التوريد والتركيب السريع",
+  },
+  {
+    id: "shawate",
+    path: "سابقة أعمالنا/شركة-شاوتي-لتأجير-السيارات",
+    title: "شركة شاوتي لتأجير السيارات",
+    domain: "shawatecarsrental.com",
+    liveUrl: "https://shawatecarsrental.com/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/modified_image-9.webp",
+    category: "خدمات ونقل",
+    market: "السعودية",
+    scope: "منصة تأجير سيارات وحجز فوري",
+    highlight: "عرض الأسطول والأسعار وخيار حجز سريع عبر واتساب",
+  },
+  {
+    id: "albusultan",
+    path: "سابقة أعمالنا/تصميم-مواقع-انترنت-3",
+    title: "مؤسسة السلطان للخدمات",
+    domain: "albusultan.com",
+    liveUrl: "https://albusultan.com/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/kayan-SOLTAN.png",
+    category: "مواقع شركات",
+    market: "السعودية",
+    scope: "موقع مؤسسي متكامل + سيو",
+    highlight: "بنية سريعة وتجربة تواصل سهلة مع المبيعات",
+  },
+  {
+    id: "alshammarinakl",
+    path: "سابقة أعمالنا/شركة-الشمري-للنقليات-2",
+    title: "شركة الشمري للنقليات",
+    domain: "alshammarinakl.com",
+    liveUrl: "https://alshammarinakl.com/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/10.png",
+    category: "خدمات ونقل",
+    market: "السعودية",
+    scope: "موقع نقليات وشحن + سيو محلي",
+    highlight: "تحسين الظهور في بحث النقل واستقبال المكالمات اليومية",
+  },
+  {
+    id: "elmohtrfclean",
+    path: "سابقة أعمالنا/شركة-المحترف-للتنظيف-والتعقيم-2",
+    title: "شركة المحترف للتنظيف والتعقيم",
+    domain: "elmohtrfclean.com",
+    liveUrl: "https://elmohtrfclean.com/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/9.png",
+    category: "خدمات ونقل",
+    market: "السعودية",
+    scope: "منصة خدمات عالية التحويل + سيو محلي",
+    highlight: "صفحات خدمة مخصصة ترفع معدل الاتصال الفوري",
+  },
+  {
+    id: "elmuhtaref",
+    path: "سابقة أعمالنا/شركة-المحترف-للعوازل-2",
+    title: "شركة المحترف للعوازل",
+    domain: "elmuhtaref.com",
+    liveUrl: "https://elmuhtaref.com/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/4.png",
+    category: "مقاولات وعقارات",
+    market: "السعودية",
+    scope: "موقع متخصص في خدمات العزل + سيو",
+    highlight: "تصدر كلمات بحث العوازل وكشف التسربات",
+  },
+  {
+    id: "almasryaa",
+    path: "سابقة أعمالنا/شركة-المصرية-لنقل-الاثاث-2",
+    title: "الشركة المصرية لنقل الأثاث",
+    domain: "almasryaa.shop",
+    liveUrl: "https://almasryaa.shop/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/15.png",
+    category: "خدمات ونقل",
+    market: "مصر",
+    scope: "موقع خدمات نقل + تصدر بحث محلي",
+    highlight: "مصدر مستمر للمكالمات وطلبات النقل اليومية",
+  },
+  {
+    id: "elnsoor",
+    path: "سابقة أعمالنا/شركة-النسور-لنقل-الأثاث-وشراء-الأثاث",
+    title: "شركة النسور لنقل الأثاث",
+    domain: "elnsoor.com",
+    liveUrl: "https://elnsoor.com/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/14.png",
+    category: "خدمات ونقل",
+    market: "مصر",
+    scope: "صفحات هبوط خدمية + سيو",
+    highlight: "أداء ممتاز على الهاتف ووضوح أرقام الاتصال",
+  },
+  {
+    id: "negmelkhalig",
+    path: "سابقة أعمالنا/شركة-نجمة-الخليج-لنقل-العفش-والاثاث-2",
+    title: "شركة نجمة الخليج لنقل العفش",
+    domain: "negmelkhalig.com",
+    liveUrl: "https://negmelkhalig.com/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/7.png",
+    category: "خدمات ونقل",
+    market: "السعودية",
+    scope: "موقع نقل عفش احترافي + سيو",
+    highlight: "مكالمات وطلبات واتساب يومية من عملاء المملكة",
+  },
+  {
+    id: "keyspecialist",
+    path: "سابقة أعمالنا/المتخصصون-للمفاتيح",
+    title: "المتخصصون للمفاتيح والأقفال الذكية",
+    domain: "keyspecialist.shop",
+    liveUrl: "https://keyspecialist.shop/",
+    image: "https://kayanmedia.com/wp-content/uploads/2026/04/Capture-12.png",
+    category: "متاجر ومنصات",
+    market: "السعودية",
+    scope: "متجر متخصص وخدمات فورية",
+    highlight: "طلب سريع عبر الهاتف وواتساب لعرض المنتجات والخدمات",
+  },
+];
 
-  return { ...item, category, market, scope };
-}
-
-const ALL_REAL_PROJECTS: CaseStudy[] = portfolioMedia
-  .filter((p) => p && p.image && !p.title.includes("اعرف أفضل"))
-  .map(classifyProject);
-
-const FILTER_TABS = [
+const CATEGORIES = [
   "الكل",
-  "السعودية",
-  "مصر",
-  "مواقع شركات",
+  "فنادق وسياحة",
   "متاجر ومنصات",
   "مقاولات وعقارات",
+  "تعليم وأكاديميات",
+  "مواقع شركات",
   "خدمات ونقل",
 ] as const;
 
+const MARKETS = ["الكل", "مصر", "السعودية", "دولي"] as const;
+
 export default function PortfolioGalleryV2() {
-  const [filter, setFilter] = useState<(typeof FILTER_TABS)[number]>("الكل");
-  const [preview, setPreview] = useState<CaseStudy | null>(null);
+  const featuredList = useMemo(
+    () => SHOWCASE_PROJECTS.filter((p) => p.featured),
+    []
+  );
+  const [spotIdx, setSpotIdx] = useState(0);
+  const [category, setCategory] = useState<(typeof CATEGORIES)[number]>("الكل");
+  const [market, setMarket] = useState<(typeof MARKETS)[number]>("الكل");
+  const [query, setQuery] = useState("");
+  const [viewMode, setViewMode] = useState<"grid" | "index">("grid");
+  const [visibleCount, setVisibleCount] = useState(12);
+  const [hoverIndexProj, setHoverIndexProj] = useState<CuratedProject | null>(
+    SHOWCASE_PROJECTS[0]
+  );
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const [lightboxMode, setLightboxMode] = useState<"desktop" | "scroll">("desktop");
 
-  const visible = ALL_REAL_PROJECTS.filter((p) => {
-    if (filter === "الكل") return true;
-    if (filter === "السعودية" || filter === "مصر") return p.market === filter;
-    return p.category === filter;
-  }).slice(0, 10);
+  const spotlight = featuredList[spotIdx] || SHOWCASE_PROJECTS[0];
 
-  const featured = visible[0];
-  const rest = visible.slice(1, 7);
+  const categoryCounts = useMemo(() => {
+    const map: Record<string, number> = { الكل: SHOWCASE_PROJECTS.length };
+    for (const p of SHOWCASE_PROJECTS) {
+      map[p.category] = (map[p.category] || 0) + 1;
+    }
+    return map;
+  }, []);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return SHOWCASE_PROJECTS.filter((p) => {
+      if (category !== "الكل" && p.category !== category) return false;
+      if (market !== "الكل" && p.market !== market) return false;
+      if (q) {
+        return (
+          p.title.toLowerCase().includes(q) ||
+          p.domain.toLowerCase().includes(q) ||
+          p.scope.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q)
+        );
+      }
+      return true;
+    });
+  }, [category, market, query]);
+
+  const displayed = filtered.slice(0, visibleCount);
+  const hasMore = filtered.length > visibleCount;
+  const activeLightbox = lightboxIdx !== null ? filtered[lightboxIdx] : null;
+
+  // Keyboard navigation in lightbox
+  useEffect(() => {
+    if (lightboxIdx === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightboxIdx(null);
+      if (e.key === "ArrowLeft")
+        setLightboxIdx((i) => (i === null ? null : (i + 1) % filtered.length));
+      if (e.key === "ArrowRight")
+        setLightboxIdx((i) =>
+          i === null ? null : (i - 1 + filtered.length) % filtered.length
+        );
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [lightboxIdx, filtered.length]);
+
+  const openLightboxByProject = (proj: CuratedProject) => {
+    const i = filtered.findIndex((x) => x.id === proj.id);
+    if (i >= 0) {
+      setLightboxIdx(i);
+      setLightboxMode("desktop");
+    }
+  };
 
   return (
     <section
       id="portfolio"
       className="py-20 sm:py-28 bg-[#070708] bg-fine-noise text-white relative overflow-hidden"
     >
-      <div className="absolute top-1/3 right-0 w-[480px] h-[480px] rounded-full bg-[#e11d35]/10 blur-[140px] pointer-events-none" />
+      <div className="absolute top-20 right-0 w-[560px] h-[560px] rounded-full bg-[#e11d35]/12 blur-[160px] pointer-events-none" />
+      <div className="absolute bottom-20 left-0 w-[440px] h-[440px] rounded-full bg-[#e11d35]/8 blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-        {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        {/* 1. Executive Header + Proof Metrics */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-white/10">
           <div className="max-w-2xl">
             <p className="text-xs font-extrabold text-[#e11d35] tracking-wider flex items-center gap-2 mb-3">
-              <span className="w-8 h-[2px] bg-[#e11d35]" />
-              نماذج حية من أعمالنا المنفذة
+              <Sparkles className="w-4 h-4" />
+              معرض الأعمال الحقيقي — بالصور والروابط الحية
             </p>
-            <h2 className="text-3xl sm:text-5xl font-black leading-[1.14] tracking-tight">
-              شاهد جودة الشغل <span className="text-[#e11d35]">الحقيقي</span> بالصورة والرابط الحي
+            <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-black leading-[1.12] tracking-tight">
+              أعمال تتحدث عن نفسها في <span className="text-[#e11d35]">مصر والسعودية وأوروبا</span>
             </h2>
             <p className="text-zinc-400 mt-4 text-base sm:text-lg leading-relaxed">
-              لقطات حقيقية من مواقع عملائنا في مصر والسعودية — اضغط على أي مشروع لمعاينته بحجم
-              كامل أو زيارة الموقع مباشرة.
+              تصفّح مشاريعنا الفعلية بصورها الحقيقية وروابطها المباشرة، وابحث حسب مجالك أو السوق
+              المستهدف وشاهد كل مشروع على الكمبيوتر والجوال.
             </p>
           </div>
-          <Link
-            href="/سابقة-الاعمال/"
-            className="inline-flex items-center gap-2 self-start lg:self-auto px-6 py-3.5 rounded-xl border border-white/20 hover:bg-white hover:text-[#070708] text-white text-sm font-bold transition-all"
-          >
-            أرشيف كل المشاريع ({ALL_REAL_PROJECTS.length}+)
-            <ArrowLeft className="w-4 h-4" />
-          </Link>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-3 shrink-0">
+            {[
+              { v: `${SHOWCASE_PROJECTS.length}`, l: "مشروع مميز بالصور" },
+              { v: "+58", l: "رابط مؤرشف" },
+              { v: "3 أسواق", l: "مصر • السعودية • دولي" },
+              { v: "100%", l: "مواقع حية الآن" },
+            ].map((st) => (
+              <div
+                key={st.l}
+                className="px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 text-center"
+              >
+                <div className="text-lg font-black text-white font-mono" dir="ltr">
+                  {st.v}
+                </div>
+                <p className="text-[10px] text-zinc-400 mt-0.5 whitespace-nowrap">{st.l}</p>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* Filter bar */}
-        <div className="flex flex-wrap gap-2 mb-12 pb-6 border-b border-white/10">
-          {FILTER_TABS.map((tab) => (
+        {/* 2. Heroic Dual-Device Live Spotlight Stage (Desktop + Overlapping Mobile Frame) */}
+        <div className="mt-10 mb-14 rounded-3xl bg-gradient-to-br from-[#14141a] via-[#0e0e13] to-[#0a0a0d] border border-white/12 p-5 sm:p-8 lg:p-10 shadow-[0_35px_95px_-25px_rgba(0,0,0,0.9)] relative overflow-hidden">
+          <div className="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-[#e11d35]/15 blur-[100px] pointer-events-none" />
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
+            {/* Dual Device Showcase */}
+            <div className="lg:col-span-7 relative pb-8 sm:pb-6 pl-0 sm:pl-12">
+              {/* Desktop Browser */}
+              <div className="rounded-2xl overflow-hidden bg-[#18181f] border border-white/15 shadow-2xl">
+                <div className="h-9 px-4 bg-[#101015] border-b border-white/10 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#e11d35]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-zinc-600" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
+                  </div>
+                  <div
+                    dir="ltr"
+                    className="px-3 py-1 rounded bg-black/60 border border-white/10 text-[11px] font-mono text-zinc-300 truncate max-w-[260px]"
+                  >
+                    https://{spotlight.domain}
+                  </div>
+                  <a
+                    href={spotlight.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-zinc-400 hover:text-white transition-colors"
+                    aria-label="زيارة الموقع الحي"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+                <div
+                  onClick={() => openLightboxByProject(spotlight)}
+                  className="aspect-[16/10] bg-black overflow-hidden cursor-pointer relative group"
+                >
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={spotlight.id}
+                      src={spotlight.image}
+                      alt={spotlight.title}
+                      initial={{ opacity: 0, scale: 1.04 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.45 }}
+                      className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700"
+                    />
+                  </AnimatePresence>
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur border border-white/15 text-[10px] font-bold text-white opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center gap-1">
+                    <Maximize2 className="w-3 h-3 text-[#e11d35]" />
+                    معاينة مكبرة
+                  </span>
+                </div>
+              </div>
+
+              {/* Overlapping Mobile Responsive Frame */}
+              <div className="hidden sm:block absolute left-0 bottom-0 w-[132px] lg:w-[152px] rounded-[22px] p-1.5 bg-[#1b1b22] border border-white/20 shadow-[0_25px_55px_-12px_rgba(0,0,0,0.95)]">
+                <div className="w-10 h-1 bg-zinc-700 rounded-full mx-auto my-1" />
+                <div className="rounded-[15px] overflow-hidden aspect-[9/16] bg-black border border-white/10">
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={`${spotlight.id}-m`}
+                      src={spotlight.image}
+                      alt={spotlight.title}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.4 }}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </AnimatePresence>
+                </div>
+              </div>
+            </div>
+
+            {/* Spotlight Story & Controls */}
+            <div className="lg:col-span-5 space-y-5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="px-3 py-1 rounded-full bg-[#e11d35] text-white text-[11px] font-extrabold">
+                    مشروع بارز
+                  </span>
+                  <span className="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-semibold text-zinc-200 inline-flex items-center gap-1">
+                    <MapPin className="w-3 h-3 text-[#e11d35]" />
+                    {spotlight.market}
+                  </span>
+                </div>
+                <span className="font-mono text-xs text-zinc-500">
+                  {String(spotIdx + 1).padStart(2, "0")} /{" "}
+                  {String(featuredList.length).padStart(2, "0")}
+                </span>
+              </div>
+
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={spotlight.id}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.3 }}
+                  className="space-y-4"
+                >
+                  <p className="text-xs font-bold text-[#ff6b7d]">{spotlight.category}</p>
+                  <h3 className="text-2xl sm:text-4xl font-black text-white leading-tight">
+                    {spotlight.title}
+                  </h3>
+                  <p className="text-zinc-300 text-sm sm:text-base leading-relaxed">
+                    {spotlight.highlight}
+                  </p>
+                  <div className="space-y-2 pt-1 text-xs sm:text-sm text-zinc-300">
+                    <p className="flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-[#e11d35] shrink-0" />
+                      {spotlight.scope}
+                    </p>
+                    <p className="flex items-center gap-2">
+                      <Globe className="w-4 h-4 text-[#e11d35] shrink-0" />
+                      <span dir="ltr" className="font-mono text-zinc-400">
+                        {spotlight.domain}
+                      </span>
+                    </p>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+
+              <div className="flex flex-wrap gap-2.5 pt-2">
+                <a
+                  href={spotlight.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 min-w-[140px] py-3 px-4 rounded-xl bg-white hover:bg-zinc-200 text-[#070708] font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  زيارة الموقع الحي
+                </a>
+                <a
+                  href={`https://wa.me/${KAYAN_BRAND.whatsapp}?text=${encodeURIComponent(
+                    `مرحباً كيان ميديا، أعجبني مشروع "${spotlight.title}" وأريد تنفيذ مشروع مشابه بمستوى عالٍ.`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 min-w-[150px] py-3 px-4 rounded-xl bg-[#e11d35] hover:bg-[#be1227] text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  اطلب مشروعاً مشابهاً
+                </a>
+              </div>
+
+              {/* Prev / Next + mini numbered selector */}
+              <div className="flex items-center justify-between pt-4 border-t border-white/10">
+                <div className="flex items-center gap-1.5">
+                  {featuredList.map((f, i) => (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() => setSpotIdx(i)}
+                      className={`h-2 rounded-full transition-all cursor-pointer ${
+                        i === spotIdx
+                          ? "w-8 bg-[#e11d35]"
+                          : "w-2 bg-white/20 hover:bg-white/40"
+                      }`}
+                      aria-label={f.title}
+                    />
+                  ))}
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSpotIdx((i) => (i - 1 + featuredList.length) % featuredList.length)
+                    }
+                    className="w-9 h-9 rounded-lg border border-white/15 hover:bg-white hover:text-[#070708] flex items-center justify-center transition-colors cursor-pointer"
+                    aria-label="المشروع السابق"
+                  >
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSpotIdx((i) => (i + 1) % featuredList.length)}
+                    className="w-9 h-9 rounded-lg border border-white/15 hover:bg-[#e11d35] hover:border-[#e11d35] flex items-center justify-center transition-colors cursor-pointer"
+                    aria-label="المشروع التالي"
+                  >
+                    <ArrowLeft className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* 3. Smart Discovery Bar: Search + Category Counts + Market + View Mode */}
+        <div className="rounded-2xl bg-[#111116] border border-white/10 p-4 sm:p-5 mb-8 space-y-4">
+          <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+            {/* Search */}
+            <div className="relative flex-1 max-w-md">
+              <Search className="w-4 h-4 text-zinc-500 absolute right-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setVisibleCount(12);
+                }}
+                placeholder="ابحث باسم الشركة، المجال، أو الدومين..."
+                className="w-full pr-10 pl-4 py-2.5 rounded-xl bg-black/50 border border-white/10 focus:border-[#e11d35] focus:outline-none text-sm text-white placeholder:text-zinc-500"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 justify-between lg:justify-end">
+              {/* Market filter */}
+              <div className="flex items-center gap-1 bg-black/40 p-1 rounded-xl border border-white/10">
+                {MARKETS.map((m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => {
+                      setMarket(m);
+                      setVisibleCount(12);
+                    }}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                      market === m
+                        ? "bg-white text-[#070708]"
+                        : "text-zinc-400 hover:text-white"
+                    }`}
+                  >
+                    {m}
+                  </button>
+                ))}
+              </div>
+
+              {/* View Mode Switcher */}
+              <div className="flex items-center gap-1 bg-black/40 p-1 rounded-xl border border-white/10">
+                <button
+                  type="button"
+                  onClick={() => setViewMode("grid")}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition-all cursor-pointer ${
+                    viewMode === "grid"
+                      ? "bg-[#e11d35] text-white"
+                      : "text-zinc-400 hover:text-white"
+                  }`}
+                >
+                  <LayoutGrid className="w-3.5 h-3.5" />
+                  معرض
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode("index")}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition-all cursor-pointer ${
+                    viewMode === "index"
+                      ? "bg-[#e11d35] text-white"
+                      : "text-zinc-400 hover:text-white"
+                  }`}
+                >
+                  <List className="w-3.5 h-3.5" />
+                  فهرس
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Category pills with live counts */}
+          <div className="flex flex-wrap gap-2 pt-3 border-t border-white/8">
+            {CATEGORIES.map((cat) => {
+              const isActive = category === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => {
+                    setCategory(cat);
+                    setVisibleCount(12);
+                  }}
+                  className={`relative px-3.5 py-2 rounded-full text-xs font-bold inline-flex items-center gap-2 transition-all cursor-pointer ${
+                    isActive
+                      ? "bg-[#e11d35] text-white shadow-lg shadow-[#e11d35]/25"
+                      : "bg-white/[0.04] border border-white/10 text-zinc-300 hover:text-white hover:border-white/25"
+                  }`}
+                >
+                  <span>{cat}</span>
+                  <span
+                    className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono ${
+                      isActive ? "bg-black/25 text-white" : "bg-white/10 text-zinc-400"
+                    }`}
+                  >
+                    {categoryCounts[cat] || 0}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Result counter */}
+        <div className="flex items-center justify-between text-xs text-zinc-400 mb-6">
+          <span>
+            عرض <strong className="text-white">{displayed.length}</strong> من أصل{" "}
+            <strong className="text-white">{filtered.length}</strong> مشروع حقيقي
+          </span>
+          {(query || category !== "الكل" || market !== "الكل") && (
             <button
-              key={tab}
               type="button"
-              onClick={() => setFilter(tab)}
-              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-                filter === tab
-                  ? "bg-[#e11d35] text-white shadow-lg shadow-[#e11d35]/25"
-                  : "bg-white/[0.04] border border-white/10 text-zinc-300 hover:text-white hover:border-white/30"
-              }`}
+              onClick={() => {
+                setQuery("");
+                setCategory("الكل");
+                setMarket("الكل");
+              }}
+              className="text-[#ff6b7d] hover:underline font-bold cursor-pointer"
             >
-              {tab}
+              إعادة ضبط الفلاتر
             </button>
-          ))}
+          )}
         </div>
 
-        {/* Asymmetric Featured Case Study */}
-        {featured && (
-          <motion.article
-            key={featured.path}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="mb-8 rounded-2xl bg-[#111115] border border-white/10 overflow-hidden grid grid-cols-1 lg:grid-cols-12 group"
-          >
-            {/* Large Real Browser Mockup */}
-            <div className="lg:col-span-7 bg-[#18181e] p-4 sm:p-6 flex items-center">
-              <div className="w-full rounded-xl overflow-hidden border border-white/10 shadow-2xl">
-                <div className="h-8 px-3 bg-[#101014] border-b border-white/10 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-[#e11d35]" />
+        {/* 4A. GALLERY VIEW (Asymmetric Magazine Browser Cards) */}
+        {viewMode === "grid" ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {displayed.map((item, idx) => (
+              <motion.article
+                key={item.id}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 0.4, delay: (idx % 6) * 0.04 }}
+                className="group bg-[#111116] border border-white/10 hover:border-[#e11d35]/70 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col hover:-translate-y-1 hover:shadow-[0_24px_60px_-20px_rgba(225,29,53,0.22)]"
+              >
+                {/* Mini Browser Chrome Bar */}
+                <div className="h-8 px-3 bg-[#18181f] border-b border-white/8 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1">
+                    <span className="w-2 h-2 rounded-full bg-[#e11d35]/80" />
                     <span className="w-2 h-2 rounded-full bg-zinc-600" />
                     <span className="w-2 h-2 rounded-full bg-zinc-700" />
                   </div>
                   <span
                     dir="ltr"
-                    className="text-[10px] font-mono text-zinc-400 truncate max-w-[240px]"
+                    className="text-[10px] font-mono text-zinc-400 truncate max-w-[180px]"
                   >
-                    {featured.liveUrl || "kayanmedia.com"}
+                    {item.domain}
                   </span>
+                  <span className="text-[10px] font-bold text-zinc-300">{item.market}</span>
+                </div>
+
+                {/* Real Screenshot */}
+                <div
+                  onClick={() => openLightboxByProject(item)}
+                  className="relative aspect-[16/10] bg-black overflow-hidden cursor-pointer"
+                >
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-50 group-hover:opacity-85 transition-opacity" />
+                  <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur border border-white/15 text-[10px] font-bold text-[#ff8a98]">
+                    {item.category}
+                  </div>
                   <button
                     type="button"
-                    onClick={() => setPreview(featured)}
-                    className="text-zinc-400 hover:text-white cursor-pointer"
-                    aria-label="معاينة بحجم كامل"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      openLightboxByProject(item);
+                    }}
+                    aria-label="تكبير المعاينة"
+                    className="absolute bottom-3 left-3 w-8 h-8 rounded-lg bg-black/80 hover:bg-[#e11d35] text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all cursor-pointer"
                   >
                     <Maximize2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
-                <div
-                  onClick={() => setPreview(featured)}
-                  className="relative aspect-[16/10] overflow-hidden cursor-pointer bg-black"
-                >
-                  <img
-                    src={featured.image}
-                    alt={featured.title}
-                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
-              </div>
-            </div>
 
-            {/* Featured Details */}
-            <div className="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between gap-6">
-              <div>
-                <div className="flex items-center gap-2.5 mb-5">
-                  <span className="px-3 py-1 rounded-full bg-[#e11d35] text-white text-[11px] font-extrabold">
-                    مشروع مميّز
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-300 border border-white/15 px-2.5 py-1 rounded-full">
-                    <MapPin className="w-3 h-3 text-[#e11d35]" />
-                    {featured.market}
-                  </span>
-                </div>
-                <p className="text-xs font-mono text-zinc-400 mb-2">{featured.category}</p>
-                <h3 className="text-2xl sm:text-4xl font-black leading-tight text-white">
-                  {featured.title}
-                </h3>
-                <p className="text-zinc-400 text-sm sm:text-base leading-relaxed mt-4">
-                  {featured.scope} — تنفيذ كامل من الهيكلة وتجربة المستخدم حتى الإطلاق وضبط
-                  معايير السرعة والظهور في نتائج البحث.
-                </p>
-              </div>
+                {/* Body */}
+                <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                  <div>
+                    <h3 className="text-base sm:text-lg font-extrabold text-white leading-snug group-hover:text-[#ff6b7d] transition-colors line-clamp-1">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-zinc-400 mt-1.5 line-clamp-2 leading-relaxed">
+                      {item.highlight}
+                    </p>
+                  </div>
 
-              <div className="space-y-3 pt-4 border-t border-white/10">
-                <div className="flex flex-wrap gap-2.5">
-                  {featured.liveUrl && (
-                    <a
-                      href={featured.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 min-w-[160px] py-3 px-4 rounded-xl bg-white hover:bg-zinc-200 text-[#070708] font-extrabold text-sm inline-flex items-center justify-center gap-2 transition-colors"
+                  <div className="pt-3.5 border-t border-white/8 flex items-center justify-between gap-2 text-xs font-bold">
+                    <Link
+                      href={`/${item.path}/`}
+                      className="text-white hover:text-[#e11d35] inline-flex items-center gap-1 transition-colors"
                     >
-                      <ExternalLink className="w-4 h-4" />
-                      زيارة الموقع الحي
-                    </a>
-                  )}
-                  <Link
-                    href={`/${featured.path}/`}
-                    className="flex-1 min-w-[140px] py-3 px-4 rounded-xl border border-white/20 hover:border-[#e11d35] text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors"
-                  >
-                    تفاصيل الحالة
-                    <ArrowLeft className="w-4 h-4" />
-                  </Link>
-                </div>
-                <a
-                  href={`https://wa.me/${KAYAN_BRAND.whatsapp}?text=${encodeURIComponent(
-                    `مرحباً كيان ميديا، أعجبني مشروع "${featured.title}" وأرغب في تنفيذ موقع مشابه.`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-3 px-4 rounded-xl bg-[#e11d35]/15 hover:bg-[#e11d35] border border-[#e11d35]/40 text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  أريد موقعاً بمستوى هذا المشروع
-                </a>
-              </div>
-            </div>
-          </motion.article>
-        )}
-
-        {/* Image-First Grid of Real Projects */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {rest.map((item) => (
-            <article
-              key={item.path}
-              className="group bg-[#111115] border border-white/10 hover:border-[#e11d35]/70 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col"
-            >
-              {/* Screenshot with mini browser chrome */}
-              <div
-                onClick={() => setPreview(item)}
-                className="relative aspect-[16/10] bg-black overflow-hidden cursor-pointer border-b border-white/10"
-              >
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  loading="lazy"
-                  className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-60 group-hover:opacity-90 transition-opacity" />
-                <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur border border-white/15 text-[10px] font-bold text-white">
-                  {item.market}
-                </div>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setPreview(item);
-                  }}
-                  aria-label="تكبير المعاينة"
-                  className="absolute bottom-3 left-3 p-2 rounded-lg bg-black/70 hover:bg-[#e11d35] text-white opacity-0 group-hover:opacity-100 transition-all cursor-pointer"
-                >
-                  <Maximize2 className="w-4 h-4" />
-                </button>
-              </div>
-
-              <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                <div>
-                  <p className="text-[11px] font-bold text-[#ff6b7d] mb-1">{item.category}</p>
-                  <h3 className="text-lg font-extrabold text-white leading-snug line-clamp-1">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs text-zinc-400 mt-1.5 line-clamp-1">{item.scope}</p>
-                </div>
-
-                <div className="pt-3.5 border-t border-white/10 flex items-center justify-between gap-2 text-xs font-bold">
-                  <Link
-                    href={`/${item.path}/`}
-                    className="text-white hover:text-[#e11d35] inline-flex items-center gap-1 transition-colors"
-                  >
-                    التفاصيل
-                    <ArrowLeft className="w-3.5 h-3.5" />
-                  </Link>
-                  <div className="flex items-center gap-3">
-                    {item.liveUrl && (
+                      التفاصيل
+                      <ArrowLeft className="w-3.5 h-3.5 text-[#e11d35]" />
+                    </Link>
+                    <div className="flex items-center gap-3">
                       <a
                         href={item.liveUrl}
                         target="_blank"
@@ -294,95 +1027,307 @@ export default function PortfolioGalleryV2() {
                         className="text-zinc-400 hover:text-white inline-flex items-center gap-1 transition-colors"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
-                        الموقع
+                        زيارة
                       </a>
-                    )}
-                    <a
-                      href={`https://wa.me/${KAYAN_BRAND.whatsapp}?text=${encodeURIComponent(
-                        `أريد مشروعاً مشابهاً لـ: ${item.title}`
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-emerald-400 hover:text-emerald-300"
-                    >
-                      أريد مشابهاً
-                    </a>
+                      <a
+                        href={`https://wa.me/${KAYAN_BRAND.whatsapp}?text=${encodeURIComponent(
+                          `مرحباً كيان ميديا، أريد تنفيذ مشروع مشابه لـ: ${item.title}`
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-emerald-400 hover:text-emerald-300"
+                      >
+                        أريد مشابهاً
+                      </a>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </motion.article>
+            ))}
+          </div>
+        ) : (
+          /* 4B. EXECUTIVE INDEX TABLE VIEW (with Sticky Live Screenshot Preview!) */
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-7 divide-y divide-white/10 border-y border-white/10">
+              {displayed.map((item, idx) => {
+                const isHover = hoverIndexProj?.id === item.id;
+                return (
+                  <div
+                    key={item.id}
+                    onMouseEnter={() => setHoverIndexProj(item)}
+                    onClick={() => openLightboxByProject(item)}
+                    className={`py-4 px-3 flex items-center justify-between gap-4 cursor-pointer transition-all rounded-lg ${
+                      isHover ? "bg-white/[0.06]" : "hover:bg-white/[0.03]"
+                    }`}
+                  >
+                    <div className="flex items-center gap-4 min-w-0">
+                      <span
+                        className={`font-mono text-xs font-bold shrink-0 ${
+                          isHover ? "text-[#e11d35]" : "text-zinc-500"
+                        }`}
+                      >
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="font-extrabold text-sm sm:text-base text-white truncate">
+                          {item.title}
+                        </p>
+                        <p className="text-[11px] text-zinc-400 font-mono truncate" dir="ltr">
+                          {item.domain}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-3 shrink-0">
+                      <span className="hidden sm:inline-block text-[11px] px-2.5 py-1 rounded-full bg-white/[0.05] text-zinc-300">
+                        {item.category}
+                      </span>
+                      <span className="text-[11px] font-bold text-[#ff6b7d]">
+                        {item.market}
+                      </span>
+                      <a
+                        href={item.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="p-2 rounded-lg bg-white/5 hover:bg-[#e11d35] text-white transition-colors"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="hidden lg:block lg:col-span-5 lg:sticky lg:top-32">
+              {hoverIndexProj && (
+                <div className="rounded-2xl bg-[#111116] border border-white/15 overflow-hidden shadow-2xl">
+                  <div className="aspect-[16/10] bg-black overflow-hidden border-b border-white/10">
+                    <img
+                      src={hoverIndexProj.image}
+                      alt={hoverIndexProj.title}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                  <div className="p-5 space-y-3">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-[#ff6b7d] font-bold">{hoverIndexProj.category}</span>
+                      <span className="text-zinc-400">{hoverIndexProj.market}</span>
+                    </div>
+                    <h4 className="text-lg font-black text-white">{hoverIndexProj.title}</h4>
+                    <p className="text-xs text-zinc-400 leading-relaxed">
+                      {hoverIndexProj.highlight}
+                    </p>
+                    <div className="flex gap-2 pt-2">
+                      <a
+                        href={hoverIndexProj.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 py-2.5 rounded-xl bg-white text-[#070708] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        فتح الموقع
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => openLightboxByProject(hoverIndexProj)}
+                        className="flex-1 py-2.5 rounded-xl bg-[#e11d35] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                      >
+                        <Maximize2 className="w-3.5 h-3.5" />
+                        معاينة كاملة
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Load More / Archive Button */}
+        <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
+          {hasMore && (
+            <button
+              type="button"
+              onClick={() => setVisibleCount((c) => c + 15)}
+              className="px-8 py-4 rounded-xl bg-white hover:bg-zinc-200 text-[#070708] font-extrabold text-sm inline-flex items-center gap-2 transition-all cursor-pointer"
+            >
+              عرض المزيد من المشاريع ({filtered.length - visibleCount} متبقية)
+              <ChevronDown className="w-4 h-4" />
+            </button>
+          )}
+          <Link
+            href="/سابقة-الاعمال/"
+            className="px-7 py-4 rounded-xl border border-white/20 hover:border-[#e11d35] hover:bg-[#e11d35]/10 text-white font-bold text-sm inline-flex items-center gap-2 transition-all"
+          >
+            فتح أرشيف سابقة الأعمال الكامل (58 رابطاً)
+            <ArrowLeft className="w-4 h-4 text-[#e11d35]" />
+          </Link>
+        </div>
+
+        {/* Bottom Conversion Banner */}
+        <div className="mt-14 rounded-2xl bg-gradient-to-l from-[#e11d35] via-[#be1227] to-[#8a0d1c] p-6 sm:p-9 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-2xl">
+          <div>
+            <p className="text-xs font-bold text-white/80 mb-1">جاهز تنضم لقائمة شركاء النجاح؟</p>
+            <h3 className="text-2xl sm:text-3xl font-black text-white leading-snug">
+              شاهدت جودة أعمالنا؟ لنبنِ مشروعك ليتفوق على منافسيك
+            </h3>
+          </div>
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <a
+              href={`https://wa.me/${KAYAN_BRAND.whatsapp}?text=${encodeURIComponent(
+                "مرحباً كيان ميديا، شاهدت سابقة أعمالكم وأرغب في عرض سعر لمشروعي."
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-6 py-3.5 rounded-xl bg-white text-[#070708] hover:bg-zinc-100 font-extrabold text-sm inline-flex items-center gap-2 transition-colors"
+            >
+              <MessageCircle className="w-4 h-4 text-emerald-600" />
+              اطلب مشروعك عبر واتساب
+            </a>
+            <a
+              href="#quote-builder"
+              className="px-6 py-3.5 rounded-xl bg-black/30 hover:bg-black/50 border border-white/30 text-white font-bold text-sm inline-flex items-center gap-2 transition-colors"
+            >
+              جهّز عرض سعرك الآن
+              <ArrowLeft className="w-4 h-4" />
+            </a>
+          </div>
         </div>
       </div>
 
-      {/* Interactive Lightbox Preview Modal */}
+      {/* 5. Cinema-Grade Interactive Lightbox */}
       <AnimatePresence>
-        {preview && (
+        {activeLightbox && lightboxIdx !== null && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setPreview(null)}
-            className="fixed inset-0 z-[70] bg-black/90 backdrop-blur-md p-4 sm:p-8 flex items-center justify-center"
+            onClick={() => setLightboxIdx(null)}
+            className="fixed inset-0 z-[80] bg-black/92 backdrop-blur-md p-3 sm:p-6 flex items-center justify-center"
           >
             <motion.div
               initial={{ scale: 0.94, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-5xl bg-[#111115] border border-white/15 rounded-2xl overflow-hidden shadow-2xl"
+              className="w-full max-w-6xl bg-[#0e0e13] border border-white/15 rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]"
             >
-              <div className="px-5 py-3.5 bg-[#18181e] border-b border-white/10 flex items-center justify-between gap-4">
-                <div>
-                  <p className="text-white font-extrabold text-sm sm:text-base">{preview.title}</p>
-                  <p className="text-xs text-zinc-400">{preview.scope}</p>
+              {/* Top bar */}
+              <div className="px-4 sm:px-6 py-3.5 bg-[#15151b] border-b border-white/10 flex items-center justify-between gap-4 shrink-0">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#e11d35] text-white">
+                      {activeLightbox.market}
+                    </span>
+                    <p className="text-white font-extrabold text-sm sm:text-base truncate">
+                      {activeLightbox.title}
+                    </p>
+                  </div>
+                  <p className="text-[11px] text-zinc-400 truncate mt-0.5">
+                    {activeLightbox.scope}
+                  </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setPreview(null)}
-                  className="p-2 rounded-lg bg-white/10 hover:bg-[#e11d35] text-white cursor-pointer transition-colors"
-                >
-                  <X className="w-5 h-5" />
-                </button>
+                <div className="flex items-center gap-2 shrink-0">
+                  <div className="hidden sm:flex items-center gap-1 bg-black/50 p-1 rounded-lg border border-white/10">
+                    <button
+                      type="button"
+                      onClick={() => setLightboxMode("desktop")}
+                      className={`px-2.5 py-1 rounded text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer ${
+                        lightboxMode === "desktop" ? "bg-[#e11d35] text-white" : "text-zinc-400"
+                      }`}
+                    >
+                      <Monitor className="w-3 h-3" />
+                      ملاءمة
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setLightboxMode("scroll")}
+                      className={`px-2.5 py-1 rounded text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer ${
+                        lightboxMode === "scroll" ? "bg-[#e11d35] text-white" : "text-zinc-400"
+                      }`}
+                    >
+                      <Smartphone className="w-3 h-3" />
+                      عرض كامل
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIdx(null)}
+                    className="p-2 rounded-lg bg-white/10 hover:bg-[#e11d35] text-white cursor-pointer transition-colors"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
               </div>
-              <div className="max-h-[65vh] overflow-y-auto bg-black">
+
+              {/* Screenshot viewer */}
+              <div className="flex-1 overflow-y-auto bg-black flex items-center justify-center">
                 <img
-                  src={preview.image}
-                  alt={preview.title}
-                  className="w-full h-auto object-contain"
+                  src={activeLightbox.image}
+                  alt={activeLightbox.title}
+                  className={
+                    lightboxMode === "desktop"
+                      ? "max-h-[65vh] w-auto object-contain mx-auto"
+                      : "w-full h-auto object-contain"
+                  }
                 />
               </div>
-              <div className="p-4 sm:px-6 bg-[#141418] border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap gap-2.5">
-                  {preview.liveUrl && (
-                    <a
-                      href={preview.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-5 py-2.5 rounded-xl bg-white text-[#070708] font-extrabold text-xs sm:text-sm inline-flex items-center gap-2"
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                      فتح الموقع الحي
-                    </a>
-                  )}
+
+              {/* Footer actions + Prev/Next */}
+              <div className="px-4 sm:px-6 py-3.5 bg-[#15151b] border-t border-white/10 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLightboxIdx((lightboxIdx - 1 + filtered.length) % filtered.length)
+                    }
+                    className="px-3.5 py-2 rounded-lg border border-white/15 hover:bg-white hover:text-[#070708] text-xs font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                  >
+                    <ArrowRight className="w-3.5 h-3.5" />
+                    السابق
+                  </button>
+                  <span className="text-xs font-mono text-zinc-400 px-1">
+                    {lightboxIdx + 1} / {filtered.length}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIdx((lightboxIdx + 1) % filtered.length)}
+                    className="px-3.5 py-2 rounded-lg border border-white/15 hover:bg-[#e11d35] hover:border-[#e11d35] text-xs font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                  >
+                    التالي
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <a
+                    href={activeLightbox.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2 rounded-lg bg-white text-[#070708] font-extrabold text-xs inline-flex items-center gap-1.5"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    الموقع الحي
+                  </a>
                   <Link
-                    href={`/${preview.path}/`}
-                    className="px-5 py-2.5 rounded-xl border border-white/20 text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2"
+                    href={`/${activeLightbox.path}/`}
+                    className="px-4 py-2 rounded-lg border border-white/20 text-white font-bold text-xs"
                   >
                     صفحة المشروع
                   </Link>
+                  <a
+                    href={`https://wa.me/${KAYAN_BRAND.whatsapp}?text=${encodeURIComponent(
+                      `مرحباً كيان ميديا، أريد تنفيذ مشروع مشابه لـ: ${activeLightbox.title}`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2 rounded-lg bg-[#e11d35] hover:bg-[#be1227] text-white font-bold text-xs inline-flex items-center gap-1.5"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    أريد مشابهاً الآن
+                  </a>
                 </div>
-                <a
-                  href={`https://wa.me/${KAYAN_BRAND.whatsapp}?text=${encodeURIComponent(
-                    `مرحباً كيان ميديا، أريد تنفيذ مشروع مشابه لـ: ${preview.title}`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-5 py-2.5 rounded-xl bg-[#e11d35] hover:bg-[#be1227] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  اطلب موقعاً مشابهاً الآن
-                </a>
               </div>
             </motion.div>
           </motion.div>
