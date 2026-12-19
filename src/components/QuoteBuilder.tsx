@@ -72,12 +72,11 @@ export default function QuoteBuilder() {
             أداة تجهيز طلب عرض سعر فوري
           </span>
           <h2 className="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">
-            حدّد نطاق مشروعك في <span className="text-[#e11d35]">30 ثانية</span> واحصل على رد
-            فوري
+            <span className="text-[#e11d35]">أطلب مشروعك الآن</span> — جهّز ملخص احتياجك بسهولة
           </h2>
           <p className="text-zinc-400 text-base sm:text-lg mt-4 leading-relaxed">
             اختر نوع الخدمة والمرحلة والسوق المستهدف لنجهّز لك ملخصاً دقيقاً يُرسل مباشرةً لفريق
-            المبيعات والاستشارات في كيان ميديا عبر واتساب أو مكالمة.
+            كيان ميديا عبر واتساب أو مكالمة.
           </p>
         </div>
 
@@ -257,7 +256,7 @@ export default function QuoteBuilder() {
               )}
             </div>
             <p className="text-xs text-zinc-600 mb-4 -mt-3 leading-relaxed">
-              تُحدد التكلفة الدقيقة والجدول الزمني بعد مراجعة ملخص طلبك والرد خلال ساعة عمل.
+              تُحدد التكلفة الدقيقة والجدول الزمني بعد مراجعة ملخص طلبك — فريقنا جاهز للرد عليك.
             </p>
 
             <div className="space-y-3">
@@ -265,7 +264,7 @@ export default function QuoteBuilder() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-lg shadow-emerald-600/20"
+                className="w-full py-3.5 px-5 rounded-xl bg-[#007a52] hover:bg-[#006342] text-white font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-lg"
               >
                 <MessageCircle className="w-5 h-5" />
                 أرسل هذا الملخص عبر واتساب الآن
@@ -278,8 +277,8 @@ export default function QuoteBuilder() {
                 أو اتصل بنا مباشرةً: <span dir="ltr">{KAYAN_BRAND.phone}</span>
               </a>
             </div>
-            <p className="text-xs text-zinc-500 text-center mt-4">
-              استشارة مبدئية مجانية وتقييم أولي لمشروعك خلال ساعات العمل الرسمية.
+            <p className="text-xs text-zinc-600 text-center mt-4">
+              أطلب تحليل موقعك مجاني — تختلف التكلفة بناءً على حجم المشروع والمميزات المطلوبة.
             </p>
           </div>
         </div>

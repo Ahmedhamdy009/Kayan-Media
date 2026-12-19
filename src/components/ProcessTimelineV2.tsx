@@ -15,11 +15,11 @@ import {
 import { METHODOLOGY_STEPS } from "@/data/kayan-data";
 
 const STEP_META = [
-  { icon: Search, timing: "المرحلة الأولى • 1 – 3 أيام", output: "وثيقة تحليل المنافسين وخطة المشروع" },
-  { icon: LayoutTemplate, timing: "المرحلة الثانية • 3 – 5 أيام", output: "خريطة الصفحات ونموذج التجربة البصرية" },
-  { icon: Code2, timing: "المرحلة الثالثة • 7 – 14 يوماً", output: "موقع مبرمج سريع متجاوب ومهيأ للسيو" },
-  { icon: ShieldCheck, timing: "المرحلة الرابعة • 2 – 4 أيام", output: "تقرير فحص السرعة والأمان وحفظ الروابط" },
-  { icon: Rocket, timing: "المرحلة الخامسة • دعم مستمر", output: "إطلاق رسمي وربط القياس والمتابعة الدورية" },
+  { icon: Search, timing: "المرحلة 1", output: "توضيح الأهداف والميزات والتقنيات المناسبة" },
+  { icon: LayoutTemplate, timing: "المرحلة 2", output: "واجهات جذابة وبرمجة متجاوبة وسريعة" },
+  { icon: Code2, timing: "المرحلة 3", output: "فحص الأداء والأجهزة وحل المشكلات فوراً" },
+  { icon: ShieldCheck, timing: "المرحلة 4", output: "إطلاق مستقر وتهيئة محركات البحث" },
+  { icon: Rocket, timing: "المرحلة 5", output: "تحديثات وصيانة وحماية دورية مستمرة" },
 ];
 
 export default function ProcessTimelineV2() {
@@ -42,11 +42,11 @@ export default function ProcessTimelineV2() {
               رحلة تنفيذ مشروعك
             </p>
             <h2 className="text-3xl sm:text-5xl font-black text-[#070708] leading-[1.15]">
-              منهجية واضحة من أول مكالمة حتى تصدر النتائج
+              5 مراحل لتصميم موقعك الإلكتروني الاحترافي
             </h2>
             <p className="text-zinc-600 text-base leading-relaxed">
-              لا نبدأ بالبرمجة العشوائية؛ كل مشروع يمر بخمس محطات دقيقة وموقوتة تضمن خروج
-              المنتج بأعلى جودة وحفاظ كامل على أرشفتك وهوية شركتك.
+              تتطلب عملية تصميم موقع إلكتروني احترافي اتباع خطوات منهجية تضمن الجودة والتميز —
+              ويستغرق تصميم الموقع التعريفي عادةً من 10 إلى 15 يوم عمل.
             </p>
 
             {/* Visual Milestone Assurance Card */}

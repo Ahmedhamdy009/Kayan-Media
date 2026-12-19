@@ -63,7 +63,7 @@ export default function InternalPageView({
     : pageKind === "quote"
     ? "حدّد متطلبات مشروعك في خطوات بسيطة لنجهّز لك عرض سعر واضح وخطة تنفيذ تناسب نشاطك."
     : pageKind === "contact"
-    ? "املأ النموذج أدناه أو تواصل مباشرةً مع أقرب فرع في مدينة نصر أو المعادي — نرد خلال ساعة عمل."
+    ? "املأ النموذج أدناه أو تواصل مباشرةً مع أقرب فرع في مدينة نصر أو المعادي — فريقنا جاهز للرد عليك."
     : pageKind === "portfolio-item"
     ? "تفاصيل مشروع نفذته شركة كيان ميديا وفق معايير التصميم المخصص وسرعة التحميل وتهيئة محركات البحث."
     : "محتوى ومعلومات رسمية من كيان ميديا لمساعدتك على اتخاذ القرار الرقمي الأنسب لنشاطك التجاري.";
@@ -111,7 +111,7 @@ export default function InternalPageView({
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#007a52] hover:bg-[#006342] text-white text-sm font-bold transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
                   راسلنا عبر واتساب
@@ -186,7 +186,7 @@ export default function InternalPageView({
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
+                  className="w-full py-3.5 rounded-xl bg-[#007a52] hover:bg-[#006342] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
                   أرسل سؤالك عبر واتساب
@@ -431,7 +431,7 @@ export default function InternalPageView({
                 <div>
                   <h3 className="text-lg sm:text-xl font-black">هل لديك استفسار حول «{title}»؟</h3>
                   <p className="text-xs sm:text-sm text-zinc-300 mt-1">
-                    تواصل مع فريق كيان ميديا مباشرةً — نرد خلال ساعة عمل.
+                    تواصل مع فريق كيان ميديا مباشرةً — فريقنا جاهز للرد عليك في أي وقت.
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-3 shrink-0">

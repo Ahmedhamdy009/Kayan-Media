@@ -27,6 +27,12 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+@media (max-width: 1023px) {
+  body {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 /* Precision editorial backgrounds (100% pure CSS -> WordPress portable) */
 .bg-editorial-dark,
 .bg-arch-dark {

@@ -23,10 +23,10 @@ const INDUSTRIES = [
     headline: "منصات عرض مشاريع هندسية وعقارية تقنع المستثمرين وتجلب طلبات التعاقد",
     desc: "هيكلة احترافية للمشاريع السابقة، خرائط ومواصفات فنية، ملفات تحميل PDF، وتصدر كلمات البحث المحلية في مصر والسعودية.",
     features: ["معارض مشاريع بالصور والمواصفات", "حجز معاينة وطلب عرض سعر فوري", "تهيئة سيو لمدن ومناطق محددة", "ملف شركة رقمي متوافق مع الجوال"],
-    timeline: "2 – 4 أسابيع",
+    timeline: "10 – 15 يوم عمل",
     client: "مؤسسة تفاصيل المعمار الحديث",
     clientUrl: "http://tfasilalmeamar.com/",
-    clientImage: "https://kayanmedia.com/wp-content/uploads/2026/01/Capture-6.png",
+    clientImage: "/images/projects/tfasil.webp",
   },
   {
     id: "retail",
@@ -38,7 +38,7 @@ const INDUSTRIES = [
     timeline: "3 – 6 أسابيع",
     client: "مؤسسة المشكاة للنجف والفيرفورجيه",
     clientUrl: "https://elmishkah.com/",
-    clientImage: "https://kayanmedia.com/wp-content/uploads/2026/04/18.png",
+    clientImage: "/images/projects/elmishkah.webp",
   },
   {
     id: "hospitality",
@@ -50,7 +50,7 @@ const INDUSTRIES = [
     timeline: "3 – 5 أسابيع",
     client: "شركة سنود الفندقية",
     clientUrl: "https://www.snoodhotels.sa/",
-    clientImage: "https://kayanmedia.com/wp-content/uploads/2026/04/16.png",
+    clientImage: "/images/projects/snoodhotels.webp",
   },
   {
     id: "medical",

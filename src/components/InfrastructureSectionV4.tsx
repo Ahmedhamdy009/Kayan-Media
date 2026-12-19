@@ -29,9 +29,9 @@ const INFRA_PILLARS = [
   },
   {
     icon: DatabaseBackup,
-    title: "نسخ احتياطي يومي آلي",
-    metric: "يومياً",
-    metricLabel: "حفظ آلي",
+    title: "نسخ احتياطي دوري تلقائي",
+    metric: "دوري",
+    metricLabel: "حفظ تلقائي",
     desc: "حفظ دوري لقاعدة البيانات والملفات مع إمكانية الاستعادة عند أي طارئ.",
   },
   {
@@ -241,7 +241,7 @@ export default function InfrastructureSectionV4() {
                     <span className="font-bold text-zinc-300">
                       {TECH_ROLES[tp.name] || "شريك تقني"}
                     </span>
-                    <span className="text-[#ff8a98] font-bold">موثّق</span>
+                    <span className="text-[#ff8a98] font-bold">متاح</span>
                   </div>
                 </div>
               ))}

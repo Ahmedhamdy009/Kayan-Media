@@ -161,7 +161,7 @@ export default function HomePage() {
               إجابات واضحة قبل بدء مشروعك
             </h2>
             <p className="text-sm text-zinc-700 leading-relaxed">
-              لم تجد إجابة سؤالك؟ تحدث مباشرةً مع مستشارنا الآن — نرد خلال ساعة عمل.
+              لم تجد إجابة سؤالك؟ تحدث مباشرةً مع مستشارنا الآن — فريقنا جاهز للرد عليك.
             </p>
             <div className="flex flex-col gap-2.5 pt-1">
               <a
@@ -175,9 +175,9 @@ export default function HomePage() {
                 href={`https://wa.me/${KAYAN_BRAND.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="py-3.5 px-5 rounded-xl bg-white border border-black/15 hover:border-emerald-600 text-[#070708] font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors"
+                className="py-3.5 px-5 rounded-xl bg-white border border-black/15 hover:border-[#007a52] text-[#070708] font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors"
               >
-                <MessageCircle className="w-4 h-4 text-emerald-600" />
+                <MessageCircle className="w-4 h-4 text-[#007a52]" />
                 اسألنا عبر واتساب
               </a>
             </div>

@@ -101,8 +101,8 @@ export default function ContactSection() {
                 هل لديك فكرة مشروع؟ <span className="text-[#e11d35]">لنحوّلها إلى واقع</span>
               </h2>
               <p className="text-zinc-300 mt-4 leading-relaxed">
-                أرسل لنا سؤالك أو اطلب مكالمة مباشرة مع فريق الاستشارات في كيان ميديا — نرد خلال
-                ساعة عمل في أوقات الدوام الرسمي.
+                لمزيد من المعلومات والاستفسارات يرجى التواصل معنا — فريقنا جاهز للرد عليك في أي
+                وقت.
               </p>
             </div>
 
@@ -118,7 +118,7 @@ export default function ContactSection() {
                 href={`https://wa.me/${KAYAN_BRAND.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all"
+                className="flex-1 py-3.5 px-5 rounded-xl bg-[#007a52] hover:bg-[#006342] text-white font-bold text-sm flex items-center justify-center gap-2 transition-all"
               >
                 <MessageCircle className="w-4 h-4" />
                 واتساب مباشر
@@ -169,7 +169,7 @@ export default function ContactSection() {
           <div className="lg:col-span-7 bg-white text-[#070708] rounded-3xl p-6 sm:p-10 shadow-2xl">
             <h3 className="text-2xl font-black mb-1">أرسل لنا رسالة</h3>
             <p className="text-sm text-zinc-600 mb-6">
-              املأ النموذج وسنتواصل معك خلال ساعة عمل في أوقات الدوام الرسمي.
+              املأ النموذج وفريقنا جاهز للرد عليك في أوقات الدوام الرسمي.
             </p>
 
             {result ? (
@@ -198,7 +198,7 @@ export default function ContactSection() {
                     href={whatsappDirectUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="py-3 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm inline-flex items-center justify-center gap-2"
+                    className="py-3 px-6 rounded-xl bg-[#007a52] hover:bg-[#006342] text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors"
                   >
                     <MessageCircle className="w-4 h-4" />
                     إرسال التفاصيل عبر واتساب

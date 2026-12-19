@@ -67,7 +67,7 @@ export async function POST(req: Request) {
       return NextResponse.json({
         ok: true,
         deliveredByEmail: true,
-        message: "وصلتنا رسالتك بنجاح إلى بريد الشركة. نرد خلال ساعة عمل في أوقات الدوام الرسمي.",
+        message: "وصلتنا رسالتك بنجاح إلى بريد الشركة. فريقنا جاهز للرد عليك في أوقات الدوام الرسمي.",
       });
     }
 
@@ -76,7 +76,7 @@ export async function POST(req: Request) {
       ok: true,
       deliveredByEmail: false,
       message:
-        "لضمان أسرع رد ومتابعة مباشرة مع مستشارنا، أرسل بياناتك الآن بضغطة واحدة عبر واتساب أو اتصل بنا مباشرةً — نرد خلال ساعة عمل.",
+        "لضمان أسرع رد ومتابعة مباشرة مع مستشارنا، أرسل بياناتك الآن بضغطة واحدة عبر واتساب أو اتصل بنا مباشرةً — فريقنا جاهز للرد عليك.",
     });
   } catch {
     return NextResponse.json(

@@ -107,19 +107,19 @@ export default function Navbar() {
 
       {/* Main Navigation Row */}
       <div className="max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-14 xl:px-20 h-[68px] flex items-center justify-between gap-4 relative">
-        {/* Brand Mark */}
+        {/* Brand Mark — enlarged crisp lockup on desktop without bloating mobile height */}
         <Link href="/" className="flex items-center gap-3 shrink-0 group">
-          <div className="h-10 flex items-center">
+          <div className="h-11 lg:h-12 flex items-center">
             <img
               src={KAYAN_BRAND.logoUrl}
               alt={KAYAN_BRAND.name}
-              className="h-9 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105"
+              className="h-10 lg:h-[46px] w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105"
             />
           </div>
-          <div className="hidden sm:flex flex-col leading-none border-r border-white/15 pr-3">
+          <div className="hidden xl:flex flex-col leading-none border-r border-white/15 pr-3">
             <span className="text-white font-black text-base tracking-tight">كيان ميديا</span>
             <span className="text-[10px] text-[#ff8a98] font-bold mt-0.5">
-              وكالة حلول رقمية
+              حلول رقمية متكاملة
             </span>
           </div>
         </Link>
@@ -260,9 +260,9 @@ export default function Navbar() {
                             </span>
                             <div className="rounded-xl overflow-hidden border border-white/10 mb-3 bg-black">
                               <img
-                                src="https://kayanmedia.com/wp-content/uploads/2026/04/16.png"
+                                src="/images/projects/snoodhotels.webp"
                                 alt="شركة سنود الفندقية"
-                                className="w-full aspect-[16/9] object-cover object-top"
+                                className="w-full aspect-[2.1/1] object-contain bg-[#0b0b0f]"
                               />
                             </div>
                             <p className="text-white font-extrabold text-sm">
@@ -412,7 +412,7 @@ export default function Navbar() {
                   href={`https://wa.me/${KAYAN_BRAND.whatsapp}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 py-3 rounded-xl bg-emerald-600 text-white font-bold text-sm"
+                  className="flex items-center justify-center gap-2 py-3 rounded-xl bg-[#007a52] hover:bg-[#006342] text-white font-bold text-sm transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
                   واتساب

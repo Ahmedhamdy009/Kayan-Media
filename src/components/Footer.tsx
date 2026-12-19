@@ -152,7 +152,7 @@ export default function Footer() {
               <span
                 key={pg}
                 dir="ltr"
-                className="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-[10px] font-bold text-zinc-300"
+                className="px-3 py-1.5 rounded-lg bg-white text-[#070708] border border-white/20 text-[11px] font-black tracking-tight shadow-sm"
               >
                 {pg}
               </span>

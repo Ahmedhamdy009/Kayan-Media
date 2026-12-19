@@ -32,8 +32,9 @@ function sanitizeWpHtml(raw: string): string {
     // Remove inline event handlers for safety
     .replace(/\son[a-z]+\s*=\s*"[^"]*"/gi, "")
     .replace(/\son[a-z]+\s*=\s*'[^']*'/gi, "")
-    // Strip leftover WPBakery / Porto shortcodes
-    .replace(/\[\/?(?:vc_|porto_|rev_slider|elementor)[^\]]*\]/gi, "")
+    // Strip ALL leftover WordPress / WPBakery / Porto / Divi shortcodes cleanly (including multiline attributes)
+    .replace(/\[\/?[a-zA-Z_][a-zA-Z0-9_-]*(?:\s+[^\]]*)?\]/gs, "")
+    .replace(/\[\/?[a-zA-Z_][a-zA-Z0-9_-]*\]/g, "")
     // Ensure lazy-loaded data-src images promote cleanly if src is a blank svg placeholder
     .replace(/src=["']data:image\/svg\+xml[^"']*["']\s+data-lazy-src=["']([^"']+)["']/gi, 'src="$1"')
     .replace(/data-lazy-src=["']([^"']+)["']/gi, 'src="$1"');

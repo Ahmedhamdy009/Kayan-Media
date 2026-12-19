@@ -15,41 +15,41 @@ import {
 import { KAYAN_BRAND } from "@/data/kayan-data";
 import { AnimatedCounter } from "@/components/MotionPrimitives";
 
-// All 5 projects use high-resolution wide (approx. 2.18:1) real 2026/recent screenshots
+// All 5 projects use compressed self-hosted WebP screenshots (93.6% smaller, ~174 KB total!)
 const HERO_PROJECTS = [
   {
     title: "شركة سنود الفندقية",
     domain: "snoodhotels.sa",
     tag: "ضيافة وفنادق • السعودية",
-    image: "https://kayanmedia.com/wp-content/uploads/2026/04/16.png",
+    image: "/images/projects/snoodhotels.webp",
     liveUrl: "https://www.snoodhotels.sa/",
   },
   {
     title: "الميس للتموين والإعاشة",
     domain: "almays.com.sa",
     tag: "موقع مؤسسي • السعودية",
-    image: "https://kayanmedia.com/wp-content/uploads/2026/04/17.png",
+    image: "/images/projects/almays.webp",
     liveUrl: "https://almays.com.sa/",
   },
   {
     title: "مؤسسة المشكاة للنجف",
     domain: "elmishkah.com",
     tag: "متجر وهوية رقمية • مصر",
-    image: "https://kayanmedia.com/wp-content/uploads/2026/04/18.png",
+    image: "/images/projects/elmishkah.webp",
     liveUrl: "https://elmishkah.com/",
   },
   {
     title: "أوديو مصر",
     domain: "audiomisr.com",
     tag: "منصة ومنتجات صوتية • مصر",
-    image: "https://kayanmedia.com/wp-content/uploads/2026/04/19.png",
+    image: "/images/projects/audiomisr.webp",
     liveUrl: "https://www.audiomisr.com/",
   },
   {
     title: "أكاديمية لندن للتدريب",
     domain: "lcentre.co.uk",
     tag: "أكاديمية دولية • بريطانيا",
-    image: "https://kayanmedia.com/wp-content/uploads/2023/06/modified_image-5.png",
+    image: "/images/projects/lcentre.webp",
     liveUrl: "https://lcentre.co.uk/",
   },
 ];
@@ -101,14 +101,14 @@ export default function HeroShowcaseV2() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="text-4xl sm:text-5xl xl:text-[56px] font-black leading-[1.18] tracking-tight text-white"
+              className="text-4xl sm:text-5xl xl:text-[54px] font-black leading-[1.2] tracking-tight text-white"
             >
-              نبني مواقع ومتاجر إلكترونية منذ 2008{" "}
-              <span className="text-[#ff475f]">تحوّل</span>
+              أفضل شركة{" "}
+              <span className="text-[#ff475f]">تصميم مواقع وسيو</span>
               <br />
-              الزوار إلى{" "}
+              في{" "}
               <span className="underline decoration-[#e11d35] decoration-4 underline-offset-8 text-white">
-                مبيعات واتصالات
+                مصر والوطن العربي
               </span>
             </motion.h1>
 
@@ -118,12 +118,34 @@ export default function HeroShowcaseV2() {
               transition={{ duration: 0.6, delay: 0.14 }}
               className="text-zinc-300 text-base sm:text-lg leading-relaxed max-w-xl"
             >
-              <strong className="text-white">كيان ميديا</strong> تبني مواقع ومتاجر إلكترونية
-              وتطبيقات وحملات سيو مصممة خصيصاً للشركات الطموحة في مصر والسعودية — بدون قوالب
-              مكررة، وبحفاظ كامل على أرشفتك وروابطك الحالية.
+              <strong className="text-white">كيان ميديا</strong> تحوّل أفكارك إلى منصات رقمية
+              ومواقع ومتاجر إلكترونية سريعة وتطوير تطبيقات وخطط سيو متقدمة منذ عام 2008.
             </motion.p>
 
-            {/* Clear CTA Hierarchy: 1 Primary Red + 1 Secondary White + Clean WhatsApp Link */}
+            {/* Clear Visual Market Badges */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.18 }}
+              className="flex flex-wrap items-center gap-2"
+            >
+              {[
+                { label: "مصر", note: "فرعان بالقاهرة" },
+                { label: "السعودية", note: "مشاريع وعملاء" },
+                { label: "الوطن العربي", note: "خدمات متكاملة" },
+              ].map((mkt) => (
+                <span
+                  key={mkt.label}
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.06] border border-white/15 text-xs font-bold text-white"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#e11d35]" />
+                  <span>{mkt.label}</span>
+                  <span className="text-zinc-400 font-medium hidden sm:inline">• {mkt.note}</span>
+                </span>
+              ))}
+            </motion.div>
+
+            {/* Clear CTA Hierarchy: 1 Primary Red + 1 Secondary + Clean WhatsApp Link */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -134,7 +156,7 @@ export default function HeroShowcaseV2() {
                 href="#quote-builder"
                 className="group inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-[#e11d35] hover:bg-[#be1227] text-white font-extrabold text-sm sm:text-base shadow-[0_14px_40px_-10px_rgba(225,29,53,0.6)] transition-all hover:-translate-y-0.5"
               >
-                <span>جهّز طلب عرض سعرك في 30 ثانية</span>
+                <span>اطلب مشروعك الآن</span>
                 <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
               </a>
               <a
@@ -154,18 +176,18 @@ export default function HeroShowcaseV2() {
             >
               <a
                 href={`https://wa.me/${KAYAN_BRAND.whatsapp}?text=${encodeURIComponent(
-                  "مرحباً كيان ميديا، أرغب في استشارة مجانية لمشروعي الرقمي."
+                  "مرحباً كيان ميديا، أرغب في الاستفسار عن تصميم موقع أو خدمة لمشروعي."
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-emerald-400 hover:text-emerald-300 font-bold transition-colors"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#007a52] hover:bg-[#006342] text-white font-bold transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
-                واتساب مباشر — رد خلال ساعة عمل
+                واتساب مباشر — فريقنا جاهز للرد
               </a>
-              <span className="inline-flex items-center gap-1.5 text-zinc-400">
+              <span className="inline-flex items-center gap-1.5 text-zinc-300">
                 <CheckCircle2 className="w-4 h-4 text-[#e11d35]" />
-                مصر • السعودية • الخليج
+                أطلب تحليل موقعك مجاني
               </span>
             </motion.div>
           </div>
@@ -303,9 +325,9 @@ export default function HeroShowcaseV2() {
           </div>
           <div className="border-r border-white/15 pr-4">
             <div className="text-3xl sm:text-4xl font-black text-[#e11d35] leading-none">
-              <AnimatedCounter target={18} />
+              <AnimatedCounter target={15} />
             </div>
-            <p className="text-xs sm:text-sm text-zinc-300 mt-1.5">عاماً من الخبرة منذ 2008</p>
+            <p className="text-xs sm:text-sm text-zinc-300 mt-1.5">أكثر من 15 عاماً منذ 2008</p>
           </div>
         </div>
       </div>

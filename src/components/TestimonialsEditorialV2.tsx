@@ -54,10 +54,15 @@ export default function TestimonialsEditorialV2() {
   return (
     <section
       id="testimonials"
-      className="py-20 sm:py-28 bg-white"
+      className="py-20 sm:py-28 bg-[#f6f6f8] border-t-2 border-black/10 relative"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
+      {/* Crisp architectural seam accent lozenge separating Timeline from Testimonials */}
+      <span
+        aria-hidden="true"
+        className="w-16 h-1 rounded-full bg-[#e11d35] absolute top-[-3px] left-1/2 -translate-x-1/2"
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-20">
         {/* 1. Auto-Advancing Editorial Testimonial Slider */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
@@ -147,7 +152,7 @@ export default function TestimonialsEditorialV2() {
           </div>
 
           <div className="lg:col-span-8">
-            <div className="relative border-r-4 border-[#e11d35] bg-[#f6f6f8] rounded-l-3xl p-8 sm:p-12 lg:p-14 min-h-[320px] flex flex-col justify-between overflow-hidden">
+            <div className="relative border-r-4 border-[#e11d35] bg-white rounded-l-3xl p-8 sm:p-12 lg:p-14 min-h-[320px] flex flex-col justify-between overflow-hidden shadow-sm border border-black/8">
               <Quote className="w-16 h-16 text-[#e11d35]/12 absolute top-6 left-6" />
               <AnimatePresence mode="wait">
                 <motion.div
@@ -258,7 +263,7 @@ export default function TestimonialsEditorialV2() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: "some" }}
                   transition={{ duration: 0.45, delay: i * 0.08 }}
-                  className="group rounded-2xl bg-[#f6f6f8] hover:bg-[#070708] border border-black/8 hover:border-[#e11d35]/60 p-7 transition-all duration-300 flex flex-col justify-between gap-5"
+                  className="group rounded-2xl bg-white hover:bg-[#070708] border border-black/10 hover:border-[#e11d35]/60 p-7 transition-all duration-300 flex flex-col justify-between gap-5 shadow-sm"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-5">
