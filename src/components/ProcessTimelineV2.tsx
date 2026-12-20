@@ -41,8 +41,9 @@ export default function ProcessTimelineV2() {
               <span className="w-8 h-[2px] bg-[#e11d35]" />
               رحلة تنفيذ مشروعك
             </p>
-            <h2 className="text-3xl sm:text-5xl font-black text-[#070708] leading-[1.15]">
-              5 مراحل لتصميم موقعك الإلكتروني الاحترافي
+            <h2 className="text-3xl sm:text-[42px] font-black text-[#070708] leading-[1.24]">
+              <span className="block">5 مراحل لتصميم</span>
+              <span className="block whitespace-nowrap">موقعك الإلكتروني الاحترافي</span>
             </h2>
             <p className="text-zinc-600 text-base leading-relaxed">
               تتطلب عملية تصميم موقع إلكتروني احترافي اتباع خطوات منهجية تضمن الجودة والتميز —

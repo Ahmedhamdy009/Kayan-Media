@@ -62,7 +62,7 @@ const INDUSTRIES = [
     timeline: "2 – 4 أسابيع",
     client: "متجر دكتور فاي — Dr. Phi",
     clientUrl: "https://dr-phi.com/",
-    clientImage: "https://kayanmedia.com/wp-content/uploads/2026/01/Capture-5.png",
+    clientImage: "/images/wp/capture-5-e8343145.webp",
   },
   {
     id: "education",
@@ -74,7 +74,7 @@ const INDUSTRIES = [
     timeline: "4 – 7 أسابيع",
     client: "جامعة الفنار بالإسكندرية",
     clientUrl: "https://alfanaruniversity.com/",
-    clientImage: "https://kayanmedia.com/wp-content/uploads/2021/11/kayan-fanar.png",
+    clientImage: "/images/wp/kayan-fanar-642fe97a.webp",
   },
   {
     id: "logistics",
@@ -86,7 +86,7 @@ const INDUSTRIES = [
     timeline: "10 – 20 يوماً",
     client: "شركة الشمري للنقليات",
     clientUrl: "https://alshammarinakl.com/",
-    clientImage: "https://kayanmedia.com/wp-content/uploads/2026/04/10.png",
+    clientImage: "/images/wp/10-fca39ee7.webp",
   },
 ];
 

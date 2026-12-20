@@ -58,10 +58,10 @@ export default function TestimonialsEditorialV2() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {/* Crisp architectural seam accent lozenge separating Timeline from Testimonials */}
+      {/* Full-width subtle crimson accent line directly across section seam */}
       <span
         aria-hidden="true"
-        className="w-16 h-1 rounded-full bg-[#e11d35] absolute top-[-3px] left-1/2 -translate-x-1/2"
+        className="w-24 h-[3px] rounded-full bg-[#e11d35] absolute top-[-2px] right-6 sm:right-12"
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-20">
         {/* 1. Auto-Advancing Editorial Testimonial Slider */}

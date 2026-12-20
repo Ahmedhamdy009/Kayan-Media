@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, useInView, useScroll, useSpring } from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
 
 export function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
@@ -47,35 +46,16 @@ export function AnimatedCounter({
   target,
   prefix = "+",
   suffix = "",
-  duration = 1600,
 }: {
   target: number;
   prefix?: string;
   suffix?: string;
   duration?: number;
 }) {
-  const ref = useRef<HTMLSpanElement | null>(null);
-  const isInView = useInView(ref, { once: true, amount: "some" });
-  const [val, setVal] = useState(0);
-
-  useEffect(() => {
-    if (!isInView) return;
-    let start: number | null = null;
-    const step = (ts: number) => {
-      if (!start) start = ts;
-      const progress = Math.min((ts - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setVal(Math.round(eased * target));
-      if (progress < 1) requestAnimationFrame(step);
-    };
-    const raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [isInView, target, duration]);
-
   return (
-    <span ref={ref} dir="ltr" className="tabular-nums">
+    <span dir="ltr" className="tabular-nums">
       {prefix}
-      {val.toLocaleString("en-US")}
+      {target.toLocaleString("en-US")}
       {suffix}
     </span>
   );

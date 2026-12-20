@@ -132,7 +132,7 @@ export default function HomePage() {
       {/* 3. INTERACTIVE SPLIT-SCREEN SERVICES STAGE (Stakeholder Favorite — Kept Intact!) */}
       <ServicesStageV2 />
 
-      {/* 4. REAL-SCREENSHOT FLAGSHIP PORTFOLIO GALLERY (53 Curated Incl. Latest Client Batch) */}
+      {/* 4. REAL-SCREENSHOT FLAGSHIP PORTFOLIO GALLERY (52 Curated of 58 Archived) */}
       <PortfolioGalleryV2 />
 
       {/* 5. INTERACTIVE QUOTE BUILDER (Moved higher right after Portfolio to capture hot leads!) */}

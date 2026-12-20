@@ -1,3 +1,6 @@
+import fs from "fs";
+import path from "path";
+
 export interface WpEntry {
   title: string;
   excerpt: string;
@@ -7,6 +10,24 @@ export interface WpEntry {
 }
 
 const WP_API_BASE = "https://kayanmedia.com/wp-json/wp/v2";
+const SNAPSHOT_CACHE = new Map<string, Record<string, WpEntry>>();
+
+function loadLocalSnapshot(
+  endpoint: "posts" | "pages" | "portfolio"
+): Record<string, WpEntry> {
+  const cached = SNAPSHOT_CACHE.get(endpoint);
+  if (cached) return cached;
+
+  try {
+    const filePath = path.join(process.cwd(), "src", "data", "wp-snapshot", `${endpoint}.json`);
+    const raw = fs.readFileSync(filePath, "utf-8");
+    const parsed = JSON.parse(raw) as Record<string, WpEntry>;
+    SNAPSHOT_CACHE.set(endpoint, parsed);
+    return parsed;
+  } catch {
+    return {};
+  }
+}
 
 function stripShortcodes(input: string): string {
   return input
@@ -71,6 +92,27 @@ export async function fetchWpEntry(
   const lastSeg = slugPath.split("/").filter(Boolean).pop();
   if (!lastSeg) return null;
 
+  // 1. Read FIRST from local self-contained snapshot (zero external dependency if old WP goes offline!)
+  const localMap = loadLocalSnapshot(endpoint);
+  const decodedKey = (() => {
+    try {
+      return decodeURIComponent(lastSeg).trim().toLowerCase();
+    } catch {
+      return lastSeg.trim().toLowerCase();
+    }
+  })();
+  const localHit = localMap[decodedKey] || localMap[lastSeg.trim().toLowerCase()];
+  if (localHit && localHit.html && localHit.wordCount >= 15) {
+    return {
+      title: localHit.title,
+      excerpt: localHit.excerpt,
+      html: localHit.html,
+      wordCount: localHit.wordCount,
+      sourceUrl: localHit.sourceUrl,
+    };
+  }
+
+  // 2. Fallback to live WordPress REST API only when a slug isn't cached in the local snapshot
   const encodedSlug = encodeURIComponent(lastSeg);
   const url = `${WP_API_BASE}/${endpoint}?slug=${encodedSlug}&_fields=title,excerpt,content,link`;
 

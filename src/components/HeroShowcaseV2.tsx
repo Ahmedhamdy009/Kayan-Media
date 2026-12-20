@@ -295,7 +295,7 @@ export default function HeroShowcaseV2() {
                 href="/سابقة-الاعمال/"
                 className="text-xs font-bold text-zinc-300 hover:text-[#e11d35] inline-flex items-center gap-1 transition-colors"
               >
-                تصفح 53 مشروعاً مميزاً
+                تصفح 52 مشروعاً مميزاً
                 <ArrowLeft className="w-3.5 h-3.5" />
               </Link>
             </div>

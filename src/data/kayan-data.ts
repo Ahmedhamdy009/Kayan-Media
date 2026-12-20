@@ -11,7 +11,7 @@ export const KAYAN_BRAND = {
   emailSupport: "support@kayanmedia.com",
   logoUrl: "/images/kayan-logo.webp",
   faviconUrl:
-    "https://kayanmedia.com/wp-content/uploads/2026/04/cropped-KAYAN_MEDIA_LOGO-removebg-preview-192x192.png",
+    "/images/wp/cropped-kayan_media_logo-removebg-previe-24ffdcc5.webp",
   social: [
     { name: "Facebook", label: "فيسبوك", url: "https://www.facebook.com/kayanmedia" },
     { name: "YouTube", label: "يوتيوب", url: "https://www.youtube.com/@Kayanmediaa" },
@@ -331,7 +331,7 @@ export const TESTIMONIALS = [
     project: "مشروع تطوير متكامل",
     quote:
       "تجربة استثنائية مع كيان ميديا، دقة في المواعيد واحترافية عالية في تنفيذ المتجر الإلكتروني الخاص بنا.",
-    image: "https://kayanmedia.com/wp-content/uploads/2026/04/38902359.jpg",
+    image: "/images/wp/38902359-e18a2d29.webp",
   },
   {
     name: "المهندس صالح الرشيد",
@@ -339,7 +339,7 @@ export const TESTIMONIALS = [
     project: "تجربة العملاء في البرمجة والسيو",
     quote:
       "أفضل شركة سيو تعاملت معها، النتائج ظهرت في وقت قياسي وتصدرنا الكلمات البحثية المستهدفة.",
-    image: "https://kayanmedia.com/wp-content/uploads/2026/04/196587990.jpg",
+    image: "/images/wp/196587990-e06b2b5e.webp",
   },
   {
     name: "المستشار / عادل السباعي",
@@ -348,33 +348,33 @@ export const TESTIMONIALS = [
     quote:
       "من أرقى الشركات اللي تعاملت معها؛ موقعنا أصبح سريع جداً ومستقر، والأهم هو الاحترام والالتزام الكامل بالمواعيد.",
     image:
-      "https://kayanmedia.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-02-27-at-12.50.56-AM-3.jpg",
+      "/images/wp/whatsapp-image-2026-02-27-at-12-50-56-am-5e344a26.webp",
   },
 ];
 
 export const PARTNER_LOGOS = [
-  "https://kayanmedia.com/wp-content/uploads/2026/04/new-logo.webp",
-  "https://kayanmedia.com/wp-content/uploads/2026/04/01-Final-logo.webp",
-  "https://kayanmedia.com/wp-content/uploads/2026/04/3OMRTK-LOGO.webp",
-  "https://kayanmedia.com/wp-content/uploads/2026/04/artlogo.webp",
-  "https://kayanmedia.com/wp-content/uploads/2026/04/Covering-Logo-HD.webp",
-  "https://kayanmedia.com/wp-content/uploads/2026/04/dr-phi-logo.webp",
-  "https://kayanmedia.com/wp-content/uploads/2026/04/faredd2.webp",
-  "https://kayanmedia.com/wp-content/uploads/2026/04/LAWER.webp",
-  "https://kayanmedia.com/wp-content/uploads/2026/04/logo_ar.webp",
-  "https://kayanmedia.com/wp-content/uploads/2026/04/logo1.webp",
-  "https://kayanmedia.com/wp-content/uploads/2026/04/MAYSLOGO-1.webp",
-  "https://kayanmedia.com/wp-content/uploads/2026/04/negmt-removebg-preview-3.webp",
-  "https://kayanmedia.com/wp-content/uploads/2026/04/%D8%AA%D8%B1%D9%85%D9%8A%D9%85.webp",
-  "https://kayanmedia.com/wp-content/uploads/2026/04/%D9%85%D8%A4%D8%B3%D8%B3%D8%A9-%D8%A5%D8%AA%D9%82%D8%A7%D9%86-%D9%84%D9%84%D8%AA%D8%B1%D9%85%D9%8A%D9%85-%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%88%D9%84%D8%A7%D8%AA.webp",
+  "/images/wp/new-logo-25d3fbd9.webp",
+  "/images/wp/01-final-logo-74221ddc.webp",
+  "/images/wp/3omrtk-logo-c767e0d4.webp",
+  "/images/wp/artlogo-aeae96a0.webp",
+  "/images/wp/covering-logo-hd-1f053309.webp",
+  "/images/wp/dr-phi-logo-15f827c0.webp",
+  "/images/wp/faredd2-4a021d56.webp",
+  "/images/wp/lawer-757acd4c.webp",
+  "/images/wp/logo_ar-866bbdd6.webp",
+  "/images/wp/logo1-e3f6e4c1.webp",
+  "/images/wp/mayslogo-1-300e0aaf.webp",
+  "/images/wp/negmt-removebg-preview-3-4236f759.webp",
+  "/images/wp/img-b89188c1.webp",
+  "/images/wp/img-ea043d80.webp",
 ];
 
 export const TECH_PARTNERS = [
-  { name: "WordPress", img: "https://kayanmedia.com/wp-content/uploads/2024/09/WordPress.png" },
-  { name: "cPanel", img: "https://kayanmedia.com/wp-content/uploads/2024/09/CPanel.png" },
-  { name: "Hostinger", img: "https://kayanmedia.com/wp-content/uploads/2024/09/Hostinger-logo-1.png" },
-  { name: "Bluehost", img: "https://kayanmedia.com/wp-content/uploads/2024/09/Bluehost.png" },
-  { name: "GoDaddy", img: "https://kayanmedia.com/wp-content/uploads/2024/09/Go-Daddy9.png" },
+  { name: "WordPress", img: "/images/wp/wordpress-82edeb3b.webp" },
+  { name: "cPanel", img: "/images/wp/cpanel-a6db396b.webp" },
+  { name: "Hostinger", img: "/images/wp/hostinger-logo-1-87ce3a7e.webp" },
+  { name: "Bluehost", img: "/images/wp/bluehost-0b8ee9f6.webp" },
+  { name: "GoDaddy", img: "/images/wp/go-daddy9-c3bc6b46.webp" },
 ];
 
 export const PAYMENT_INTEGRATIONS = [

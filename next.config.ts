@@ -46,6 +46,9 @@ const BLOG_DEMOS = [
 
 const nextConfig: NextConfig = {
   trailingSlash: true,
+  outputFileTracingIncludes: {
+    "/[...slug]": ["./src/data/wp-snapshot/**/*"],
+  },
   images: {
     unoptimized: true,
     remotePatterns: [
