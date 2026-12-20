@@ -55,7 +55,7 @@ const CORE_ROUTE_MAP: Record<string, RouteMeta> = {
     pageKind: "about",
   },
   "خدماتنا": {
-    title: "خدمات كيان ميديا المتكاملة",
+    title: "خدماتنا",
     pageKind: "services-hub",
   },
   "our-services-2": {
@@ -193,6 +193,8 @@ export async function generateMetadata({
   const customDesc =
     route.pageKind === "about"
       ? "تعرّف على كيان ميديا للحلول الرقمية وتصميم المواقع والتطبيقات والسيو منذ 2008. أهدافنا، رسالتنا، شركاء النجاح، آراء العملاء، وفروع القاهرة."
+      : route.pageKind === "services-hub"
+      ? "استعرض خدمات كيان ميديا الثماني: تصميم المواقع، المتاجر الإلكترونية، السيو، تطبيقات الموبايل، التسويق، الهويات، أنظمة ERP وCRM، والاستضافة والدعم."
       : route.matchedService?.shortDesc ||
         `${route.title} — كيان ميديا لتصميم المواقع وتحسين محركات البحث في مصر والسعودية منذ 2008.`;
 

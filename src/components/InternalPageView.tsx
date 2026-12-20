@@ -10,7 +10,6 @@ import {
 } from "lucide-react";
 import {
   KAYAN_BRAND,
-  KAYAN_SERVICES,
   METHODOLOGY_STEPS,
   ServiceItem,
 } from "@/data/kayan-data";
@@ -19,6 +18,7 @@ import portfolioMedia from "@/data/portfolio-media.json";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import InternalHero from "@/components/InternalHero";
 import AboutPageView from "@/components/AboutPageView";
+import ServicesHubView from "@/components/ServicesHubView";
 import ContactSection from "@/components/ContactSection";
 import QuoteBuilder from "@/components/QuoteBuilder";
 import FaqAccordion from "@/components/FaqAccordion";
@@ -70,10 +70,14 @@ export default function InternalPageView({
     <>
       <InternalHero
         title={title}
-        breadcrumbLabel={pageKind === "about" ? "من نحن" : title}
+        breadcrumbLabel={
+          pageKind === "about" ? "من نحن" : pageKind === "services-hub" ? "خدماتنا" : title
+        }
         subtitle={
           pageKind === "about"
             ? "نهتم بتغيير مفهوم تصميم المواقع وبرمجتها من خلال حلول احترافية وتقنيات حديثة، مع دعم فني حقيقي منذ عام 2008."
+            : pageKind === "services-hub"
+            ? "مجموعة شاملة من الخدمات الرقمية لتصميم المواقع والمتاجر والتطبيقات وتحسين محركات البحث والتسويق في مصر والسعودية."
             : heroSubtitle
         }
         whatsappContext={title}
@@ -160,49 +164,7 @@ export default function InternalPageView({
         </section>
       )}
 
-      {pageKind === "services-hub" && (
-        <section className="py-16 sm:py-24 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-            {KAYAN_SERVICES.map((srv) => (
-              <div
-                key={srv.id}
-                className="p-7 rounded-3xl bg-[#f5f5f7] border border-zinc-200 hover:border-[#e11d35] transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <span className="text-[11px] font-mono text-[#e11d35] font-bold">
-                    {srv.enTag}
-                  </span>
-                  <h2 className="text-2xl font-extrabold text-[#0a0a0b] mt-1">{srv.title}</h2>
-                  <p className="text-sm text-zinc-600 leading-relaxed mt-3">{srv.fullDesc}</p>
-                  <ul className="mt-4 space-y-2">
-                    {srv.features.map((f) => (
-                      <li key={f} className="text-xs sm:text-sm text-[#0a0a0b] flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-[#e11d35] shrink-0" />
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="mt-6 pt-5 border-t border-zinc-200 flex items-center justify-between">
-                  <Link
-                    href={srv.href}
-                    className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0a0a0b] hover:text-[#e11d35]"
-                  >
-                    استعرض الخدمة
-                    <ArrowLeft className="w-4 h-4 text-[#e11d35]" />
-                  </Link>
-                  <Link
-                    href="/طلب-عرض-سعر/"
-                    className="text-xs font-bold px-3.5 py-2 rounded-lg bg-[#e11d35] text-white hover:bg-[#be1227]"
-                  >
-                    اطلب عرض سعر
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
+      {pageKind === "services-hub" && <ServicesHubView />}
 
       {pageKind === "about" && <AboutPageView />}
 

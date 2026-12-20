@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const REDIRECTED_DUPLICATE_PAGES = new Set([
     "عن-كيان-ميديا",
     "about-us",
+    "our-services-2",
   ]);
 
   const entries: MetadataRoute.Sitemap = [

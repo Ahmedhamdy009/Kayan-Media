@@ -64,6 +64,11 @@ export function middleware(req: NextRequest) {
       target.pathname = "/تصميم-مواقع-انترنت/";
       return NextResponse.redirect(target, 301);
     }
+    if (segments[0] === "our-services-2") {
+      const target = req.nextUrl.clone();
+      target.pathname = "/خدماتنا/";
+      return NextResponse.redirect(target, 301);
+    }
     if (segments[0] === "introducing-the-new-product") {
       const target = req.nextUrl.clone();
       target.pathname = "/المقالات/";

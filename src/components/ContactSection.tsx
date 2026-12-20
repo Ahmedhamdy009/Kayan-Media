@@ -24,7 +24,7 @@ export default function ContactSection() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [service, setService] = useState("تصميم موقع إلكتروني");
+  const [service, setService] = useState("تصميم وتطوير المواقع");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -307,13 +307,14 @@ export default function ContactSection() {
                       onChange={(e) => setService(e.target.value)}
                       className="w-full px-4 py-3.5 rounded-xl bg-[#f6f6f8] border border-zinc-300 focus:border-[#e11d35] focus:bg-white focus:outline-none text-sm transition-colors"
                     >
-                      <option>تصميم موقع إلكتروني</option>
-                      <option>تصميم متجر إلكتروني</option>
+                      <option>تصميم وتطوير المواقع</option>
+                      <option>المتاجر الإلكترونية</option>
                       <option>تحسين محركات البحث (SEO)</option>
-                      <option>برمجة تطبيق موبايل</option>
-                      <option>التسويق الإلكتروني والحملات الإعلانية</option>
-                      <option>تصميم هوية تجارية وشعار</option>
-                      <option>أنظمة ERP و CRM</option>
+                      <option>برمجة تطبيقات الموبايل</option>
+                      <option>التسويق الإلكتروني</option>
+                      <option>تصميم الهويات التجارية</option>
+                      <option>أنظمة إدارة الأعمال (ERP / CRM)</option>
+                      <option>الاستضافة والدعم الفني</option>
                       <option>استشارة عامة / سؤال</option>
                     </select>
                   </div>
