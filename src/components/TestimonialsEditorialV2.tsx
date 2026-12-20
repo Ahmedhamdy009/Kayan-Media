@@ -63,7 +63,7 @@ export default function TestimonialsEditorialV2() {
         aria-hidden="true"
         className="w-24 h-[3px] rounded-full bg-[#e11d35] absolute top-[-2px] right-6 sm:right-12"
       />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
         {/* 1. Auto-Advancing Editorial Testimonial Slider */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-4 space-y-5">
