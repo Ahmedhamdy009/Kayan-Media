@@ -98,8 +98,8 @@ export default function IndustriesSectionV2() {
     <section className="py-14 sm:py-16 bg-[#f6f6f8] border-y border-black/8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="max-w-3xl mb-7">
-          <p className="text-xs font-extrabold text-[#e11d35] tracking-wider flex items-center gap-2 mb-2.5">
-            <span className="w-8 h-[2px] bg-[#e11d35]" />
+          <p className="text-xs font-extrabold text-[#b51226] tracking-wider flex items-center gap-2 mb-2.5">
+            <span className="w-8 h-[2px] bg-[#b51226]" />
             حلول مفصّلة حسب قطاع عملك
           </p>
           <h2 className="text-3xl sm:text-4xl font-black text-[#070708] leading-[1.2] tracking-tight">

@@ -40,6 +40,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const megaTriggerRef = useRef<HTMLAnchorElement | null>(null);
   const mobileTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const suppressFocusOpenRef = useRef(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -52,8 +53,12 @@ export default function Navbar() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         if (megaOpen) {
+          suppressFocusOpenRef.current = true;
           setMegaOpen(false);
           megaTriggerRef.current?.focus();
+          window.requestAnimationFrame(() => {
+            suppressFocusOpenRef.current = false;
+          });
         }
         if (mobileOpen) {
           setMobileOpen(false);
@@ -151,7 +156,9 @@ export default function Navbar() {
                 className="relative"
                 onMouseEnter={() => setMegaOpen(true)}
                 onMouseLeave={() => setMegaOpen(false)}
-                onFocus={() => setMegaOpen(true)}
+                onFocus={() => {
+                  if (!suppressFocusOpenRef.current) setMegaOpen(true);
+                }}
                 onBlur={(e) => {
                   if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
                     setMegaOpen(false);
@@ -161,6 +168,7 @@ export default function Navbar() {
                 <Link
                   ref={megaTriggerRef}
                   href={item.href}
+                  aria-haspopup="true"
                   aria-expanded={megaOpen}
                   aria-controls="services-mega-menu"
                   className={`px-3.5 py-2.5 text-sm font-semibold flex items-center gap-1.5 rounded-xl transition-all ${

@@ -158,8 +158,8 @@ export default function HomePage() {
       <section className="py-14 sm:py-16 bg-[#f6f6f8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-5">
-            <p className="text-xs font-extrabold text-[#e11d35] tracking-wider flex items-center gap-2">
-              <span className="w-8 h-[2px] bg-[#e11d35]" />
+            <p className="text-xs font-extrabold text-[#b51226] tracking-wider flex items-center gap-2">
+              <span className="w-8 h-[2px] bg-[#b51226]" />
               الأسئلة الشائعة
             </p>
             <h2 className="text-3xl sm:text-4xl font-black text-[#070708] leading-tight">

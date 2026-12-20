@@ -40,14 +40,32 @@ export const metadata: Metadata = {
     "تسويق إلكتروني",
     "هوية تجارية",
   ],
+  alternates: {
+    canonical: `${KAYAN_BRAND.domain}/`,
+  },
   openGraph: {
     type: "website",
     locale: "ar_EG",
-    url: KAYAN_BRAND.domain,
+    url: `${KAYAN_BRAND.domain}/`,
     siteName: KAYAN_BRAND.name,
     title: "أفضل شركة تصميم مواقع في مصر والسعودية | كيان ميديا",
     description:
       "حلول رقمية متكاملة: تصميم مواقع، متاجر إلكترونية، سيو، تطبيقات موبايل، وتسويق إلكتروني منذ 2008.",
+    images: [
+      {
+        url: "/images/projects/snoodhotels.webp",
+        width: 1200,
+        height: 557,
+        alt: "كيان ميديا — تصميم مواقع ومتاجر إلكترونية وسيو منذ 2008",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "أفضل شركة تصميم مواقع في مصر والسعودية | كيان ميديا",
+    description:
+      "حلول رقمية متكاملة: تصميم مواقع، متاجر إلكترونية، سيو، تطبيقات موبايل، وتسويق إلكتروني منذ 2008.",
+    images: ["/images/projects/snoodhotels.webp"],
   },
   robots: {
     index: true,

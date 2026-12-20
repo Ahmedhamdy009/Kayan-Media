@@ -139,7 +139,7 @@ const COMPARE_ROWS = [
   { title: "تصميم مخصص لهوية الشركة وليس قالباً جاهزاً مكرراً", kayan: true, template: false },
   { title: "الحفاظ الكامل على روابط وأرشفة الموقع القديم", kayan: true, template: false },
   { title: "أداة عرض سعر فورية ونموذج تواصل وواتساب وهاتف واضح", kayan: true, template: false },
-  { title: "بنية برمجية نظيفة قابلة للتوسع والنقل لووردبريس", kayan: true, template: false },
+  { title: "بنية برمجية نظيفة قابلة للتوسع والتطوير", kayan: true, template: false },
   { title: "دعم فني مستمر وخبرة فعلية منذ عام 2008", kayan: true, template: false },
 ];
 

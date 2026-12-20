@@ -103,10 +103,10 @@ export default function HeroShowcaseV2() {
               transition={{ duration: 0.65, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
               className="text-3xl sm:text-5xl xl:text-[50px] font-black leading-[1.3] tracking-tight text-white text-balance"
             >
-              <span className="block">أفضل شركة تصميم مواقع</span>
-              <span className="block">
+              <span className="block">أفضل شركة تصميم مواقع{" "}</span>
+              <span className="block mt-1">
                 <span className="text-[#ff475f]">وسيو</span> في{" "}
-                <span className="underline decoration-[#e11d35] decoration-4 underline-offset-[13px] text-white">
+                <span className="inline-block border-b-4 border-[#e11d35] pb-1.5 text-white">
                   مصر والوطن العربي
                 </span>
               </span>
@@ -190,6 +190,14 @@ export default function HeroShowcaseV2() {
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#e11d35]" />
                 اطلب تحليل موقعك مجاناً
               </span>
+              <span className="text-white/25">•</span>
+              <Link
+                href="/خدماتنا/"
+                className="inline-flex items-center gap-1 text-zinc-200 hover:text-white font-semibold transition-colors"
+              >
+                <span>كل الخدمات</span>
+                <ArrowLeft className="w-3.5 h-3.5 text-[#ff6b7d]" />
+              </Link>
             </motion.div>
           </div>
 

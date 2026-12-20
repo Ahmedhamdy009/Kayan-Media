@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Star,
@@ -40,8 +40,31 @@ export default function TestimonialsEditorialV2() {
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
   const [activeVideoId, setActiveVideoId] = useState<string | null>(null);
+  const videoCloseRef = useRef<HTMLButtonElement | null>(null);
+  const videoTriggerRef = useRef<HTMLElement | null>(null);
 
   const current = TESTIMONIALS[idx];
+
+  useEffect(() => {
+    if (!activeVideoId) {
+      if (videoTriggerRef.current) {
+        videoTriggerRef.current.focus();
+        videoTriggerRef.current = null;
+      }
+      return;
+    }
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.requestAnimationFrame(() => videoCloseRef.current?.focus());
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveVideoId(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [activeVideoId]);
 
   useEffect(() => {
     if (paused || activeVideoId) return;
@@ -145,7 +168,7 @@ export default function TestimonialsEditorialV2() {
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
-              <span className="text-xs font-mono text-zinc-400 mr-2">
+              <span className="text-xs font-mono text-zinc-600 font-bold mr-2">
                 {String(idx + 1).padStart(2, "0")} / {String(TESTIMONIALS.length).padStart(2, "0")}
               </span>
             </div>
@@ -217,10 +240,15 @@ export default function TestimonialsEditorialV2() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {VIDEO_TESTIMONIALS.map((vid) => (
-              <div
+              <button
                 key={vid.id}
-                onClick={() => setActiveVideoId(vid.id)}
-                className="group relative rounded-2xl overflow-hidden bg-[#070708] border border-black/15 shadow-xl cursor-pointer"
+                type="button"
+                onClick={(e) => {
+                  videoTriggerRef.current = e.currentTarget;
+                  setActiveVideoId(vid.id);
+                }}
+                aria-label={`تشغيل فيديو شهادة ${vid.name}`}
+                className="group relative rounded-2xl overflow-hidden bg-[#070708] border border-black/15 shadow-xl cursor-pointer text-right w-full"
               >
                 <div className="relative aspect-[16/9] overflow-hidden">
                   <img
@@ -246,7 +274,7 @@ export default function TestimonialsEditorialV2() {
                     </span>
                   </div>
                 </div>
-              </div>
+              </button>
             ))}
           </div>
         </div>
@@ -300,6 +328,9 @@ export default function TestimonialsEditorialV2() {
             className="fixed inset-0 z-[85] bg-black/92 backdrop-blur-md p-4 sm:p-8 flex items-center justify-center"
           >
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label="شهادة عميل كيان ميديا"
               initial={{ scale: 0.94, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
@@ -309,7 +340,9 @@ export default function TestimonialsEditorialV2() {
               <div className="px-4 py-3 bg-[#15151b] border-b border-white/10 flex items-center justify-between">
                 <span className="text-sm font-bold text-white">شهادة عميل كيان ميديا</span>
                 <button
+                  ref={videoCloseRef}
                   type="button"
+                  aria-label="إغلاق الفيديو"
                   onClick={() => setActiveVideoId(null)}
                   className="p-1.5 rounded-lg bg-white/10 hover:bg-[#e11d35] text-white cursor-pointer"
                 >
