@@ -228,6 +228,7 @@ export default function InfrastructureSectionV4() {
               {[...TECH_PARTNERS, ...TECH_PARTNERS, ...TECH_PARTNERS].map((tp, i) => (
                 <div
                   key={`${tp.name}-${i}`}
+                  aria-hidden={i >= TECH_PARTNERS.length ? true : undefined}
                   className="shrink-0 w-68 rounded-2xl bg-gradient-to-br from-[#191922] to-[#111116] border border-white/12 hover:border-[#e11d35]/60 px-6 py-5 flex flex-col items-center justify-center gap-3 text-center transition-all"
                 >
                   <div className="h-9 w-full flex items-center justify-center">

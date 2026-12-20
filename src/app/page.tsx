@@ -16,7 +16,7 @@ import FaqAccordion from "@/components/FaqAccordion";
 import ContactSection from "@/components/ContactSection";
 
 const TICKER_WORDS = [
-  "تصميم معماري فريد",
+  "تصميم مواقع احترافية",
   "هندسة ويب سريعة",
   "تصدر نتائج جوجل",
   "متاجر عالية التحويل",
@@ -37,7 +37,7 @@ function isLightInkLogo(url: string) {
 }
 
 export default function HomePage() {
-  // Compact 3-article strip on homepage (full 143-article archive lives at /المقالات/)
+  // Compact 3-article strip on homepage (full 142-article archive lives at /المقالات/)
   const stripPosts = [
     featuredPostsData[3], // كيف تختار شركة تصميم مواقع؟ دليل كامل 2026
     featuredPostsData[4], // إليك كيف تساعدك خدمات seo
@@ -57,9 +57,13 @@ export default function HomePage() {
         <div className="py-4 border-b border-white/10 overflow-hidden">
           <div className="animate-marquee-ticker items-center gap-10 whitespace-nowrap">
             {[...TICKER_WORDS, ...TICKER_WORDS, ...TICKER_WORDS].map((word, i) => (
-              <span key={`${word}-${i}`} className="inline-flex items-center gap-10">
+              <span
+                key={`${word}-${i}`}
+                aria-hidden={i >= TICKER_WORDS.length ? true : undefined}
+                className="inline-flex items-center gap-10"
+              >
                 <span
-                  className={`text-xl sm:text-3xl font-black tracking-tight ${
+                  className={`text-lg sm:text-3xl font-black tracking-tight ${
                     i % 2 === 0 ? "text-white" : "text-stroke-white"
                   }`}
                 >

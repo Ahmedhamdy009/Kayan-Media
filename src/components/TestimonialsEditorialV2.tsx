@@ -68,8 +68,8 @@ export default function TestimonialsEditorialV2() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-4 space-y-5">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-extrabold text-[#e11d35] tracking-wider flex items-center gap-2">
-                <span className="w-8 h-[2px] bg-[#e11d35]" />
+              <p className="text-xs font-extrabold text-[#b51226] tracking-wider flex items-center gap-2">
+                <span className="w-8 h-[2px] bg-[#b51226]" />
                 شهادات عملائنا الحقيقية
               </p>
               <button
@@ -107,7 +107,7 @@ export default function TestimonialsEditorialV2() {
                       <p className="font-bold text-sm truncate">{t.name}</p>
                       <p
                         className={`text-[11px] truncate ${
-                          isActive ? "text-zinc-400" : "text-zinc-500"
+                          isActive ? "text-zinc-300" : "text-zinc-600"
                         }`}
                       >
                         {t.role}
@@ -197,7 +197,7 @@ export default function TestimonialsEditorialV2() {
         <div className="pt-14 border-t border-black/10 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-extrabold text-[#e11d35] tracking-wider mb-2">
+              <p className="text-xs font-extrabold text-[#b51226] tracking-wider mb-2">
                 آراء حقيقية بالصوت والصورة
               </p>
               <h3 className="text-2xl sm:text-3xl font-black text-[#070708]">

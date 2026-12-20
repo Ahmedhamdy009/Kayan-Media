@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -38,23 +38,41 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const megaTriggerRef = useRef<HTMLAnchorElement | null>(null);
+  const mobileTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setMegaOpen(false);
-        setMobileOpen(false);
-      }
-    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("keydown", onKeyDown);
-    };
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        if (megaOpen) {
+          setMegaOpen(false);
+          megaTriggerRef.current?.focus();
+        }
+        if (mobileOpen) {
+          setMobileOpen(false);
+          mobileTriggerRef.current?.focus();
+        }
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [megaOpen, mobileOpen]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [mobileOpen]);
 
   const coreServices = KAYAN_SERVICES.filter((s) =>
     ["web-design", "ecommerce", "mobile-apps", "erp-crm"].includes(s.id)
@@ -141,7 +159,10 @@ export default function Navbar() {
                 }}
               >
                 <Link
+                  ref={megaTriggerRef}
                   href={item.href}
+                  aria-expanded={megaOpen}
+                  aria-controls="services-mega-menu"
                   className={`px-3.5 py-2.5 text-sm font-semibold flex items-center gap-1.5 rounded-xl transition-all ${
                     megaOpen
                       ? "text-white bg-white/10"
@@ -160,6 +181,7 @@ export default function Navbar() {
                 <AnimatePresence>
                   {megaOpen && (
                     <motion.div
+                      id="services-mega-menu"
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 8 }}
@@ -289,7 +311,7 @@ export default function Navbar() {
                                 onClick={() => setMegaOpen(false)}
                                 className="flex-1 py-2 rounded-lg bg-white text-[#070708] hover:bg-zinc-200 text-[11px] font-extrabold inline-flex items-center justify-center gap-1"
                               >
-                                58 مشروعاً
+                                56 مشروعاً
                               </Link>
                             </div>
                             <a
@@ -352,8 +374,11 @@ export default function Navbar() {
           </Link>
 
           <button
+            ref={mobileTriggerRef}
             type="button"
-            aria-label="فتح القائمة"
+            aria-label={mobileOpen ? "إغلاق القائمة" : "فتح القائمة"}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-drawer"
             onClick={() => setMobileOpen(!mobileOpen)}
             className="lg:hidden w-11 h-11 flex items-center justify-center rounded-xl border border-white/15 text-white hover:bg-white/10 transition-colors"
           >
@@ -366,12 +391,13 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            id="mobile-nav-drawer"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             className="lg:hidden bg-[#070708] border-t border-white/10 overflow-hidden"
           >
-            <div className="px-4 py-5 space-y-2 max-h-[calc(100vh-5rem)] overflow-y-auto">
+            <div className="px-4 py-5 pb-24 space-y-2 max-h-[calc(100vh-4rem)] overflow-y-auto">
               {MAIN_NAV.map((item) => (
                 <Link
                   key={item.href}

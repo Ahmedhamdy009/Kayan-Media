@@ -108,7 +108,7 @@ export default function ProcessTimelineV2() {
                           <span className="w-10 h-10 rounded-xl bg-white group-hover:bg-[#e11d35] text-[#e11d35] group-hover:text-white border border-black/10 group-hover:border-[#e11d35] flex items-center justify-center transition-colors">
                             <Icon className="w-5 h-5" />
                           </span>
-                          <span className="font-mono text-2xl font-black text-zinc-300 group-hover:text-[#e11d35] transition-colors">
+                          <span className="font-mono text-2xl font-black text-zinc-600 group-hover:text-[#e11d35] transition-colors">
                             {st.step}
                           </span>
                         </div>

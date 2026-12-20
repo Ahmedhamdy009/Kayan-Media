@@ -11,6 +11,8 @@ export default function FaqAccordion() {
     <div className="space-y-3">
       {FAQ_ITEMS.map((item, idx) => {
         const isOpen = openIndex === idx;
+        const btnId = `faq-trigger-${idx}`;
+        const panelId = `faq-panel-${idx}`;
         return (
           <div
             key={item.q}
@@ -21,7 +23,10 @@ export default function FaqAccordion() {
             }`}
           >
             <button
+              id={btnId}
               type="button"
+              aria-expanded={isOpen}
+              aria-controls={panelId}
               onClick={() => setOpenIndex(isOpen ? null : idx)}
               className="w-full px-6 py-5 flex items-center justify-between gap-4 text-right cursor-pointer"
             >
@@ -34,11 +39,21 @@ export default function FaqAccordion() {
                 {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
               </span>
             </button>
-            {isOpen && (
-              <div className="px-6 pb-6 text-zinc-300 text-sm sm:text-base leading-relaxed border-t border-white/10 pt-4">
-                {item.a}
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={btnId}
+              aria-hidden={!isOpen}
+              className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none"
+              }`}
+            >
+              <div className="overflow-hidden">
+                <div className="px-6 pb-6 text-zinc-300 text-sm sm:text-base leading-relaxed border-t border-white/10 pt-4">
+                  {item.a}
+                </div>
               </div>
-            )}
+            </div>
           </div>
         );
       })}

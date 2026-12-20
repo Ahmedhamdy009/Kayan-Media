@@ -95,7 +95,7 @@ export default function Footer() {
               خدماتنا المتكاملة
             </h4>
             <ul className="space-y-2.5 text-sm">
-              {KAYAN_SERVICES.slice(0, 7).map((srv) => (
+              {KAYAN_SERVICES.map((srv) => (
                 <li key={srv.id}>
                   <Link
                     href={srv.href}
@@ -179,7 +179,7 @@ export default function Footer() {
                 {s.label}
               </a>
             ))}
-            <Link href="/طلب-عرض-سعر/" className="text-[#e11d35] font-semibold hover:text-white transition-colors">
+            <Link href="/طلب-عرض-سعر/" className="text-[#ff6b7d] font-semibold hover:text-white transition-colors">
               اطلب عرض سعر
             </Link>
           </div>

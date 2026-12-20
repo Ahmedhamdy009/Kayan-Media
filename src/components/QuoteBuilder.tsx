@@ -73,7 +73,7 @@ export default function QuoteBuilder() {
             أداة تجهيز طلب عرض سعر فوري
           </span>
           <h2 className="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">
-            <span className="text-[#e11d35]">أطلب مشروعك الآن</span> — جهّز ملخص احتياجك بسهولة
+            <span className="text-[#e11d35]">اطلب مشروعك الآن</span> — جهّز ملخص احتياجك بسهولة
           </h2>
           <p className="text-zinc-400 text-base sm:text-lg mt-4 leading-relaxed">
             اختر نوع الخدمة والمرحلة والسوق المستهدف لنجهّز لك ملخصاً دقيقاً يُرسل مباشرةً لفريق
@@ -228,30 +228,30 @@ export default function QuoteBuilder() {
 
             <div className="bg-[#f5f5f7] border border-zinc-200 rounded-2xl p-4 text-sm leading-relaxed space-y-2 mb-6">
               <p className="flex items-center justify-between gap-2">
-                <span className="text-zinc-500">الخدمة:</span>
+                <span className="text-zinc-600">الخدمة:</span>
                 <span className="font-bold text-left">{service}</span>
               </p>
               <p className="flex items-center justify-between gap-2">
-                <span className="text-zinc-500">المرحلة:</span>
+                <span className="text-zinc-600">المرحلة:</span>
                 <span className="font-bold text-left">{scale}</span>
               </p>
               <p className="flex items-center justify-between gap-2">
-                <span className="text-zinc-500">السوق:</span>
+                <span className="text-zinc-600">السوق:</span>
                 <span className="font-bold text-left">{market}</span>
               </p>
               <p className="flex items-center justify-between gap-2">
-                <span className="text-zinc-500">الوقت المستهدف:</span>
+                <span className="text-zinc-600">الوقت المستهدف:</span>
                 <span className="font-bold text-left">{timeline}</span>
               </p>
               {name.trim() && (
                 <p className="flex items-center justify-between gap-2 pt-2 border-t border-zinc-200">
-                  <span className="text-zinc-500">الاسم / الشركة:</span>
+                  <span className="text-zinc-600">الاسم / الشركة:</span>
                   <span className="font-bold text-left">{name.trim()}</span>
                 </p>
               )}
               {notes.trim() && (
                 <p className="pt-2 border-t border-zinc-200 text-xs text-zinc-700">
-                  <span className="text-zinc-500 block mb-0.5">التفاصيل الإضافية:</span>
+                  <span className="text-zinc-600 block mb-0.5">التفاصيل الإضافية:</span>
                   {notes.trim()}
                 </p>
               )}

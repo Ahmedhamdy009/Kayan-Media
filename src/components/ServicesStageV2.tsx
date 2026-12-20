@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -75,9 +75,19 @@ const SERVICE_METRICS: Record<string, { label: string; score: string; pct: numbe
 
 export default function ServicesStageV2() {
   const [selectedId, setSelectedId] = useState(KAYAN_SERVICES[0].id);
+  const panelRef = useRef<HTMLDivElement | null>(null);
   const current = KAYAN_SERVICES.find((s) => s.id === selectedId) || KAYAN_SERVICES[0];
   const Icon = SERVICE_ICONS[current.id] || Globe;
   const metrics = SERVICE_METRICS[current.id] || SERVICE_METRICS["web-design"];
+
+  const handleSelectService = (id: string) => {
+    setSelectedId(id);
+    if (typeof window !== "undefined" && window.innerWidth < 1024) {
+      window.requestAnimationFrame(() => {
+        panelRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    }
+  };
 
   return (
     <section id="services" className="py-20 sm:py-28 bg-white border-b border-black/8">
@@ -112,7 +122,7 @@ export default function ServicesStageV2() {
                 <button
                   key={srv.id}
                   type="button"
-                  onClick={() => setSelectedId(srv.id)}
+                  onClick={() => handleSelectService(srv.id)}
                   onMouseEnter={() => setSelectedId(srv.id)}
                   className="w-full py-4 sm:py-5 flex items-center justify-between gap-4 text-right relative group cursor-pointer transition-colors"
                 >
@@ -124,34 +134,34 @@ export default function ServicesStageV2() {
                     />
                   )}
                   <div className="flex items-center gap-4 pr-4">
-                    <span
-                      className={`font-mono text-xs font-bold transition-colors ${
-                        isActive ? "text-[#e11d35]" : "text-zinc-400"
-                      }`}
-                    >
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                    <div>
-                      <p
-                        className={`text-lg sm:text-xl font-extrabold transition-colors ${
-                          isActive
-                            ? "text-[#070708]"
-                            : "text-zinc-500 group-hover:text-[#070708]"
+                      <span
+                        className={`font-mono text-xs font-bold transition-colors ${
+                          isActive ? "text-[#b51226]" : "text-zinc-600"
                         }`}
                       >
-                        {srv.title}
-                      </p>
-                      <p className="text-[11px] font-mono text-zinc-400 uppercase tracking-widest mt-0.5">
-                        {srv.enTag}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2 shrink-0">
-                    {srv.badge && (
-                      <span className="hidden sm:inline-block px-2 py-0.5 rounded bg-[#e11d35]/10 text-[#e11d35] text-[10px] font-bold">
-                        {srv.badge}
+                        {String(idx + 1).padStart(2, "0")}
                       </span>
-                    )}
+                      <div>
+                        <p
+                          className={`text-lg sm:text-xl font-extrabold transition-colors ${
+                            isActive
+                              ? "text-[#070708]"
+                              : "text-zinc-600 group-hover:text-[#070708]"
+                          }`}
+                        >
+                          {srv.title}
+                        </p>
+                        <p className="text-[11px] font-mono text-zinc-600 uppercase tracking-widest mt-0.5">
+                          {srv.enTag}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      {srv.badge && (
+                        <span className="hidden sm:inline-block px-2 py-0.5 rounded bg-[#e11d35]/10 text-[#b51226] text-[10px] font-bold">
+                          {srv.badge}
+                        </span>
+                      )}
                     <ArrowLeft
                       className={`w-4 h-4 transition-all ${
                         isActive
@@ -166,7 +176,7 @@ export default function ServicesStageV2() {
           </div>
 
           {/* Sticky Dark Showcase Stage */}
-          <div className="lg:col-span-7 lg:sticky lg:top-32">
+          <div ref={panelRef} className="lg:col-span-7 lg:sticky lg:top-32 scroll-mt-24">
             <div className="bg-[#070708] bg-fine-noise text-white rounded-2xl p-7 sm:p-10 border border-white/10 shadow-[0_25px_70px_-20px_rgba(0,0,0,0.45)] overflow-hidden relative min-h-[470px] flex flex-col justify-between">
               <div className="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#e11d35]/18 blur-[100px] pointer-events-none" />
 

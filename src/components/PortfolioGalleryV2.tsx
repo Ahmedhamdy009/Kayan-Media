@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -789,25 +789,66 @@ export default function PortfolioGalleryV2() {
   const hasMore = filtered.length > visibleCount;
   const activeLightbox = lightboxIdx !== null ? filtered[lightboxIdx] : null;
 
-  // Keyboard navigation in lightbox
+  const lightboxDialogRef = useRef<HTMLDivElement | null>(null);
+  const lightboxCloseRef = useRef<HTMLButtonElement | null>(null);
+  const lastFocusedRef = useRef<HTMLElement | null>(null);
+
+  // Keyboard navigation, focus trap & body scroll lock in lightbox
   useEffect(() => {
-    if (lightboxIdx === null) return;
+    if (lightboxIdx === null) {
+      if (lastFocusedRef.current) {
+        lastFocusedRef.current.focus();
+        lastFocusedRef.current = null;
+      }
+      return;
+    }
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.requestAnimationFrame(() => lightboxCloseRef.current?.focus());
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLightboxIdx(null);
-      if (e.key === "ArrowLeft")
+      if (e.key === "Escape") {
+        setLightboxIdx(null);
+        return;
+      }
+      if (e.key === "ArrowLeft") {
         setLightboxIdx((i) => (i === null ? null : (i + 1) % filtered.length));
-      if (e.key === "ArrowRight")
+        return;
+      }
+      if (e.key === "ArrowRight") {
         setLightboxIdx((i) =>
           i === null ? null : (i - 1 + filtered.length) % filtered.length
         );
+        return;
+      }
+      if (e.key === "Tab" && lightboxDialogRef.current) {
+        const focusables = lightboxDialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [lightboxIdx, filtered.length]);
 
   const openLightboxByProject = (proj: CuratedProject) => {
     const i = filtered.findIndex((x) => x.id === proj.id);
     if (i >= 0) {
+      lastFocusedRef.current = document.activeElement as HTMLElement | null;
       setLightboxIdx(i);
       setLightboxMode("desktop");
     }
@@ -841,7 +882,7 @@ export default function PortfolioGalleryV2() {
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-3 shrink-0">
             {[
               { v: `${SHOWCASE_PROJECTS.length}`, l: "مشروعاً مختاراً بالصور" },
-              { v: "59", l: "صفحة أعمال مؤرشفة" },
+              { v: "58", l: "صفحة أعمال مؤرشفة" },
               { v: "3 أسواق", l: "مصر • السعودية • دولي" },
               { v: "مباشر", l: "روابط مواقع حقيقية" },
             ].map((st) => (
@@ -963,7 +1004,7 @@ export default function PortfolioGalleryV2() {
                         src={f.image}
                         alt={f.title}
                         loading="lazy"
-                        className="w-full h-full object-cover object-top"
+                        className="w-full h-full object-contain bg-[#0b0b0f]"
                       />
                     </div>
                   </button>
@@ -1357,6 +1398,7 @@ export default function PortfolioGalleryV2() {
                         href={item.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        aria-label={`زيارة موقع ${item.title}`}
                         onClick={(e) => e.stopPropagation()}
                         className="p-2 rounded-lg bg-white/5 hover:bg-[#e11d35] text-white transition-colors"
                       >
@@ -1375,7 +1417,7 @@ export default function PortfolioGalleryV2() {
                     <img
                       src={hoverIndexProj.image}
                       alt={hoverIndexProj.title}
-                      className="w-full h-full object-cover object-top"
+                      className="w-full h-full object-contain bg-[#0b0b0f]"
                     />
                   </div>
                   <div className="p-5 space-y-3">
@@ -1476,6 +1518,7 @@ export default function PortfolioGalleryV2() {
             className="fixed inset-0 z-[80] bg-black/92 backdrop-blur-md p-3 sm:p-6 flex items-center justify-center"
           >
             <motion.div
+              ref={lightboxDialogRef}
               role="dialog"
               aria-modal="true"
               aria-label={activeLightbox.title}
@@ -1524,7 +1567,9 @@ export default function PortfolioGalleryV2() {
                     </button>
                   </div>
                   <button
+                    ref={lightboxCloseRef}
                     type="button"
+                    aria-label="إغلاق المعاينة"
                     onClick={() => setLightboxIdx(null)}
                     className="p-2 rounded-lg bg-white/10 hover:bg-[#e11d35] text-white cursor-pointer transition-colors"
                   >

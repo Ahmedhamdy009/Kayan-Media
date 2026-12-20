@@ -83,7 +83,7 @@ export default function HeroShowcaseV2() {
       <div className="w-full max-w-[1640px] mx-auto px-5 sm:px-8 lg:px-14 xl:px-20 pt-10 pb-10 lg:pt-14 lg:pb-12 relative z-10 flex-1 flex items-center">
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-14 items-center">
           {/* Editorial Copy */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-6 space-y-6">
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -101,12 +101,12 @@ export default function HeroShowcaseV2() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="text-3xl sm:text-5xl xl:text-[50px] font-black leading-[1.24] tracking-tight text-white"
+              className="text-3xl sm:text-5xl xl:text-[50px] font-black leading-[1.3] tracking-tight text-white text-balance"
             >
               <span className="block">أفضل شركة تصميم مواقع</span>
               <span className="block">
                 <span className="text-[#ff475f]">وسيو</span> في{" "}
-                <span className="underline decoration-[#e11d35] decoration-4 underline-offset-8 text-white">
+                <span className="underline decoration-[#e11d35] decoration-4 underline-offset-[13px] text-white">
                   مصر والوطن العربي
                 </span>
               </span>
@@ -116,7 +116,7 @@ export default function HeroShowcaseV2() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.14 }}
-              className="text-zinc-300 text-base sm:text-lg leading-relaxed max-w-xl"
+              className="text-zinc-300 text-base sm:text-lg leading-relaxed max-w-2xl"
             >
               <strong className="text-white">كيان ميديا</strong> تحوّل أفكارك إلى منصات رقمية
               ومواقع ومتاجر إلكترونية سريعة وتطوير تطبيقات وخطط سيو متقدمة منذ عام 2008.
@@ -198,7 +198,7 @@ export default function HeroShowcaseV2() {
             initial={{ opacity: 0, scale: 0.97, y: 18 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7 relative"
+            className="lg:col-span-6 relative"
           >
             <div className="rounded-2xl p-1.5 bg-gradient-to-br from-white/20 via-white/5 to-[#e11d35]/25 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.95)]">
               <div className="rounded-[13px] overflow-hidden bg-[#0e0e13] border border-white/10">
