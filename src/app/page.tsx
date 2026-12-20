@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, Phone, ArrowUpLeft } from "lucide-react";
 import { KAYAN_BRAND, PARTNER_LOGOS } from "@/data/kayan-data";
-import { getImgDims } from "@/data/image-dims";
+import { getImgDims, getSrcSet } from "@/data/image-dims";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import seoRoutes from "@/data/kayan-seo-routes.json";
 import featuredPostsData from "@/data/featured-posts.json";
@@ -25,16 +25,19 @@ const TICKER_WORDS = [
   "هوية تجارية مؤثرة",
 ];
 
-// Measured luminance-matched backgrounds so zero logo is ever invisible or washed out
+// Measured luminance-matched backgrounds so zero logo is ever invisible or washed out (case-insensitive!)
 const LIGHT_INK_LOGOS = [
-  "3OMRTK-LOGO.webp",
-  "artlogo.webp",
-  "LAWER.webp",
-  "MAYSLOGO-1.webp",
+  "3omrtk-logo",
+  "artlogo",
+  "lawer",
+  "mayslogo",
+  "new-logo-25d3fbd9",
+  "logo1-e3f6e4c1",
 ];
 
 function isLightInkLogo(url: string) {
-  return LIGHT_INK_LOGOS.some((fn) => url.includes(fn));
+  const low = url.toLowerCase();
+  return LIGHT_INK_LOGOS.some((fn) => low.includes(fn));
 }
 
 export default function HomePage() {
@@ -64,7 +67,7 @@ export default function HomePage() {
                 className="inline-flex items-center gap-10"
               >
                 <span
-                  className={`text-lg sm:text-3xl font-black tracking-tight ${
+                  className={`text-lg sm:text-3xl font-black ${
                     i % 2 === 0 ? "text-white" : "text-stroke-white"
                   }`}
                 >
@@ -98,6 +101,8 @@ export default function HomePage() {
                   >
                     <img
                       src={logo}
+                      srcSet={getSrcSet(logo)}
+                      sizes="160px"
                       width={getImgDims(logo).width}
                       height={getImgDims(logo).height}
                       alt="شريك نجاح كيان ميديا"
@@ -126,6 +131,8 @@ export default function HomePage() {
                   >
                     <img
                       src={logo}
+                      srcSet={getSrcSet(logo)}
+                      sizes="160px"
                       width={getImgDims(logo).width}
                       height={getImgDims(logo).height}
                       alt="شريك نجاح كيان ميديا"

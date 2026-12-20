@@ -37,7 +37,7 @@ export default function InternalHero({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         {/* Breadcrumb */}
         <nav aria-label="مسار التنقل" className="flex flex-wrap items-center gap-2 text-xs text-zinc-300 mb-5">
-          <Link href="/" className="hover:text-white inline-flex items-center gap-1 min-h-[36px] py-1">
+          <Link href="/" className="hover:text-white inline-flex items-center gap-1 min-h-[44px] py-2 px-1">
             <Home className="w-3.5 h-3.5" />
             <span>الرئيسية</span>
           </Link>
@@ -46,10 +46,10 @@ export default function InternalHero({
         </nav>
 
         <div className="max-w-3xl space-y-4">
-          <h1 className="text-3xl sm:text-5xl font-black leading-[1.25] tracking-tight text-white text-balance">
+          <h1 className="text-3xl sm:text-5xl font-black leading-[1.25] text-white text-balance">
             {title}
           </h1>
-          <p className="text-zinc-200 text-base sm:text-lg leading-relaxed max-w-2xl">
+          <p className="text-zinc-200 text-base sm:text-lg leading-relaxed max-w-2xl text-balance">
             {subtitle}
           </p>
           {metaLine && (

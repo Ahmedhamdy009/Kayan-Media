@@ -39,7 +39,7 @@ export const KAYAN_STATS = [
   { value: "+4,500", label: "تصميم احترافي وهوية رقمية" },
   { value: "+500", label: "عميل وشريك نجاح" },
   { value: "+220", label: "موقع مهيأ لمحركات البحث" },
-  { value: "+15", label: "عاماً من الخبرة منذ 2008" },
+  { value: "+15", label: "أكثر من 15 عاماً منذ 2008" },
 ];
 
 export interface ServiceItem {

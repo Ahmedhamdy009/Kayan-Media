@@ -97,7 +97,7 @@ export default function ContactSection() {
                 <span className="w-6 h-[2px] bg-[#e11d35]" />
                 تواصل معنا الآن
               </span>
-              <h2 className="text-3xl sm:text-5xl font-black leading-tight tracking-tight text-white">
+              <h2 className="text-3xl sm:text-5xl font-black leading-tight text-white">
                 هل لديك فكرة مشروع؟ <span className="text-[#e11d35]">لنحوّلها إلى واقع</span>
               </h2>
               <p className="text-zinc-300 mt-4 leading-relaxed">
@@ -137,20 +137,20 @@ export default function ContactSection() {
                       href={BRANCH_MAPS[i] || BRANCH_MAPS[0]}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[11px] font-bold text-[#ff8a98] hover:text-white inline-flex items-center gap-1 shrink-0 transition-colors"
+                      className="text-xs font-bold text-[#ff8a98] hover:text-white inline-flex items-center gap-1.5 shrink-0 transition-colors min-h-[40px] py-2 px-1"
                     >
                       الخريطة
-                      <ExternalLink className="w-3 h-3" />
+                      <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   </div>
                   <p className="text-sm text-zinc-200 flex items-start gap-2">
                     <MapPin className="w-4 h-4 text-[#e11d35] shrink-0 mt-0.5" />
                     <span>{br.address}</span>
                   </p>
-                  <div className="flex flex-wrap gap-4 pt-1 text-xs text-zinc-300">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-xs text-zinc-300">
                     <a
                       href={`mailto:${br.email}`}
-                      className="flex items-center gap-1.5 hover:text-white"
+                      className="inline-flex items-center gap-1.5 hover:text-white min-h-[40px] py-2"
                     >
                       <Mail className="w-3.5 h-3.5 text-[#e11d35]" />
                       <span dir="ltr">{br.email}</span>

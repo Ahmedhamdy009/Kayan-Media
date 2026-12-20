@@ -43,7 +43,7 @@ function normalizePath(segments: string[]): string {
 // Map exact preserved & new Arabic slugs
 const CORE_ROUTE_MAP: Record<string, RouteMeta> = {
   "تصميم-مواقع-انترنت": {
-    title: "من نحن — كيان ميديا للحلول الرقمية",
+    title: "من نحن",
     pageKind: "about",
   },
   "عن-كيان-ميديا": {
@@ -192,11 +192,12 @@ export async function generateMetadata({
 
   const customDesc =
     route.pageKind === "about"
-      ? "تعرّف على شركة كيان ميديا للحلول الرقمية وتصميم المواقع والتطبيقات وتحسين محركات البحث منذ 2008. أهدافنا، رسالتنا، شركاء النجاح، آراء العملاء، وفروع مدينة نصر والمعادي."
+      ? "تعرّف على كيان ميديا للحلول الرقمية وتصميم المواقع والتطبيقات والسيو منذ 2008. أهدافنا، رسالتنا، شركاء النجاح، آراء العملاء، وفروع القاهرة."
       : route.matchedService?.shortDesc ||
-        `${route.title} — كيان ميديا للحلول الرقمية وتصميم المواقع وتحسين محركات البحث في مصر والسعودية منذ 2008.`;
+        `${route.title} — كيان ميديا لتصميم المواقع وتحسين محركات البحث في مصر والسعودية منذ 2008.`;
 
   const canonicalUrl = `${KAYAN_BRAND.domain}/${slugPath.split("/").map(encodeURIComponent).join("/")}/`;
+  const fullTitle = `${route.title} | كيان ميديا`;
 
   return {
     title: route.title,
@@ -205,7 +206,10 @@ export async function generateMetadata({
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${route.title} | كيان ميديا`,
+      type: "website",
+      locale: "ar_EG",
+      siteName: KAYAN_BRAND.name,
+      title: fullTitle,
       description: customDesc,
       url: canonicalUrl,
       images: [
@@ -216,6 +220,12 @@ export async function generateMetadata({
           alt: route.title,
         },
       ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description: customDesc,
+      images: ["/images/projects/snoodhotels.webp"],
     },
   };
 }

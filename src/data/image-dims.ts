@@ -460,6 +460,11 @@ export function getImgDims(src: string): { width: number; height: number } {
 }
 
 const RESPONSIVE_640W: Record<string, string> = {
+  "/images/wp/01-final-logo-74221ddc.webp": "/images/wp/01-final-logo-74221ddc-320w.webp",
+  "/images/wp/faredd2-4a021d56.webp": "/images/wp/faredd2-4a021d56-320w.webp",
+  "/images/wp/3omrtk-logo-c767e0d4.webp": "/images/wp/3omrtk-logo-c767e0d4-320w.webp",
+  "/images/wp/covering-logo-hd-1f053309.webp": "/images/wp/covering-logo-hd-1f053309-320w.webp",
+  "/images/wp/img-ea043d80.webp": "/images/wp/img-ea043d80-320w.webp",
   "/images/projects/snoodhotels.webp": "/images/projects/snoodhotels-640w.webp",
   "/images/projects/almays.webp": "/images/projects/almays-640w.webp",
   "/images/projects/elmishkah.webp": "/images/projects/elmishkah-640w.webp",
@@ -477,5 +482,6 @@ export function getSrcSet(src: string): string | undefined {
   const small = RESPONSIVE_640W[src];
   const d = IMAGE_DIMS[src];
   if (!small || !d) return undefined;
-  return `${small} 640w, ${src} ${d[0]}w`;
+  const smallW = small.includes("-320w") ? 320 : 640;
+  return `${small} ${smallW}w, ${src} ${d[0]}w`;
 }

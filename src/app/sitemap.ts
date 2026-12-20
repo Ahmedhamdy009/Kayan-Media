@@ -53,5 +53,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
-  return entries;
+  const seen = new Set<string>();
+  return entries.filter((item) => {
+    if (seen.has(item.url)) return false;
+    seen.add(item.url);
+    return true;
+  });
 }

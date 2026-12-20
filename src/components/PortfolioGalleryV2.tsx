@@ -889,7 +889,7 @@ export default function PortfolioGalleryV2() {
               <Sparkles className="w-4 h-4" />
               معرض الأعمال الحقيقي — بالصور والروابط المباشرة
             </p>
-            <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-black leading-[1.12] tracking-tight">
+            <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-black leading-[1.12]">
               أعمال تتحدث عن نفسها في <span className="text-[#e11d35]">مصر والسعودية وأوروبا</span>
             </h2>
             <p className="text-zinc-400 mt-4 text-base sm:text-lg leading-relaxed">

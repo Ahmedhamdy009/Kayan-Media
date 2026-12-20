@@ -99,7 +99,7 @@ export default function ServicesStageV2() {
               <span className="w-8 h-[2px] bg-[#b51226]" />
               قدراتنا وخدماتنا المتكاملة
             </p>
-            <h2 className="text-3xl sm:text-5xl font-black text-[#070708] leading-[1.15] tracking-tight">
+            <h2 className="text-3xl sm:text-5xl font-black text-[#070708] leading-[1.15]">
               منظومة هندسية وتسويقية متكاملة تحت سقف واحد
             </h2>
           </div>
@@ -199,7 +199,7 @@ export default function ServicesStageV2() {
                       </span>
                     </div>
 
-                    <h3 className="text-3xl sm:text-4xl font-black tracking-tight mb-4">
+                    <h3 className="text-3xl sm:text-4xl font-black mb-4">
                       {current.title}
                     </h3>
                     <p className="text-zinc-300 text-base sm:text-lg leading-relaxed max-w-xl">

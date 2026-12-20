@@ -103,7 +103,7 @@ export default function IndustriesSectionV2() {
             <span className="w-8 h-[2px] bg-[#b51226]" />
             حلول مفصّلة حسب قطاع عملك
           </p>
-          <h2 className="text-3xl sm:text-4xl font-black text-[#070708] leading-[1.2] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-black text-[#070708] leading-[1.2]">
             كل نشاط له معادلة نجاح مختلفة — ونحن نتقنها
           </h2>
         </div>

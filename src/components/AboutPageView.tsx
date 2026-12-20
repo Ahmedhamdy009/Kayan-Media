@@ -13,24 +13,40 @@ import {
   PARTNER_LOGOS,
   TESTIMONIALS,
 } from "@/data/kayan-data";
-import { getImgDims } from "@/data/image-dims";
+import { getImgDims, getSrcSet } from "@/data/image-dims";
 
+// Case-insensitive match so white/light-ink logos always render on dark tiles
 const LIGHT_INK_LOGOS = [
-  "3OMRTK-LOGO.webp",
-  "artlogo.webp",
-  "LAWER.webp",
-  "MAYSLOGO-1.webp",
+  "3omrtk-logo",
+  "artlogo",
+  "lawer",
+  "mayslogo",
+  "new-logo-25d3fbd9",
+  "logo1-e3f6e4c1",
 ];
 
 function isLightInkLogo(url: string) {
-  return LIGHT_INK_LOGOS.some((fn) => url.includes(fn));
+  const low = url.toLowerCase();
+  return LIGHT_INK_LOGOS.some((fn) => low.includes(fn));
+}
+
+// Meaningful alt text for known partners without fabricating unknown brand names
+function getPartnerAlt(url: string): string {
+  const low = url.toLowerCase();
+  if (low.includes("3omrtk")) return "شعار شركة عمرتك لبرامج الحج والعمرة";
+  if (low.includes("mayslogo")) return "شعار شركة الميس للتموين والإعاشة";
+  if (low.includes("dr-phi")) return "شعار متجر دكتور فاي";
+  if (low.includes("lawer")) return "شعار مجموعة قانونيون بلا حدود";
+  if (low.includes("artlogo")) return "شعار شركة آرت كمبيوتر سيستمز";
+  if (low.includes("covering")) return "شعار شركة كوفرنج";
+  return "شعار عميل وشريك نجاح كيان ميديا";
 }
 
 // Original Kayan Media commitments merged verbatim from /تصميم-مواقع-انترنت/ & /عن-كيان-ميديا/
 const WHY_KAYAN_POINTS = [
   "التزام في تسليم الأعمال في المواعيد المحددة.",
   "خدمة الدعم الفني خلال فترة التعاقد ومتابعة مستمرة بعد التسليم.",
-  "نتعامل مع كل عميل كشريك في النجاح وليس مجرد عمل نؤديه.",
+  "الالتزام بالتواصل المباشر ووضوح خطوات العمل في كل مشروع.",
   "الالتزام بتسليم كامل المشروع بما في ذلك الكود الخاص بالمشروع.",
   "نهتم في كل مشروع أن يكون أفضل من متطلبات العميل.",
   "خدمة تحليل موقعك الحالي من حيث الأداء والسرعة والنصائح للوصول لأعلى ترتيب ممكن في جوجل.",
@@ -75,7 +91,7 @@ export default function AboutPageView() {
                 نبذة عن الشركة
               </p>
               <h2 className="text-2xl sm:text-4xl font-black text-[#070708] leading-[1.28]">
-                نتعامل مع كل عميل كشريك في النجاح وليس مجرد مشروع نؤديه
+                نبني منصات رقمية تحقق نتائج حقيقية لمؤسستك
               </h2>
             </div>
 
@@ -114,7 +130,7 @@ export default function AboutPageView() {
               <div className="space-y-1.5 border-b border-white/10 pb-4">
                 <p className="text-xs font-bold text-[#ff8a98]">إبداع • إتقان • تنفيذ</p>
                 <h3 className="text-xl sm:text-2xl font-black text-white">
-                  لماذا تختار كيان ميديا؟
+                  التزاماتنا في كل مشروع
                 </h3>
               </div>
               <ul className="space-y-3.5">
@@ -158,7 +174,7 @@ export default function AboutPageView() {
               منهج عملنا وقيمنا
             </p>
             <h2 className="text-2xl sm:text-4xl font-black text-[#070708] leading-tight">
-              أهدافنا ورسالتنا ورؤيتنا في كل مشروع
+              أهدافنا ورسالتنا ولماذا كيان ميديا
             </h2>
           </div>
 
@@ -189,21 +205,18 @@ export default function AboutPageView() {
       {/* 4. Light Partner Logos Grid (14 Unique Logos — ZERO triplication!) */}
       <section className="py-14 sm:py-16 bg-white border-b border-black/8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-            <div>
-              <p className="text-xs font-extrabold text-[#b51226] flex items-center gap-2 mb-2">
-                <span className="w-8 h-[2px] bg-[#b51226]" />
-                شركاء النجاح
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#070708]">
-                علامات تجارية ومؤسسات وثقت في كيان ميديا
-              </h2>
-            </div>
-            <span className="text-sm font-extrabold text-[#b51226]">+500 عميل وشريك نجاح</span>
+          <div>
+            <p className="text-xs font-extrabold text-[#b51226] flex items-center gap-2 mb-2">
+              <span className="w-8 h-[2px] bg-[#b51226]" />
+              شركاء النجاح
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-black text-[#070708]">
+              علامات تجارية ومؤسسات وثقت في كيان ميديا
+            </h2>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-7 gap-3.5">
-            {PARTNER_LOGOS.map((logo, idx) => {
+            {PARTNER_LOGOS.map((logo) => {
               const darkTile = isLightInkLogo(logo);
               const dims = getImgDims(logo);
               return (
@@ -217,10 +230,12 @@ export default function AboutPageView() {
                 >
                   <img
                     src={logo}
+                    srcSet={getSrcSet(logo)}
+                    sizes="160px"
                     width={dims.width}
                     height={dims.height}
                     loading="lazy"
-                    alt={`شريك نجاح كيان ميديا ${idx + 1}`}
+                    alt={getPartnerAlt(logo)}
                     className="max-h-12 max-w-[116px] object-contain"
                   />
                 </div>

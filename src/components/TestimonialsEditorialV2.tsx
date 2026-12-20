@@ -366,20 +366,32 @@ export default function TestimonialsEditorialV2() {
               onClick={(e) => e.stopPropagation()}
               className="w-full max-w-4xl bg-[#0a0a0d] border border-white/15 rounded-2xl overflow-hidden shadow-2xl"
             >
-              <div className="px-4 py-3 bg-[#15151b] border-b border-white/10 flex items-center justify-between">
+              <div className="px-4 py-3 bg-[#15151b] border-b border-white/10 flex items-center justify-between gap-3">
                 <span className="text-sm font-bold text-white">شهادة عميل كيان ميديا</span>
-                <button
-                  ref={videoCloseRef}
-                  type="button"
-                  aria-label="إغلاق الفيديو"
-                  onClick={() => setActiveVideoId(null)}
-                  className="p-1.5 rounded-lg bg-white/10 hover:bg-[#e11d35] text-white cursor-pointer"
-                >
-                  <X className="w-5 h-5" />
-                </button>
+                <div className="flex items-center gap-2">
+                  <a
+                    href={`https://www.youtube.com/watch?v=${activeVideoId}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    فتح على يوتيوب
+                  </a>
+                  <button
+                    ref={videoCloseRef}
+                    type="button"
+                    aria-label="إغلاق الفيديو"
+                    onClick={() => setActiveVideoId(null)}
+                    className="p-2 rounded-lg bg-white/10 hover:bg-[#e11d35] text-white cursor-pointer"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
               </div>
               <div className="aspect-video bg-black">
                 <iframe
+                  tabIndex={-1}
                   src={`https://www.youtube.com/embed/${activeVideoId}?autoplay=1`}
                   title="شهادة عميل كيان ميديا"
                   className="w-full h-full"

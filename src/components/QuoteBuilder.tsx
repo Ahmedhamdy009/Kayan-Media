@@ -72,7 +72,7 @@ export default function QuoteBuilder() {
             <Sparkles className="w-3.5 h-3.5" />
             أداة تجهيز طلب عرض سعر فوري
           </span>
-          <h2 className="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">
+          <h2 className="text-3xl sm:text-5xl font-extrabold leading-tight">
             <span className="text-[#e11d35]">اطلب مشروعك الآن</span> — جهّز ملخص احتياجك بسهولة
           </h2>
           <p className="text-zinc-400 text-base sm:text-lg mt-4 leading-relaxed">

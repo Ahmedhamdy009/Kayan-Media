@@ -166,7 +166,7 @@ export default function InfrastructureSectionV4() {
               <Cpu className="w-4 h-4 text-[#e11d35]" />
               البنية التحتية والاستضافة وبوابات الدفع
             </p>
-            <h2 className="text-3xl sm:text-5xl font-black leading-[1.15] tracking-tight">
+            <h2 className="text-3xl sm:text-5xl font-black leading-[1.15]">
               شراكات تقنية تحمي <span className="text-[#e11d35]">استقرار وأمان</span> موقعك
             </h2>
             <p className="text-zinc-300 mt-4 text-base sm:text-lg leading-relaxed">

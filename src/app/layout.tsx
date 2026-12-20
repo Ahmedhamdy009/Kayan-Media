@@ -54,8 +54,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/projects/snoodhotels.webp",
-        width: 1200,
-        height: 557,
+        width: 1280,
+        height: 584,
         alt: "كيان ميديا — تصميم مواقع ومتاجر إلكترونية وسيو منذ 2008",
       },
     ],

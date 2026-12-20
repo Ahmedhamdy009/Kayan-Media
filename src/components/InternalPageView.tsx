@@ -73,7 +73,7 @@ export default function InternalPageView({
         breadcrumbLabel={pageKind === "about" ? "من نحن" : title}
         subtitle={
           pageKind === "about"
-            ? "نهتم بتغيير مفهوم تصميم المواقع وبرمجتها من خلال حلول احترافية وتقنيات حديثة ودعم فني حقيقي منذ عام 2008."
+            ? "نهتم بتغيير مفهوم تصميم المواقع وبرمجتها من خلال حلول احترافية وتقنيات حديثة، مع دعم فني حقيقي منذ عام 2008."
             : heroSubtitle
         }
         whatsappContext={title}

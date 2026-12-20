@@ -102,7 +102,7 @@ export default function HeroShowcaseV2() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="text-3xl sm:text-5xl xl:text-[50px] font-black leading-[1.3] tracking-tight text-white text-balance"
+              className="text-3xl sm:text-5xl xl:text-[50px] font-black leading-[1.3] text-white text-balance"
             >
               <span className="block">أفضل شركة تصميم مواقع{" "}</span>
               <span className="block mt-1">

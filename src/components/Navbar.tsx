@@ -143,8 +143,8 @@ export default function Navbar() {
             />
           </div>
           <div className="hidden xl:flex flex-col leading-none border-r border-white/15 pr-3">
-            <span className="text-white font-black text-base tracking-tight">كيان ميديا</span>
-            <span className="text-[10px] text-[#ff8a98] font-bold mt-0.5">
+            <span className="text-white font-black text-base">كيان ميديا</span>
+            <span className="text-[11px] text-[#ff8a98] font-bold mt-1">
               حلول رقمية متكاملة
             </span>
           </div>

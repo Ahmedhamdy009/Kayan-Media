@@ -70,16 +70,6 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: "/عن-كيان-ميديا/",
-        destination: "/تصميم-مواقع-انترنت/",
-        permanent: true,
-      },
-      {
-        source: "/about-us/",
-        destination: "/تصميم-مواقع-انترنت/",
-        permanent: true,
-      },
-      {
         source: "/introducing-the-new-product/",
         destination: "/المقالات/",
         permanent: true,
