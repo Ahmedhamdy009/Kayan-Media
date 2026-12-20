@@ -55,7 +55,7 @@ const CORE_ROUTE_MAP: Record<string, RouteMeta> = {
     pageKind: "about",
   },
   "خدماتنا": {
-    title: "خدماتنا",
+    title: "خدمات كيان ميديا المتكاملة",
     pageKind: "services-hub",
   },
   "our-services-2": {

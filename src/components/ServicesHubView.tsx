@@ -195,7 +195,10 @@ export default function ServicesHubView() {
                               {String(idx + 1).padStart(2, "0")} • {srv.enTag}
                             </span>
                             <h3 className="text-xl sm:text-2xl font-extrabold text-[#070708] mt-0.5">
-                              <Link href={srv.href} className="hover:text-[#b51226] transition-colors">
+                              <Link
+                                href={srv.href}
+                                className="hover:text-[#b51226] transition-colors inline-block py-1"
+                              >
                                 {srv.title}
                               </Link>
                             </h3>
@@ -224,7 +227,7 @@ export default function ServicesHubView() {
                   <div className="px-6 sm:px-7 py-4 bg-white/80 border-t border-black/8 flex flex-wrap items-center justify-between gap-3">
                     <Link
                       href={srv.href}
-                      className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#070708] hover:text-[#b51226] transition-colors min-h-[40px] py-1"
+                      className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#070708] hover:text-[#b51226] transition-colors min-h-[44px] py-2"
                     >
                       <span>استعرض الخدمة</span>
                       <ArrowLeft className="w-4 h-4 text-[#e11d35]" />
@@ -237,14 +240,14 @@ export default function ServicesHubView() {
                           )}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-xs font-bold px-3 py-2 rounded-lg border border-black/15 hover:border-[#007a52] text-[#070708] hover:text-[#007a52] transition-colors min-h-[40px] inline-flex items-center"
+                          className="text-xs font-bold px-3.5 py-2.5 rounded-lg border border-black/15 hover:border-[#007a52] text-[#070708] hover:text-[#007a52] transition-colors min-h-[44px] inline-flex items-center"
                         >
                           تحليل موقعك مجاناً
                         </a>
                       )}
                       <Link
                         href="/طلب-عرض-سعر/"
-                        className="text-xs font-bold px-4 py-2 rounded-lg bg-[#e11d35] hover:bg-[#be1227] text-white transition-colors min-h-[40px] inline-flex items-center"
+                        className="text-xs font-bold px-4 py-2.5 rounded-lg bg-[#e11d35] hover:bg-[#be1227] text-white transition-colors min-h-[44px] inline-flex items-center"
                       >
                         اطلب عرض سعر
                       </Link>
@@ -352,18 +355,18 @@ export default function ServicesHubView() {
           </div>
 
           <div className="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-black/10 space-y-4">
-            <h3 className="text-lg font-black text-[#070708]">
+            <h2 className="text-xl font-black text-[#070708]">
               خطوات العمل المختصرة في كل مشروع
-            </h3>
+            </h2>
             <ol className="divide-y divide-black/8">
               {METHODOLOGY_STEPS.map((st) => (
-                <li key={st.step} className="py-3 flex items-start gap-3.5">
+                <li key={st.step} className="py-3.5 flex items-start gap-3.5">
                   <span className="font-mono text-base font-black text-[#b51226] shrink-0 mt-0.5">
                     {st.step}
                   </span>
                   <div className="min-w-0">
                     <p className="text-sm font-extrabold text-[#070708]">{st.title}</p>
-                    <p className="text-xs text-zinc-600 mt-0.5 line-clamp-2">{st.desc}</p>
+                    <p className="text-[13px] text-zinc-700 leading-relaxed mt-1">{st.desc}</p>
                   </div>
                 </li>
               ))}
