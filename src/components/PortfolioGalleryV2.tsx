@@ -54,7 +54,6 @@ const SHOWCASE_PROJECTS: CuratedProject[] = [
     market: "السعودية",
     scope: "منصة ضيافة وفنادق فاخرة + تهيئة SEO",
     highlight: "واجهة راقية لعرض الفروع والأجنحة وحجوزات مباشرة",
-    featured: true,
   },
   {
     id: "elmishkah",
@@ -67,7 +66,6 @@ const SHOWCASE_PROJECTS: CuratedProject[] = [
     market: "مصر",
     scope: "متجر إلكتروني متكامل وهوية عرض منتجات",
     highlight: "تصنيف ذكي للمنتجات وتجربة شراء سريعة عبر الجوال",
-    featured: true,
   },
   {
     id: "alfanar",
@@ -80,7 +78,6 @@ const SHOWCASE_PROJECTS: CuratedProject[] = [
     market: "مصر",
     scope: "بوابة جامعية متكاملة وإدارة برامج تعليمية",
     highlight: "هيكلة أكاديمية واضحة لتسجيل الطلاب واستعراض الكليات",
-    featured: true,
   },
   {
     id: "london-academy",
@@ -93,7 +90,6 @@ const SHOWCASE_PROJECTS: CuratedProject[] = [
     market: "دولي",
     scope: "منصة تدريب دولية وحجز دورات — المملكة المتحدة",
     highlight: "تصميم مؤسسي عالمي يخدم طلاب أوروبا والشرق الأوسط",
-    featured: true,
   },
   {
     id: "3omrtk",
@@ -119,7 +115,6 @@ const SHOWCASE_PROJECTS: CuratedProject[] = [
     market: "مصر",
     scope: "متجر ومنصة منتجات صوتية متخصصة",
     highlight: "سرعة تصفح عالية وتصنيفات تقنية واضحة للعملاء",
-    featured: true,
   },
   {
     id: "almays",
@@ -144,6 +139,7 @@ const SHOWCASE_PROJECTS: CuratedProject[] = [
     market: "السعودية",
     scope: "موقع شركة مقاولات وهندسة معمارية",
     highlight: "عرض المشاريع المنفذة وطلب عروض الأسعار بوضوح",
+    featured: true,
   },
   {
     id: "ips-eg",
@@ -156,6 +152,7 @@ const SHOWCASE_PROJECTS: CuratedProject[] = [
     market: "مصر",
     scope: "بوابة مؤسسية لقطاع البترول والطاقة",
     highlight: "مظهر دولي رصين يعكس معايير السلامة والكفاءة",
+    featured: true,
   },
   {
     id: "elzaharna",
@@ -168,6 +165,7 @@ const SHOWCASE_PROJECTS: CuratedProject[] = [
     market: "مصر",
     scope: "موقع مجموعة شركات متعددة الأنشطة",
     highlight: "توحيد هوية المجموعة وشركاتها التابعة في منصة واحدة",
+    featured: true,
   },
   {
     id: "enfil-hotel",
@@ -192,6 +190,7 @@ const SHOWCASE_PROJECTS: CuratedProject[] = [
     market: "السعودية",
     scope: "موقع سلسلة فنادق وإدارة حجوزات",
     highlight: "تصفح مريح للغرف والخدمات وزيادة الحجز المباشر",
+    featured: true,
   },
   {
     id: "newlevel-hotels",
@@ -216,6 +215,7 @@ const SHOWCASE_PROJECTS: CuratedProject[] = [
     market: "مصر",
     scope: "متجر إلكتروني لمنتجات العناية والتجميل",
     highlight: "تصميم جذاب يبرز العروض ويسرّع إتمام الطلب",
+    featured: true,
   },
   {
     id: "alcoarabia",
@@ -737,6 +737,15 @@ const CATEGORIES = [
 
 const MARKETS = ["الكل", "مصر", "السعودية", "دولي"] as const;
 
+// IDs showcased inside the top Hero rotating browser so Spotlight & initial grid show FRESH projects first
+const HERO_PROJECT_IDS = new Set([
+  "snoodhotels",
+  "almays",
+  "elmishkah",
+  "audiomisr",
+  "london-academy",
+]);
+
 export default function PortfolioGalleryV2() {
   const featuredList = useMemo(
     () => SHOWCASE_PROJECTS.filter((p) => p.featured),
@@ -749,7 +758,9 @@ export default function PortfolioGalleryV2() {
   const [viewMode, setViewMode] = useState<"grid" | "index">("grid");
   const [visibleCount, setVisibleCount] = useState(12);
   const [hoverIndexProj, setHoverIndexProj] = useState<CuratedProject | null>(
-    SHOWCASE_PROJECTS[0]
+    () =>
+      SHOWCASE_PROJECTS.find((p) => !HERO_PROJECT_IDS.has(p.id) && !p.featured) ||
+      SHOWCASE_PROJECTS[0]
   );
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const [lightboxMode, setLightboxMode] = useState<"desktop" | "scroll">("desktop");
@@ -770,7 +781,7 @@ export default function PortfolioGalleryV2() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return SHOWCASE_PROJECTS.filter((p) => {
+    const list = SHOWCASE_PROJECTS.filter((p) => {
       if (category !== "الكل" && p.category !== category) return false;
       if (market !== "الكل" && p.market !== market) return false;
       if (q) {
@@ -783,6 +794,13 @@ export default function PortfolioGalleryV2() {
       }
       return true;
     });
+    // In default unfiltered view, surface fresh projects BEFORE Hero/Spotlight repeats so all 23 visible projects feel distinct
+    if (category === "الكل" && market === "الكل" && !q) {
+      const fresh = list.filter((p) => !HERO_PROJECT_IDS.has(p.id) && !p.featured);
+      const showcased = list.filter((p) => HERO_PROJECT_IDS.has(p.id) || p.featured);
+      return [...fresh, ...showcased];
+    }
+    return list;
   }, [category, market, query]);
 
   const displayed = filtered.slice(0, visibleCount);

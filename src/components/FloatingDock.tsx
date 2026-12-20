@@ -8,27 +8,19 @@ import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 export default function FloatingDock() {
   return (
     <>
-      {/* Sleek compact desktop floating Call + WhatsApp stack (bottom-left, zero footer overlap) */}
-      <div className="hidden lg:flex fixed left-5 bottom-6 z-40 flex-col gap-2.5">
+      {/* Single clean desktop floating WhatsApp button (Phone is permanently pinned in header) */}
+      <div className="hidden lg:flex fixed left-5 bottom-6 z-40">
         <a
           href={`https://wa.me/${KAYAN_BRAND.whatsapp}?text=${encodeURIComponent(
             "مرحباً كيان ميديا، أرغب في الاستفسار عن تصميم موقع أو خدمة لمشروعي."
           )}`}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="راسلنا واتساب"
-          title="راسلنا واتساب"
-          className="w-12 h-12 rounded-full bg-[#007a52] hover:bg-[#006342] text-white shadow-[0_10px_28px_-6px_rgba(0,122,82,0.6)] border border-white/15 flex items-center justify-center transition-all hover:scale-105"
+          aria-label="تواصل معنا عبر واتساب"
+          title="تواصل معنا عبر واتساب"
+          className="w-14 h-14 rounded-full bg-[#007a52] hover:bg-[#006342] text-white shadow-[0_12px_30px_-6px_rgba(0,122,82,0.65)] border border-white/15 flex items-center justify-center transition-all hover:scale-105"
         >
-          <WhatsAppIcon className="w-5 h-5" />
-        </a>
-        <a
-          href={`tel:${KAYAN_BRAND.phone}`}
-          aria-label="اتصل الآن"
-          title={`اتصل: ${KAYAN_BRAND.phone}`}
-          className="w-12 h-12 rounded-full bg-[#e11d35] hover:bg-[#be1227] text-white shadow-[0_10px_28px_-6px_rgba(225,29,53,0.65)] border border-white/15 flex items-center justify-center transition-all hover:scale-105"
-        >
-          <Phone className="w-5 h-5" />
+          <WhatsAppIcon className="w-6 h-6" />
         </a>
       </div>
 

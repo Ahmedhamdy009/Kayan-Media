@@ -10,6 +10,7 @@ export const KAYAN_BRAND = {
   emailPrimary: "info@kayanmedia.com",
   emailSupport: "support@kayanmedia.com",
   logoUrl: "/images/kayan-logo.webp",
+  logoDarkUrl: "/images/kayan-logo-dark.webp",
   faviconUrl:
     "/images/wp/cropped-kayan_media_logo-removebg-previe-24ffdcc5.webp",
   social: [

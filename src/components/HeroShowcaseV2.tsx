@@ -70,7 +70,7 @@ export default function HeroShowcaseV2() {
 
   return (
     <section
-      className="relative w-full min-h-[calc(100vh-96px)] flex flex-col justify-between bg-editorial-dark bg-[#070708] bg-fine-noise text-white overflow-hidden"
+      className="relative w-full min-h-[calc(100vh-108px)] flex flex-col justify-between bg-editorial-dark bg-[#070708] bg-fine-noise text-white overflow-hidden"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -80,10 +80,10 @@ export default function HeroShowcaseV2() {
       <div className="absolute top-0 right-[10%] w-px h-full bg-gradient-to-b from-white/10 via-white/[0.02] to-transparent pointer-events-none hidden lg:block" />
       <div className="absolute top-0 left-[6%] w-px h-full bg-gradient-to-b from-[#e11d35]/30 via-transparent to-transparent pointer-events-none hidden lg:block" />
 
-      <div className="w-full max-w-[1640px] mx-auto px-5 sm:px-8 lg:px-14 xl:px-20 pt-10 pb-10 lg:pt-14 lg:pb-12 relative z-10 flex-1 flex items-center">
-        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-14 items-center">
+      <div className="w-full max-w-[1640px] mx-auto px-5 sm:px-8 lg:px-14 xl:px-20 pt-6 pb-8 lg:pt-8 lg:pb-10 relative z-10 flex-1 flex items-start lg:items-center">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-14 items-center">
           {/* Editorial Copy */}
-          <div className="lg:col-span-6 space-y-6">
+          <div className="lg:col-span-6 space-y-5">
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -122,28 +122,28 @@ export default function HeroShowcaseV2() {
               ومواقع ومتاجر إلكترونية سريعة وتطوير تطبيقات وخطط سيو متقدمة منذ عام 2008.
             </motion.p>
 
-            {/* Clear Visual Market Badges */}
-            <motion.div
+            {/* Quiet single-line market presence indicator */}
+            <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.18 }}
-              className="flex flex-wrap items-center gap-2"
+              className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm font-semibold text-zinc-300"
             >
-              {[
-                { label: "مصر", note: "فرعان بالقاهرة" },
-                { label: "السعودية", note: "مشاريع وعملاء" },
-                { label: "الوطن العربي", note: "خدمات متكاملة" },
-              ].map((mkt) => (
-                <span
-                  key={mkt.label}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.06] border border-white/15 text-xs font-bold text-white"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#e11d35]" />
-                  <span>{mkt.label}</span>
-                  <span className="text-zinc-400 font-medium hidden sm:inline">• {mkt.note}</span>
-                </span>
-              ))}
-            </motion.div>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#e11d35]" />
+                مصر
+              </span>
+              <span className="text-white/25">•</span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#e11d35]" />
+                السعودية
+              </span>
+              <span className="text-white/25">•</span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#e11d35]" />
+                الوطن العربي
+              </span>
+            </motion.p>
 
             {/* Disciplined CTA Hierarchy: 1 Dominant Primary + Calm Secondary Links */}
             <motion.div
@@ -172,7 +172,7 @@ export default function HeroShowcaseV2() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-0.5 text-xs sm:text-sm text-zinc-300"
+              className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-zinc-300"
             >
               <a
                 href={`https://wa.me/${KAYAN_BRAND.whatsapp}?text=${encodeURIComponent(
@@ -185,9 +185,9 @@ export default function HeroShowcaseV2() {
                 <WhatsAppIcon className="w-4 h-4" />
                 <span>واتساب مباشر</span>
               </a>
-              <span className="text-white/20">•</span>
+              <span className="text-white/25">•</span>
               <span className="inline-flex items-center gap-1.5 text-zinc-200 font-medium">
-                <CheckCircle2 className="w-4 h-4 text-[#e11d35]" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#e11d35]" />
                 اطلب تحليل موقعك مجاناً
               </span>
             </motion.div>

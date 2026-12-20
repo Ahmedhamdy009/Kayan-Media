@@ -13,9 +13,9 @@ export default function Footer() {
           <div className="lg:col-span-4 space-y-5">
             <Link href="/" className="inline-flex items-center gap-3">
               <img
-                src={KAYAN_BRAND.logoUrl}
+                src={KAYAN_BRAND.logoDarkUrl}
                 alt={KAYAN_BRAND.name}
-                className="h-11 w-auto object-contain brightness-0 invert"
+                className="h-14 w-auto object-contain"
               />
             </Link>
             <p className="text-sm text-zinc-400 leading-relaxed max-w-sm">

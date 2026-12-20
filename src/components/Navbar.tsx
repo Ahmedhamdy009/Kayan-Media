@@ -124,14 +124,14 @@ export default function Navbar() {
       </div>
 
       {/* Main Navigation Row */}
-      <div className="max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-14 xl:px-20 h-[64px] flex items-center justify-between gap-4 relative">
-        {/* Brand Mark — executive crisp lockup without bloating mobile height */}
+      <div className="max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-14 xl:px-20 h-[72px] lg:h-[76px] flex items-center justify-between gap-4 relative">
+        {/* Brand Mark — full-color red K mark + crisp white wordmark */}
         <Link href="/" className="flex items-center gap-3 shrink-0 group">
-          <div className="h-11 lg:h-[52px] flex items-center">
+          <div className="h-12 lg:h-[60px] flex items-center">
             <img
-              src={KAYAN_BRAND.logoUrl}
+              src={KAYAN_BRAND.logoDarkUrl}
               alt={KAYAN_BRAND.name}
-              className="h-10 lg:h-[50px] w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105"
+              className="h-11 lg:h-[58px] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
           </div>
           <div className="hidden xl:flex flex-col leading-none border-r border-white/15 pr-3">
@@ -186,7 +186,7 @@ export default function Navbar() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 8 }}
                       transition={{ duration: 0.2 }}
-                      className="fixed left-1/2 -translate-x-1/2 top-[96px] w-[min(1120px,calc(100vw-2rem))] pt-2 z-50"
+                      className="fixed left-1/2 -translate-x-1/2 top-[108px] w-[min(1120px,calc(100vw-2rem))] pt-2 z-50"
                     >
                       <div className="bg-[#0d0d11]/98 backdrop-blur-2xl border border-white/12 rounded-2xl shadow-[0_32px_90px_-15px_rgba(0,0,0,0.9)] overflow-hidden grid grid-cols-12">
                         {/* Column 1: Development & Systems */}

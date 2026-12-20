@@ -157,7 +157,7 @@ export default function InfrastructureSectionV4() {
     >
       <div className="absolute -top-32 right-1/4 w-[480px] h-[480px] rounded-full bg-[#e11d35]/10 blur-[150px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 space-y-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 space-y-8">
         {/* Header (clean, honest, zero fake telemetry!) */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl">
@@ -214,36 +214,36 @@ export default function InfrastructureSectionV4() {
           })}
         </div>
 
-        {/* 2. Official Hosting & CMS Partners (Pure White PNGs on Dark Glass Tiles) */}
-        <div className="space-y-5 marquee-pause">
-          <div className="flex items-center justify-between border-b border-white/10 pb-3">
-            <h3 className="text-base sm:text-lg font-extrabold text-white">
+        {/* 2. Official Hosting & CMS Partners (Compact strip) */}
+        <div className="space-y-3 marquee-pause">
+          <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
+            <h3 className="text-base font-extrabold text-white">
               منصات الاستضافة وإدارة المواقع المعتمدة
             </h3>
             <span className="text-xs font-bold text-zinc-400">منصات معتمدة</span>
           </div>
 
           <div className="overflow-hidden py-1 marquee-fade">
-            <div className="animate-marquee-slow items-center gap-5 px-2">
+            <div className="animate-marquee-slow items-center gap-3.5 px-2">
               {[...TECH_PARTNERS, ...TECH_PARTNERS, ...TECH_PARTNERS].map((tp, i) => (
                 <div
                   key={`${tp.name}-${i}`}
                   aria-hidden={i >= TECH_PARTNERS.length ? true : undefined}
-                  className="shrink-0 w-68 rounded-2xl bg-gradient-to-br from-[#191922] to-[#111116] border border-white/12 hover:border-[#e11d35]/60 px-6 py-5 flex flex-col items-center justify-center gap-3 text-center transition-all"
+                  className="shrink-0 w-52 rounded-xl bg-gradient-to-br from-[#191922] to-[#111116] border border-white/12 hover:border-[#e11d35]/60 px-4 py-3 flex flex-col items-center justify-center gap-2 text-center transition-all"
                 >
-                  <div className="h-9 w-full flex items-center justify-center">
+                  <div className="h-7 w-full flex items-center justify-center">
                     <img
                       src={tp.img}
                       alt={tp.name}
                       loading="lazy"
-                      className="max-h-8 max-w-[170px] object-contain opacity-95"
+                      className="max-h-7 max-w-[140px] object-contain opacity-95"
                     />
                   </div>
-                  <div className="pt-2 border-t border-white/10 w-full flex items-center justify-between text-[11px]">
-                    <span className="font-bold text-zinc-300">
+                  <div className="pt-1.5 border-t border-white/10 w-full flex items-center justify-between text-[10px]">
+                    <span className="font-bold text-zinc-300 truncate">
                       {TECH_ROLES[tp.name] || "شريك تقني"}
                     </span>
-                    <span className="text-[#ff8a98] font-bold">متاح</span>
+                    <span className="text-[#ff8a98] font-bold shrink-0">متاح</span>
                   </div>
                 </div>
               ))}
@@ -251,30 +251,30 @@ export default function InfrastructureSectionV4() {
           </div>
         </div>
 
-        {/* 3. Disciplined Red/Black/White Payment Gateways (Zero rainbow gradients!) */}
-        <div className="space-y-5">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-4">
+        {/* 3. Disciplined Red/Black/White Payment Gateways (Compact crisp tiles) */}
+        <div className="space-y-3.5">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-white/10 pb-3">
             <div className="flex items-center gap-3">
-              <span className="w-10 h-10 rounded-xl bg-[#e11d35]/15 border border-[#e11d35]/30 flex items-center justify-center shrink-0">
-                <CreditCard className="w-5 h-5 text-[#e11d35]" />
+              <span className="w-9 h-9 rounded-xl bg-[#e11d35]/15 border border-[#e11d35]/30 flex items-center justify-center shrink-0">
+                <CreditCard className="w-4 h-4 text-[#e11d35]" />
               </span>
               <div>
-                <h3 className="text-lg font-extrabold text-white">
+                <h3 className="text-base font-extrabold text-white">
                   بوابات الدفع الإلكتروني والتقسيط الجاهزة للربط
                 </h3>
-                <p className="text-xs text-zinc-400 mt-0.5">
+                <p className="text-[11px] text-zinc-400 mt-0.5">
                   تكامل مباشر ومختبر مع أشهر بوابات التحصيل في مصر والسعودية والعالم
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-1.5 bg-white/[0.04] p-1 rounded-xl border border-white/10">
+            <div className="flex flex-wrap gap-1 bg-white/[0.04] p-1 rounded-xl border border-white/10">
               {GW_TABS.map((tab) => (
                 <button
                   key={tab}
                   type="button"
                   onClick={() => setGwTab(tab)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
                     gwTab === tab
                       ? "bg-[#e11d35] text-white"
                       : "text-zinc-300 hover:text-white"
@@ -286,29 +286,19 @@ export default function InfrastructureSectionV4() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
             {visibleGateways.map((gw) => (
               <div
                 key={gw.id}
-                className="group rounded-2xl bg-white text-[#070708] border border-white/20 hover:border-[#e11d35] p-5 flex flex-col justify-between gap-3.5 transition-all hover:-translate-y-0.5 shadow-sm"
+                className="group rounded-xl bg-white text-[#070708] border border-white/20 hover:border-[#e11d35] p-3.5 flex flex-col justify-between gap-2 transition-all hover:-translate-y-0.5 shadow-sm"
               >
-                <div className="flex items-center justify-between gap-2 min-h-[30px]">
-                  <PaymentLogoMark name={gw.name} size="lg" />
-                  <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#f6f6f8] border border-black/10 text-zinc-700 shrink-0">
+                <div className="flex items-center justify-between gap-2 min-h-[26px]">
+                  <PaymentLogoMark name={gw.name} size="sm" />
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#f6f6f8] border border-black/10 text-zinc-700 shrink-0 hidden sm:inline-block">
                     {gw.market}
                   </span>
                 </div>
-                <p className="text-xs text-zinc-600 font-medium">{gw.type}</p>
-                <div className="pt-2.5 border-t border-black/8 flex flex-wrap gap-1.5">
-                  {gw.methods.map((m) => (
-                    <span
-                      key={m}
-                      className="px-2 py-0.5 rounded bg-[#070708]/[0.05] text-[10px] font-bold text-[#070708]"
-                    >
-                      {m}
-                    </span>
-                  ))}
-                </div>
+                <p className="text-[11px] text-zinc-600 font-medium truncate">{gw.type}</p>
               </div>
             ))}
           </div>
