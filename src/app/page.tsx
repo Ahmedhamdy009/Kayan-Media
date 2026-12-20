@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, Phone, ArrowUpLeft } from "lucide-react";
 import { KAYAN_BRAND, PARTNER_LOGOS } from "@/data/kayan-data";
+import { getImgDims } from "@/data/image-dims";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import seoRoutes from "@/data/kayan-seo-routes.json";
 import featuredPostsData from "@/data/featured-posts.json";
@@ -88,6 +89,7 @@ export default function HomePage() {
                 return (
                   <div
                     key={`a-${idx}`}
+                    aria-hidden={idx >= logoRowA.length ? true : undefined}
                     className={`h-20 w-44 px-4 rounded-xl border flex items-center justify-center shrink-0 transition-all duration-300 ${
                       darkTile
                         ? "bg-[#111116] border-white/10 hover:border-[#e11d35]/60"
@@ -96,6 +98,8 @@ export default function HomePage() {
                   >
                     <img
                       src={logo}
+                      width={getImgDims(logo).width}
+                      height={getImgDims(logo).height}
                       alt="شريك نجاح كيان ميديا"
                       className="max-h-12 max-w-[136px] object-contain"
                       loading="lazy"
@@ -113,6 +117,7 @@ export default function HomePage() {
                 return (
                   <div
                     key={`b-${idx}`}
+                    aria-hidden={idx >= logoRowB.length ? true : undefined}
                     className={`h-20 w-44 px-4 rounded-xl border flex items-center justify-center shrink-0 transition-all duration-300 ${
                       darkTile
                         ? "bg-[#111116] border-white/10 hover:border-[#e11d35]/60"
@@ -121,6 +126,8 @@ export default function HomePage() {
                   >
                     <img
                       src={logo}
+                      width={getImgDims(logo).width}
+                      height={getImgDims(logo).height}
                       alt="شريك نجاح كيان ميديا"
                       className="max-h-12 max-w-[136px] object-contain"
                       loading="lazy"
@@ -158,7 +165,7 @@ export default function HomePage() {
       <section className="py-14 sm:py-16 bg-[#f6f6f8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-5">
-            <p className="text-xs font-extrabold text-[#b51226] tracking-wider flex items-center gap-2">
+            <p className="text-xs font-extrabold text-[#b51226] flex items-center gap-2">
               <span className="w-8 h-[2px] bg-[#b51226]" />
               الأسئلة الشائعة
             </p>
@@ -223,6 +230,8 @@ export default function HomePage() {
                   {post.image && (
                     <img
                       src={post.image}
+                      width={getImgDims(post.image).width}
+                      height={getImgDims(post.image).height}
                       alt={post.title}
                       loading="lazy"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

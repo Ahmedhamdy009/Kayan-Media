@@ -13,6 +13,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { KAYAN_BRAND } from "@/data/kayan-data";
+import { getImgDims, getSrcSet } from "@/data/image-dims";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 const INDUSTRIES = [
@@ -98,7 +99,7 @@ export default function IndustriesSectionV2() {
     <section className="py-14 sm:py-16 bg-[#f6f6f8] border-y border-black/8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="max-w-3xl mb-7">
-          <p className="text-xs font-extrabold text-[#b51226] tracking-wider flex items-center gap-2 mb-2.5">
+          <p className="text-xs font-extrabold text-[#b51226] flex items-center gap-2 mb-2.5">
             <span className="w-8 h-[2px] bg-[#b51226]" />
             حلول مفصّلة حسب قطاع عملك
           </p>
@@ -201,6 +202,11 @@ export default function IndustriesSectionV2() {
                   <div className="aspect-[16/9] bg-[#0b0b0f] overflow-hidden flex items-center justify-center">
                     <img
                       src={current.clientImage}
+                      srcSet={getSrcSet(current.clientImage)}
+                      sizes="(max-width: 1024px) 100vw, 560px"
+                      width={getImgDims(current.clientImage).width}
+                      height={getImgDims(current.clientImage).height}
+                      loading="lazy"
                       alt={current.client}
                       className="w-full h-full object-contain bg-[#0b0b0f]"
                     />

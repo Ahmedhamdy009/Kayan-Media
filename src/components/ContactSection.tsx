@@ -93,7 +93,7 @@ export default function ContactSection() {
           {/* Info column */}
           <div className="lg:col-span-5 space-y-7">
             <div>
-              <span className="inline-flex items-center gap-2 text-xs font-extrabold text-[#ff6b7d] tracking-wider mb-3">
+              <span className="inline-flex items-center gap-2 text-xs font-extrabold text-[#ff6b7d] mb-3">
                 <span className="w-6 h-[2px] bg-[#e11d35]" />
                 تواصل معنا الآن
               </span>

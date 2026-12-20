@@ -2,10 +2,7 @@ import Link from "next/link";
 import {
   ArrowLeft,
   Phone,
-  MessageCircle,
   CheckCircle2,
-  ChevronLeft,
-  Home,
   BookOpen,
   Briefcase,
   Layers,
@@ -14,13 +11,14 @@ import {
 import {
   KAYAN_BRAND,
   KAYAN_SERVICES,
-  KAYAN_STATS,
-  CORE_VALUES,
   METHODOLOGY_STEPS,
   ServiceItem,
 } from "@/data/kayan-data";
 import seoRoutes from "@/data/kayan-seo-routes.json";
 import portfolioMedia from "@/data/portfolio-media.json";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import InternalHero from "@/components/InternalHero";
+import AboutPageView from "@/components/AboutPageView";
 import ContactSection from "@/components/ContactSection";
 import QuoteBuilder from "@/components/QuoteBuilder";
 import FaqAccordion from "@/components/FaqAccordion";
@@ -51,7 +49,7 @@ export default function InternalPageView({
     : wpExcerpt && wpExcerpt.length > 20
     ? wpExcerpt.slice(0, 220)
     : pageKind === "about"
-    ? "نعمل منذ عام 2008 على تقديم حلول رقمية متكاملة للشركات والمؤسسات في مصر والسعودية، بهوية احترافية ودعم مستمر ونتائج ملموسة."
+    ? "نعمل على تقديم حلول رقمية متكاملة في تصميم المواقع والتطبيقات وتحسين محركات البحث للشركات والمؤسسات في مصر والسعودية منذ 2008."
     : pageKind === "services-hub"
     ? "استعرض خدمات كيان ميديا المتكاملة في تصميم المواقع والمتاجر والتطبيقات وتحسين محركات البحث والتسويق والأنظمة المؤسسية."
     : pageKind === "portfolio-hub"
@@ -70,57 +68,22 @@ export default function InternalPageView({
 
   return (
     <>
-      {/* Page Hero (compact on contact page to avoid duplicate CTAs) */}
-      <section className="bg-editorial-dark bg-[#070708] text-white pt-10 pb-12 sm:pt-14 sm:pb-16 border-b border-white/10 relative overflow-hidden">
-        <div className="absolute -top-24 left-1/4 w-[420px] h-[420px] rounded-full bg-[#e11d35]/12 blur-[120px] pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-          {/* Breadcrumb */}
-          <nav className="flex flex-wrap items-center gap-2 text-xs text-zinc-300 mb-5">
-            <Link href="/" className="hover:text-white inline-flex items-center gap-1">
-              <Home className="w-3.5 h-3.5" />
-              الرئيسية
-            </Link>
-            <ChevronLeft className="w-3.5 h-3.5 text-zinc-500" />
-            <span className="text-[#ff8a98] font-semibold">{title}</span>
-          </nav>
-
-          <div className="max-w-4xl space-y-4">
-            <h1 className="text-3xl sm:text-5xl font-black leading-tight tracking-tight text-white">
-              {title}
-            </h1>
-            <p className="text-zinc-200 text-base sm:text-lg leading-relaxed max-w-2xl">
-              {heroSubtitle}
-            </p>
-            {pageKind === "post" && readingMinutes > 0 && (
-              <p className="text-xs font-bold text-[#ff8a98]">
-                مدة القراءة التقديرية: {readingMinutes} دقيقة • {wpWordCount?.toLocaleString("en-US")} كلمة
-              </p>
-            )}
-            {pageKind !== "contact" && (
-              <div className="flex flex-wrap gap-3 pt-2">
-                <a
-                  href={`tel:${KAYAN_BRAND.phone}`}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#e11d35] hover:bg-[#be1227] text-white text-sm font-bold transition-colors"
-                >
-                  <Phone className="w-4 h-4" />
-                  اتصل الآن للاستشارة
-                </a>
-                <a
-                  href={`https://wa.me/${KAYAN_BRAND.whatsapp}?text=${encodeURIComponent(
-                    `مرحباً كيان ميديا، أستفسر بخصوص: ${title}`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#007a52] hover:bg-[#006342] text-white text-sm font-bold transition-colors"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  راسلنا عبر واتساب
-                </a>
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
+      <InternalHero
+        title={title}
+        breadcrumbLabel={pageKind === "about" ? "من نحن" : title}
+        subtitle={
+          pageKind === "about"
+            ? "نهتم بتغيير مفهوم تصميم المواقع وبرمجتها من خلال حلول احترافية وتقنيات حديثة ودعم فني حقيقي منذ عام 2008."
+            : heroSubtitle
+        }
+        whatsappContext={title}
+        showCtas={pageKind !== "contact"}
+        metaLine={
+          pageKind === "post" && readingMinutes > 0
+            ? `مدة القراءة التقديرية: ${readingMinutes} دقيقة • ${wpWordCount?.toLocaleString("en-US")} كلمة`
+            : undefined
+        }
+      />
 
       {/* Specialized Body per kind */}
       {pageKind === "service" && matchedService && (
@@ -188,7 +151,7 @@ export default function InternalPageView({
                   rel="noopener noreferrer"
                   className="w-full py-3.5 rounded-xl bg-[#007a52] hover:bg-[#006342] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
                 >
-                  <MessageCircle className="w-4 h-4" />
+                  <WhatsAppIcon className="w-4 h-4" />
                   أرسل سؤالك عبر واتساب
                 </a>
               </div>
@@ -241,30 +204,7 @@ export default function InternalPageView({
         </section>
       )}
 
-      {pageKind === "about" && (
-        <section className="py-16 sm:py-24 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-14">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              {KAYAN_STATS.map((s) => (
-                <div key={s.label} className="p-6 rounded-2xl bg-[#0a0a0b] text-white text-center">
-                  <div className="text-3xl font-black text-[#e11d35]" dir="ltr">
-                    {s.value}
-                  </div>
-                  <p className="text-xs text-zinc-300 mt-2">{s.label}</p>
-                </div>
-              ))}
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {CORE_VALUES.map((v) => (
-                <div key={v.title} className="p-7 rounded-3xl bg-[#f5f5f7] border border-zinc-200">
-                  <h2 className="text-2xl font-extrabold text-[#0a0a0b] mb-3">{v.title}</h2>
-                  <p className="text-sm text-zinc-600 leading-relaxed">{v.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      {pageKind === "about" && <AboutPageView />}
 
       {pageKind === "portfolio-hub" && (
         <>
@@ -454,7 +394,7 @@ export default function InternalPageView({
                     rel="noopener noreferrer"
                     className="px-5 py-3 rounded-xl bg-[#e11d35] hover:bg-[#be1227] text-white text-sm font-bold inline-flex items-center gap-2 transition-colors"
                   >
-                    <MessageCircle className="w-4 h-4" />
+                    <WhatsAppIcon className="w-4 h-4" />
                     تواصل عبر واتساب
                   </a>
                 </div>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Phone, Mail, MapPin, ArrowLeft, ShieldCheck } from "lucide-react";
 import { KAYAN_BRAND, KAYAN_SERVICES, PAYMENT_INTEGRATIONS } from "@/data/kayan-data";
+import { getImgDims } from "@/data/image-dims";
 import { PaymentLogoMark } from "@/components/PaymentLogos";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
@@ -14,6 +15,8 @@ export default function Footer() {
             <Link href="/" className="inline-flex items-center gap-3">
               <img
                 src={KAYAN_BRAND.logoDarkUrl}
+                width={getImgDims(KAYAN_BRAND.logoDarkUrl).width}
+                height={getImgDims(KAYAN_BRAND.logoDarkUrl).height}
                 alt={KAYAN_BRAND.name}
                 className="h-14 w-auto object-contain"
               />

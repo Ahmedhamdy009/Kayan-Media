@@ -13,6 +13,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "طلب-عرض-سعر",
   ];
 
+  const REDIRECTED_DUPLICATE_PAGES = new Set([
+    "عن-كيان-ميديا",
+    "about-us",
+  ]);
+
   const entries: MetadataRoute.Sitemap = [
     {
       url: `${base}/`,
@@ -26,12 +31,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),
-    ...seoRoutes.pages.map((p) => ({
-      url: `${base}/${p.path.split("/").map(encodeURIComponent).join("/")}/`,
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.85,
-    })),
+    ...seoRoutes.pages
+      .filter((p) => !REDIRECTED_DUPLICATE_PAGES.has(p.path))
+      .map((p) => ({
+        url: `${base}/${p.path.split("/").map(encodeURIComponent).join("/")}/`,
+        lastModified: now,
+        changeFrequency: "monthly" as const,
+        priority: 0.85,
+      })),
     ...seoRoutes.portfolio.map((p) => ({
       url: `${base}/${p.path.split("/").map(encodeURIComponent).join("/")}/`,
       lastModified: now,

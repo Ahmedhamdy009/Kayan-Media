@@ -190,13 +190,32 @@ export async function generateMetadata({
     return { title: "الصفحة غير موجودة" };
   }
 
+  const customDesc =
+    route.pageKind === "about"
+      ? "تعرّف على شركة كيان ميديا للحلول الرقمية وتصميم المواقع والتطبيقات وتحسين محركات البحث منذ 2008. أهدافنا، رسالتنا، شركاء النجاح، آراء العملاء، وفروع مدينة نصر والمعادي."
+      : route.matchedService?.shortDesc ||
+        `${route.title} — كيان ميديا للحلول الرقمية وتصميم المواقع وتحسين محركات البحث في مصر والسعودية منذ 2008.`;
+
+  const canonicalUrl = `${KAYAN_BRAND.domain}/${slugPath.split("/").map(encodeURIComponent).join("/")}/`;
+
   return {
     title: route.title,
-    description:
-      route.matchedService?.shortDesc ||
-      `${route.title} — كيان ميديا للحلول الرقمية وتصميم المواقع وتحسين محركات البحث في مصر والسعودية منذ 2008.`,
+    description: customDesc,
     alternates: {
-      canonical: `${KAYAN_BRAND.domain}/${slugPath.split("/").map(encodeURIComponent).join("/")}/`,
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      title: `${route.title} | كيان ميديا`,
+      description: customDesc,
+      url: canonicalUrl,
+      images: [
+        {
+          url: "/images/projects/snoodhotels.webp",
+          width: 1280,
+          height: 584,
+          alt: route.title,
+        },
+      ],
     },
   };
 }

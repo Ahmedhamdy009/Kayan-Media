@@ -59,6 +59,11 @@ export function middleware(req: NextRequest) {
   const segments = decoded.split("/").filter(Boolean);
 
   if (segments.length === 1) {
+    if (segments[0] === "عن-كيان-ميديا" || segments[0] === "about-us") {
+      const target = req.nextUrl.clone();
+      target.pathname = "/تصميم-مواقع-انترنت/";
+      return NextResponse.redirect(target, 301);
+    }
     if (segments[0] === "introducing-the-new-product") {
       const target = req.nextUrl.clone();
       target.pathname = "/المقالات/";

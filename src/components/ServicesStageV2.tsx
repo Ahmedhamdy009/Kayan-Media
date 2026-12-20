@@ -95,8 +95,8 @@ export default function ServicesStageV2() {
         {/* Section header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-black/10">
           <div className="max-w-2xl">
-            <p className="text-xs font-extrabold text-[#e11d35] tracking-wider flex items-center gap-2 mb-3">
-              <span className="w-8 h-[2px] bg-[#e11d35]" />
+            <p className="text-xs font-extrabold text-[#b51226] flex items-center gap-2 mb-3">
+              <span className="w-8 h-[2px] bg-[#b51226]" />
               قدراتنا وخدماتنا المتكاملة
             </p>
             <h2 className="text-3xl sm:text-5xl font-black text-[#070708] leading-[1.15] tracking-tight">
@@ -151,7 +151,7 @@ export default function ServicesStageV2() {
                         >
                           {srv.title}
                         </p>
-                        <p className="text-[11px] font-mono text-zinc-600 uppercase tracking-widest mt-0.5">
+                        <p className="text-xs font-semibold text-zinc-600 mt-0.5">
                           {srv.enTag}
                         </p>
                       </div>
@@ -194,7 +194,7 @@ export default function ServicesStageV2() {
                       <div className="w-14 h-14 rounded-2xl bg-[#e11d35] text-white flex items-center justify-center shadow-lg shadow-[#e11d35]/30">
                         <Icon className="w-7 h-7" />
                       </div>
-                      <span className="font-mono text-xs uppercase tracking-[0.22em] text-zinc-400 border border-white/10 px-3 py-1.5 rounded-full">
+                      <span className="text-xs font-bold text-zinc-300 border border-white/15 px-3.5 py-1.5 rounded-full">
                         {current.enTag}
                       </span>
                     </div>

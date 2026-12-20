@@ -202,7 +202,7 @@ export default function QuoteBuilder() {
             <div className="absolute top-0 inset-x-0 h-1.5 bg-[#e11d35]" />
             <div className="flex items-center justify-between mb-5">
               <div>
-                <p className="text-xs font-bold text-[#e11d35] uppercase tracking-wider">
+                <p className="text-xs font-bold text-[#b51226]">
                   ملخص الطلب الجاهز
                 </p>
                 <h3 className="text-xl font-extrabold mt-0.5">ابدأ المحادثة فوراً</h3>

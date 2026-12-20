@@ -12,6 +12,7 @@ import {
   Globe,
 } from "lucide-react";
 import { KAYAN_BRAND } from "@/data/kayan-data";
+import { getImgDims, getSrcSet } from "@/data/image-dims";
 import { AnimatedCounter } from "@/components/MotionPrimitives";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
@@ -250,6 +251,12 @@ export default function HeroShowcaseV2() {
                     <div className="relative aspect-[2.15/1] bg-[#0b0b0f] overflow-hidden">
                       <img
                         src={current.image}
+                        srcSet={getSrcSet(current.image)}
+                        sizes="(max-width: 1024px) 100vw, 680px"
+                        width={getImgDims(current.image).width}
+                        height={getImgDims(current.image).height}
+                        fetchPriority="high"
+                        decoding="async"
                         alt={current.title}
                         className="w-full h-full object-contain bg-[#0b0b0f]"
                       />

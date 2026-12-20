@@ -37,8 +37,8 @@ export default function ProcessTimelineV2() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Sticky Editorial Title + Project Assurance Card */}
           <div className="lg:col-span-4 lg:sticky lg:top-32 space-y-6">
-            <p className="text-xs font-extrabold text-[#e11d35] tracking-wider flex items-center gap-2">
-              <span className="w-8 h-[2px] bg-[#e11d35]" />
+            <p className="text-xs font-extrabold text-[#b51226] flex items-center gap-2">
+              <span className="w-8 h-[2px] bg-[#b51226]" />
               رحلة تنفيذ مشروعك
             </p>
             <h2 className="text-3xl sm:text-[42px] font-black text-[#070708] leading-[1.24]">

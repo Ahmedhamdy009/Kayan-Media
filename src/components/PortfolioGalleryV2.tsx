@@ -25,6 +25,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { KAYAN_BRAND } from "@/data/kayan-data";
+import { getImgDims, getSrcSet } from "@/data/image-dims";
 
 export interface CuratedProject {
   id: string;
@@ -884,7 +885,7 @@ export default function PortfolioGalleryV2() {
         {/* 1. Executive Header + Proof Metrics */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-white/10">
           <div className="max-w-2xl">
-            <p className="text-xs font-extrabold text-[#ff5c72] tracking-wider flex items-center gap-2 mb-3">
+            <p className="text-xs font-extrabold text-[#ff5c72] flex items-center gap-2 mb-3">
               <Sparkles className="w-4 h-4" />
               معرض الأعمال الحقيقي — بالصور والروابط المباشرة
             </p>
@@ -966,6 +967,10 @@ export default function PortfolioGalleryV2() {
                       <motion.img
                         key={spotlight.id}
                         src={spotlight.image}
+                        srcSet={getSrcSet(spotlight.image)}
+                        sizes="(max-width: 1024px) 100vw, 680px"
+                        width={getImgDims(spotlight.image).width}
+                        height={getImgDims(spotlight.image).height}
                         alt={spotlight.title}
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
@@ -1020,6 +1025,10 @@ export default function PortfolioGalleryV2() {
                     <div className="aspect-[16/10] bg-black overflow-hidden">
                       <img
                         src={f.image}
+                        srcSet={getSrcSet(f.image)}
+                        sizes="180px"
+                        width={getImgDims(f.image).width}
+                        height={getImgDims(f.image).height}
                         alt={f.title}
                         loading="lazy"
                         className="w-full h-full object-contain bg-[#0b0b0f]"
@@ -1307,6 +1316,10 @@ export default function PortfolioGalleryV2() {
                 >
                   <img
                     src={item.image}
+                    srcSet={getSrcSet(item.image)}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+                    width={getImgDims(item.image).width}
+                    height={getImgDims(item.image).height}
                     alt={item.title}
                     loading="lazy"
                     className="w-full h-full object-contain bg-[#0b0b0f] transition-transform duration-500 group-hover:scale-[1.03]"
@@ -1434,6 +1447,10 @@ export default function PortfolioGalleryV2() {
                   <div className="aspect-[16/10] bg-black overflow-hidden border-b border-white/10">
                     <img
                       src={hoverIndexProj.image}
+                      srcSet={getSrcSet(hoverIndexProj.image)}
+                      sizes="480px"
+                      width={getImgDims(hoverIndexProj.image).width}
+                      height={getImgDims(hoverIndexProj.image).height}
                       alt={hoverIndexProj.title}
                       className="w-full h-full object-contain bg-[#0b0b0f]"
                     />
@@ -1600,6 +1617,8 @@ export default function PortfolioGalleryV2() {
               <div className="flex-1 overflow-y-auto bg-black flex items-center justify-center">
                 <img
                   src={activeLightbox.image}
+                  width={getImgDims(activeLightbox.image).width}
+                  height={getImgDims(activeLightbox.image).height}
                   alt={activeLightbox.title}
                   className={
                     lightboxMode === "desktop"

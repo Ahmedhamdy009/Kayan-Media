@@ -21,6 +21,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { KAYAN_BRAND, KAYAN_SERVICES, MAIN_NAV } from "@/data/kayan-data";
+import { getImgDims, getSrcSet } from "@/data/image-dims";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 const SERVICE_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -135,6 +136,8 @@ export default function Navbar() {
           <div className="h-12 lg:h-[60px] flex items-center">
             <img
               src={KAYAN_BRAND.logoDarkUrl}
+              width={getImgDims(KAYAN_BRAND.logoDarkUrl).width}
+              height={getImgDims(KAYAN_BRAND.logoDarkUrl).height}
               alt={KAYAN_BRAND.name}
               className="h-11 lg:h-[58px] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
@@ -200,7 +203,7 @@ export default function Navbar() {
                         {/* Column 1: Development & Systems */}
                         <div className="col-span-4 p-5 border-l border-white/8">
                           <div className="flex items-center justify-between mb-3 px-2">
-                            <span className="text-[11px] font-extrabold text-[#ff6b7d] uppercase tracking-wider">
+                            <span className="text-[11px] font-extrabold text-[#ff6b7d]">
                               التطوير والبرمجة
                             </span>
                             <span className="text-[10px] font-mono text-zinc-500">04</span>
@@ -242,7 +245,7 @@ export default function Navbar() {
                         {/* Column 2: Growth & Infrastructure */}
                         <div className="col-span-4 p-5 border-l border-white/8">
                           <div className="flex items-center justify-between mb-3 px-2">
-                            <span className="text-[11px] font-extrabold text-[#ff6b7d] uppercase tracking-wider">
+                            <span className="text-[11px] font-extrabold text-[#ff6b7d]">
                               النمو والتسويق والهوية
                             </span>
                             <span className="text-[10px] font-mono text-zinc-500">04</span>
@@ -284,13 +287,18 @@ export default function Navbar() {
                         {/* Column 3: Live Spotlight Case Study */}
                         <div className="col-span-4 p-5 bg-gradient-to-b from-[#17171d] to-[#0b0b0e] flex flex-col justify-between">
                           <div>
-                            <span className="inline-flex items-center gap-1.5 text-[10px] font-bold text-[#ff6b7d] uppercase tracking-wider mb-3">
+                            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#ff6b7d] mb-3">
                               <Sparkles className="w-3 h-3" />
                               من سابقة أعمالنا الحية
                             </span>
                             <div className="rounded-xl overflow-hidden border border-white/10 mb-3 bg-black">
                               <img
                                 src="/images/projects/snoodhotels.webp"
+                                srcSet={getSrcSet("/images/projects/snoodhotels.webp")}
+                                sizes="340px"
+                                width={1280}
+                                height={584}
+                                loading="lazy"
                                 alt="شركة سنود الفندقية"
                                 className="w-full aspect-[2.1/1] object-contain bg-[#0b0b0f]"
                               />

@@ -16,6 +16,7 @@ import {
   Compass,
 } from "lucide-react";
 import { TESTIMONIALS, CORE_VALUES } from "@/data/kayan-data";
+import { getImgDims } from "@/data/image-dims";
 
 const AUTO_INTERVAL_MS = 4000;
 
@@ -40,6 +41,7 @@ export default function TestimonialsEditorialV2() {
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
   const [activeVideoId, setActiveVideoId] = useState<string | null>(null);
+  const videoDialogRef = useRef<HTMLDivElement | null>(null);
   const videoCloseRef = useRef<HTMLButtonElement | null>(null);
   const videoTriggerRef = useRef<HTMLElement | null>(null);
 
@@ -57,7 +59,25 @@ export default function TestimonialsEditorialV2() {
     document.body.style.overflow = "hidden";
     window.requestAnimationFrame(() => videoCloseRef.current?.focus());
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setActiveVideoId(null);
+      if (e.key === "Escape") {
+        setActiveVideoId(null);
+        return;
+      }
+      if (e.key === "Tab" && videoDialogRef.current) {
+        const focusables = videoDialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => {
@@ -91,7 +111,7 @@ export default function TestimonialsEditorialV2() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-4 space-y-5">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-extrabold text-[#b51226] tracking-wider flex items-center gap-2">
+              <p className="text-xs font-extrabold text-[#b51226] flex items-center gap-2">
                 <span className="w-8 h-[2px] bg-[#b51226]" />
                 شهادات عملائنا الحقيقية
               </p>
@@ -123,6 +143,9 @@ export default function TestimonialsEditorialV2() {
                   >
                     <img
                       src={t.image}
+                      width={getImgDims(t.image).width}
+                      height={getImgDims(t.image).height}
+                      loading="lazy"
                       alt={t.name}
                       className="w-11 h-11 rounded-full object-cover shrink-0 border-2 border-white/25"
                     />
@@ -198,6 +221,9 @@ export default function TestimonialsEditorialV2() {
                     <div className="flex items-center gap-3.5">
                       <img
                         src={current.image}
+                        width={getImgDims(current.image).width}
+                        height={getImgDims(current.image).height}
+                        loading="lazy"
                         alt={current.name}
                         className="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm"
                       />
@@ -220,7 +246,7 @@ export default function TestimonialsEditorialV2() {
         <div className="pt-14 border-t border-black/10 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-extrabold text-[#b51226] tracking-wider mb-2">
+              <p className="text-xs font-extrabold text-[#b51226] mb-2">
                 آراء حقيقية بالصوت والصورة
               </p>
               <h3 className="text-2xl sm:text-3xl font-black text-[#070708]">
@@ -253,6 +279,8 @@ export default function TestimonialsEditorialV2() {
                 <div className="relative aspect-[16/9] overflow-hidden">
                   <img
                     src={vid.thumb}
+                    width={480}
+                    height={360}
                     alt={vid.name}
                     loading="lazy"
                     className="w-full h-full object-cover opacity-85 group-hover:scale-105 group-hover:opacity-100 transition-all duration-500"
@@ -328,6 +356,7 @@ export default function TestimonialsEditorialV2() {
             className="fixed inset-0 z-[85] bg-black/92 backdrop-blur-md p-4 sm:p-8 flex items-center justify-center"
           >
             <motion.div
+              ref={videoDialogRef}
               role="dialog"
               aria-modal="true"
               aria-label="شهادة عميل كيان ميديا"

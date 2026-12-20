@@ -17,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { KAYAN_BRAND, TECH_PARTNERS } from "@/data/kayan-data";
+import { getImgDims } from "@/data/image-dims";
 import { PaymentLogoMark } from "@/components/PaymentLogos";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
@@ -161,7 +162,7 @@ export default function InfrastructureSectionV4() {
         {/* Header (clean, honest, zero fake telemetry!) */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <p className="text-xs font-extrabold text-[#ff6b7d] tracking-wider flex items-center gap-2 mb-3">
+            <p className="text-xs font-extrabold text-[#ff6b7d] flex items-center gap-2 mb-3">
               <Cpu className="w-4 h-4 text-[#e11d35]" />
               البنية التحتية والاستضافة وبوابات الدفع
             </p>
@@ -234,6 +235,8 @@ export default function InfrastructureSectionV4() {
                   <div className="h-7 w-full flex items-center justify-center">
                     <img
                       src={tp.img}
+                      width={getImgDims(tp.img).width}
+                      height={getImgDims(tp.img).height}
                       alt={tp.name}
                       loading="lazy"
                       className="max-h-7 max-w-[140px] object-contain opacity-95"
